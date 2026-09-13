@@ -52,3 +52,13 @@ signing.properties
 *.[mM]2[tT][sS]
 *.[vV][oO][bB]
 *.[oO][gG][vV]
+
+# Keep third-party source artwork local; only reviewed derived descriptors may be published.
+/offline_recognizer/event_templates/sources/**/raw/
+/app/src/main/assets/event_templates/sources/**/raw/
+/offline_recognizer/event_templates/review_gallery/
+/outputs/wiki-crawl/
+/outputs/
+/.demo-worktree-scrcpy/
+/.outline-worktree/
+**/__pycache__/

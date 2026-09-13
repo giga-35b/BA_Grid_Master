@@ -110,11 +110,59 @@ class GameVisionDetector : FrameGeometryDetector {
             confidence = (boardCandidate.confidence * 0.82 + boardSelection.quality * 0.18).coerceAtMost(0.99),
             subpixelGrid = boardSelection.grid,
         )
-        return inspectLocatedBoard(frame, gray, board, viewport, boardSelection.squareFit)
+        val detected = inspectLocatedBoard(frame, gray, board, viewport, boardSelection.squareFit) ?: return null
+        val roughRawRegion = refineBoard(frame, gray, boardCandidate)
+        val rawPhaseRegion = fitStrictSquareGrid(frame, roughRawRegion, viewport)?.region ?: roughRawRegion
+        val phaseCorrected = applySymmetricPhaseGuard(frame, detected, rawPhaseRegion)
+        return InventoryRecognitionRecovery().recover(frame, phaseCorrected).detection
+    }
+
+    /**
+     * A late-game board can lose enough internal lines that controls immediately outside the
+     * board win the content score by exactly one row or column. Only roll such an adjacent
+     * phase back when the selected outer edge has disappeared and the raw lattice retains both
+     * that boundary and perpendicular line continuity.
+     */
+    private fun applySymmetricPhaseGuard(
+        frame: RgbaFrame,
+        detected: GameVisionDetection,
+        rawRegion: ScreenRegion,
+    ): GameVisionDetection {
+        val selected = detected.geometry.board.region
+        val cell = ((rawRegion.width / BOARD_COLUMNS.toDouble() +
+            rawRegion.height / BOARD_ROWS.toDouble()) / 2.0).coerceAtLeast(1.0)
+        val phaseRows = ((((selected.top + selected.bottom) - (rawRegion.top + rawRegion.bottom)) / 2.0) /
+            cell).roundToInt()
+        val phaseColumns = ((((selected.left + selected.right) - (rawRegion.left + rawRegion.right)) / 2.0) /
+            cell).roundToInt()
+        val sides = buildList {
+            if (phaseRows < 0) add(BoardPhaseEvidence.Side.TOP)
+            if (phaseRows > 0) add(BoardPhaseEvidence.Side.BOTTOM)
+            if (phaseColumns < 0) add(BoardPhaseEvidence.Side.LEFT)
+            if (phaseColumns > 0) add(BoardPhaseEvidence.Side.RIGHT)
+        }
+        if (sides.isEmpty() || abs(phaseRows) > 2 || abs(phaseColumns) > 2) return detected
+        val rollback = sides.all { side ->
+            val chosen = BoardPhaseEvidence.measure(frame, selected, side)
+            val raw = BoardPhaseEvidence.measure(frame, rawRegion, side)
+            chosen.boundaryProminence <= 0.55 &&
+                raw.boundaryProminence >= 1.0 &&
+                raw.boundaryProminence >= chosen.boundaryProminence + 0.80 &&
+                chosen.crossLineCount <= 2 &&
+                raw.crossLineCount >= 4 &&
+                raw.crossLineCount >= chosen.crossLineCount + 3
+        }
+        return if (rollback) reinspectRaw(frame, detected, rawRegion) ?: detected else detected
     }
 
     /** Called only after a fresh detection, with bounded historical correction in image pixels. */
     fun reinspect(frame: RgbaFrame, detected: GameVisionDetection, region: ScreenRegion): GameVisionDetection? {
+        val reinspected = reinspectRaw(frame, detected, region) ?: return null
+        return InventoryRecognitionRecovery().recover(frame, reinspected).detection
+    }
+
+    /** Pixel-only reinspection used while the initial analyze path is still choosing board phase. */
+    private fun reinspectRaw(frame: RgbaFrame, detected: GameVisionDetection, region: ScreenRegion): GameVisionDetection? {
         val viewport = activeViewport(frame)
         val squarePlacement = enforceSquareGrid(region, viewport)
         val squareRegion = squarePlacement.region

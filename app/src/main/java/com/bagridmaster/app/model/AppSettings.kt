@@ -14,6 +14,8 @@ data class AppSettings(
     val showBoardHeaders: Boolean = true,
     val showKnownObjects: Boolean = true,
     val showInventoryInfo: Boolean = true,
+    val showEventTemplateOverlay: Boolean = true,
+    val eventTemplateOverlayTextSp: Float = 10.5f,
     val experienceCalibrationEnabled: Boolean = true,
     val blackBorderDetectionEnabled: Boolean = true,
     val imageInputMode: ImageInputMode = ImageInputMode.SCREEN_CAPTURE,
@@ -55,6 +57,9 @@ enum class OverlayContentMode(
 }
 
 fun normalizedBubbleSize(value: Float): Float = if (value.isFinite()) value.coerceIn(30f, 75f) else 40f
+
+fun normalizedEventTemplateOverlayTextSize(value: Float): Float =
+    if (value.isFinite()) value.coerceIn(8f, 20f) else 10.5f
 
 enum class MarkerColor(
     val label: String,

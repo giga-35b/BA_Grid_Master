@@ -27,6 +27,8 @@ class BoardCoordinateOverlayView(
     boardObjects: List<BoardObjectObservation> = emptyList(),
     boardCells: List<BoardCellObservation> = emptyList(),
     private val inventoryAnnotations: List<KnownObjectAnnotation> = emptyList(),
+    private val eventTemplateSummaryLines: List<String> = emptyList(),
+    private val eventTemplateTextSizeSp: Float = 10.5f,
     private val viewportWidthPx: Int = Int.MAX_VALUE,
     private val viewportHeightPx: Int = Int.MAX_VALUE,
     densityOverride: Float? = null,
@@ -95,8 +97,41 @@ class BoardCoordinateOverlayView(
         if (showKnownObjects) drawObjects(canvas)
         recommendations.forEach { drawRecommendation(canvas, it) }
         drawInventory(canvas)
+        drawEventTemplateSummary(canvas)
     }
 
+
+    private fun drawEventTemplateSummary(canvas: Canvas) {
+        if (eventTemplateSummaryLines.isEmpty()) return
+        val visibleWidth = min(width, viewportWidthPx)
+        val visibleHeight = min(height, viewportHeightPx)
+        if (visibleWidth <= 0 || visibleHeight <= 0) return
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            style = Paint.Style.FILL
+            textSize = dp(eventTemplateTextSizeSp)
+        }
+        val outline = Paint(fill).apply {
+            color = Color.argb(235, 8, 12, 14)
+            style = Paint.Style.STROKE
+            strokeJoin = Paint.Join.ROUND
+            strokeWidth = maxOf(dp(1.5f), fill.textSize * 0.11f)
+        }
+        val left = dp(3f)
+        val right = (visibleWidth - dp(3f)).coerceAtLeast(left + 1f)
+        val firstBaseline = dp(2f) - fill.ascent()
+        val lineStep = fill.textSize * 1.08f
+        eventTemplateSummaryLines.take(4).forEachIndexed { index, rawLine ->
+            val baseline = firstBaseline + lineStep * index
+            if (baseline + fill.descent() > visibleHeight) return@forEachIndexed
+            val available = (right - left).coerceAtLeast(1f)
+            val count = fill.breakText(rawLine, true, available, null)
+            val line = if (count < rawLine.length && count > 1) rawLine.take(count - 1) + "…" else rawLine
+            canvas.drawText(line, left, baseline, outline)
+            canvas.drawText(line, left, baseline, fill)
+        }
+    }
     private fun drawInventory(canvas: Canvas) {
         val visibleWidth = min(width, viewportWidthPx)
         val visibleHeight = min(height, viewportHeightPx)

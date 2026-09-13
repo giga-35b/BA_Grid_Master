@@ -128,6 +128,8 @@ class MainActivity : ComponentActivity() {
                     onShowBoardHeaders = { scope.launch { repository.setShowBoardHeaders(it) } },
                     onShowKnownObjects = { scope.launch { repository.setShowKnownObjects(it) } },
                     onShowInventoryInfo = { scope.launch { repository.setShowInventoryInfo(it) } },
+                    onShowEventTemplateOverlay = { scope.launch { repository.setShowEventTemplateOverlay(it) } },
+                    onEventTemplateOverlayTextSize = { scope.launch { repository.setEventTemplateOverlayTextSize(it) } },
                     onExperienceCalibration = { scope.launch { repository.setExperienceCalibrationEnabled(it) } },
                     onBlackBorderDetection = { scope.launch { repository.setBlackBorderDetectionEnabled(it) } },
                     onImageInputMode = { mode ->
@@ -167,6 +169,8 @@ internal fun AppRoot(
     onShowKnownObjects: (Boolean) -> Unit,
     onImageInputMode: (ImageInputMode?) -> Unit,
     onShowInventoryInfo: (Boolean) -> Unit = {},
+    onShowEventTemplateOverlay: (Boolean) -> Unit = {},
+    onEventTemplateOverlayTextSize: (Float) -> Unit = {},
     onExperienceCalibration: (Boolean) -> Unit = {},
     onBlackBorderDetection: (Boolean) -> Unit = {},
 ) {
@@ -443,6 +447,21 @@ internal fun AppRoot(
                         checked = settings.showInventoryInfo,
                         onCheckedChange = onShowInventoryInfo,
                     )
+                    SettingSwitch(
+                        title = "活动与物品摘要",
+                        subtitle = "在画面左上角显示活动模板，以及三个物品的名称、尺寸和剩余数量",
+                        checked = settings.showEventTemplateOverlay,
+                        onCheckedChange = onShowEventTemplateOverlay,
+                    )
+                    if (settings.showEventTemplateOverlay) {
+                        SettingSlider(
+                            title = "活动摘要字号",
+                            valueLabel = "${settings.eventTemplateOverlayTextSp.roundToInt()} sp",
+                            value = settings.eventTemplateOverlayTextSp,
+                            range = 8f..20f,
+                            onValueChange = onEventTemplateOverlayTextSize,
+                        )
+                    }
                     HorizontalDivider()
                     SettingSlider(
                         title = "推荐框线宽",

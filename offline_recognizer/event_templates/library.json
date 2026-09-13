@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-12T14:07:34.509Z",
+  "status": "metadata_confirmed_assets_pending_visual_review",
+  "gridUnitPixels": 160,
+  "eventIdPolicy": "implementation_order; SCHALE settlement is 0 and Dive into OCEAN is 4",
+  "itemIndexPolicy": "1..7 maps to 2x1, 3x1, 4x1, 2x2, 3x2, 4x2, 3x3",
+  "orientationPolicy": "native PNG canvas aspect ratio; canonical dimensions always store the longer side first",
+  "canonicalSizes": [
+    {
+      "itemIndex": 1,
+      "columns": 2,
+      "rows": 1
+    },
+    {
+      "itemIndex": 2,
+      "columns": 3,
+      "rows": 1
+    },
+    {
+      "itemIndex": 3,
+      "columns": 4,
+      "rows": 1
+    },
+    {
+      "itemIndex": 4,
+      "columns": 2,
+      "rows": 2
+    },
+    {
+      "itemIndex": 5,
+      "columns": 3,
+      "rows": 2
+    },
+    {
+      "itemIndex": 6,
+      "columns": 4,
+      "rows": 2
+    },
+    {
+      "itemIndex": 7,
+      "columns": 3,
+      "rows": 3
+    }
+  ],
+  "events": [
+    {
+      "eventId": 0,
+      "slug": "schale-settlement-task-with-general-student-council",
+      "displayName": "SCHALE Settlement Task with General Student Council",
+      "referenceChineseName": "总决算",
+      "wikiUrl": "https://bluearchive.wiki/wiki/Events/Mini_Event/SCHALE_Settlement_Task_with_General_Student_Council",
+      "itemCount": 7,
+      "items": [
+        {
+          "itemIndex": 1,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 2,
+          "sourceItemName": "Luxury Fountain Pen",
+          "fileName": "Event_Treasure_60000_02.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_02.png",
+          "pixels": {
+            "width": 320,
+            "height": 160
+          },
+          "sha256": "cc397bc7ca74727f500a45fa037b7c91978bc9a5fb61d41ea1951f0f283b6863"
+        },
+        {
+          "itemIndex": 2,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 3
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 3,
+          "sourceItemName": "Receipt",
+          "fileName": "Event_Treasure_60000_03.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_03.png",
+          "pixels": {
+            "width": 160,
+            "height": 480
+          },
+          "sha256": "f5bd685446fee2aac6165042140f8e66e04f938826b602f06fa45f0ddb17b118"
+        },
+        {
+          "itemIndex": 3,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 4
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 4,
+          "sourceItemName": "Umbrella",
+          "fileName": "Event_Treasure_60000_04.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_04.png",
+          "pixels": {
+            "width": 160,
+            "height": 640
+          },
+          "sha256": "4844dc856c0fc91fe29d37959c6da12927bc827831a9e83081f8df3db545979d"
+        },
+        {
+          "itemIndex": 4,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 2
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 5,
+          "sourceItemName": "Pollack Roe Flavored Snack",
+          "fileName": "Event_Treasure_60000_05.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_05.png",
+          "pixels": {
+            "width": 320,
+            "height": 320
+          },
+          "sha256": "483e6bcc6eb4ff586cf19b26b78d4ff35e31c5b444334df4791a4dc00702342a"
+        },
+        {
+          "itemIndex": 5,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 6,
+          "sourceItemName": "Shopping Bag",
+          "fileName": "Event_Treasure_60000_06.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_06.png",
+          "pixels": {
+            "width": 480,
+            "height": 320
+          },
+          "sha256": "fb17246e85173194f28548513992d8ab72f61eba6abbb191afa2892de6823af9"
+        },
+        {
+          "itemIndex": 6,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 4,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 7,
+          "sourceItemName": "Toy Box",
+          "fileName": "Event_Treasure_60000_07.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_07.png",
+          "pixels": {
+            "width": 640,
+            "height": 320
+          },
+          "sha256": "e2fa23441607fa8b508683f50f32f069fda4b81b0510d5b964ca2bcfdbfcccbd"
+        },
+        {
+          "itemIndex": 7,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 3
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 3
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 8,
+          "sourceItemName": "Gaming Magazine",
+          "fileName": "Event_Treasure_60000_08.png",
+          "imagePath": "sources/schale-settlement-task-with-general-student-council/raw/Event_Treasure_60000_08.png",
+          "pixels": {
+            "width": 480,
+            "height": 480
+          },
+          "sha256": "17fb1bfd0da11a0b94c61f56572a17e620687c997cd03728db39ec3a963c0467"
+        }
+      ]
+    },
+    {
+      "eventId": 1,
+      "slug": "descent-of-the-five-senses",
+      "displayName": "Descent of the Five Senses",
+      "referenceChineseName": "五尘来降",
+      "wikiUrl": "https://bluearchive.wiki/wiki/Descent_of_the_Five_Senses",
+      "itemCount": 7,
+      "items": [
+        {
+          "itemIndex": 1,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 1,
+          "sourceItemName": "Mooncake",
+          "fileName": "Event_Treasure_840_01.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_01.png",
+          "pixels": {
+            "width": 320,
+            "height": 160
+          },
+          "sha256": "3081a85c2cd4638509549e4019b415b6ba2bf2b67d2eac818fda7e7837c3c492"
+        },
+        {
+          "itemIndex": 2,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 2,
+          "sourceItemName": "Lüdagun",
+          "fileName": "Event_Treasure_840_02.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_02.png",
+          "pixels": {
+            "width": 480,
+            "height": 160
+          },
+          "sha256": "1e29664d8e69bfa6171455683afa45c1032166c8b3bd37c7ca6ebff9004207fd"
+        },
+        {
+          "itemIndex": 3,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 4
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 3,
+          "sourceItemName": "Tanghulu",
+          "fileName": "Event_Treasure_840_03.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_03.png",
+          "pixels": {
+            "width": 160,
+            "height": 640
+          },
+          "sha256": "1f97f658e9fa5aba3a2df94365bf832925231447b30ad07545ab1da71f8ca389"
+        },
+        {
+          "itemIndex": 4,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 2
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 4,
+          "sourceItemName": "Almond Tofu",
+          "fileName": "Event_Treasure_840_04.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_04.png",
+          "pixels": {
+            "width": 320,
+            "height": 320
+          },
+          "sha256": "0ffe53baedfbd6dfcc20180b2ab8f9d14bfb61c2e88003fc8e0498f11c57562c"
+        },
+        {
+          "itemIndex": 5,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 5,
+          "sourceItemName": "Dragon's Beard Candy",
+          "fileName": "Event_Treasure_840_05.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_05.png",
+          "pixels": {
+            "width": 480,
+            "height": 320
+          },
+          "sha256": "3648079a3b4c71c6844a4ed69736092a4f418f51db244c317a45a5fabbd7de3d"
+        },
+        {
+          "itemIndex": 6,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 4,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 6,
+          "sourceItemName": "Mahua",
+          "fileName": "Event_Treasure_840_06.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_06.png",
+          "pixels": {
+            "width": 640,
+            "height": 320
+          },
+          "sha256": "38ff4e2b81c34f8c274f62de645ad7abaff229d7c3d34825512de2464e9180bc"
+        },
+        {
+          "itemIndex": 7,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 3
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 3
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 7,
+          "sourceItemName": "Banji",
+          "fileName": "Event_Treasure_840_07.png",
+          "imagePath": "sources/descent-of-the-five-senses/raw/Event_Treasure_840_07.png",
+          "pixels": {
+            "width": 480,
+            "height": 480
+          },
+          "sha256": "45f2c535b9f7ed4c9d16b73f3e4bb4f11d5754e9eb3e18f31055d410080120ca"
+        }
+      ]
+    },
+    {
+      "eventId": 2,
+      "slug": "secret-midnight-party-oni-holds-a-bell",
+      "displayName": "Secret Midnight Party ~ Oni Holds a Bell ~",
+      "referenceChineseName": "千年睡衣",
+      "wikiUrl": "https://bluearchive.wiki/wiki/Secret_Midnight_Party_~_Oni_Holds_a_Bell_~",
+      "itemCount": 7,
+      "items": [
+        {
+          "itemIndex": 1,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 1,
+          "sourceItemName": "Purple Scarf",
+          "fileName": "Event_Treasure_842_01.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_01.png",
+          "pixels": {
+            "width": 320,
+            "height": 160
+          },
+          "sha256": "d7a224ea21167bc20d427883562ed72e4cdfdb2d3e96b7d47c8576ddef54817c"
+        },
+        {
+          "itemIndex": 2,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 2,
+          "sourceItemName": "Character Toothbrush",
+          "fileName": "Event_Treasure_842_02.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_02.png",
+          "pixels": {
+            "width": 480,
+            "height": 160
+          },
+          "sha256": "0a3932716f4b0376610b35b69b067e286e42ec316f338d5970566cd44a83949b"
+        },
+        {
+          "itemIndex": 3,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 4
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 3,
+          "sourceItemName": "Dakimakura",
+          "fileName": "Event_Treasure_842_03.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_03.png",
+          "pixels": {
+            "width": 160,
+            "height": 640
+          },
+          "sha256": "758c53ecf13bdb644cbf1ef06a72c49966818ec0669585a13f4d6d39c6d9e8b8"
+        },
+        {
+          "itemIndex": 4,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 2
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 4,
+          "sourceItemName": "Hairband",
+          "fileName": "Event_Treasure_842_04.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_04.png",
+          "pixels": {
+            "width": 320,
+            "height": 320
+          },
+          "sha256": "6e15d532b229c738819c572e5a5431b647b249adda964d5fb9915c902aa336ca"
+        },
+        {
+          "itemIndex": 5,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 5,
+          "sourceItemName": "Slippers",
+          "fileName": "Event_Treasure_842_05.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_05.png",
+          "pixels": {
+            "width": 480,
+            "height": 320
+          },
+          "sha256": "4a5ae7c0c989284a1e646e67ec568f483adf9c8d8b379ec08e0b8508d005f0fd"
+        },
+        {
+          "itemIndex": 6,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 4,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 6,
+          "sourceItemName": "Board game \"KIVOPOLY\"",
+          "fileName": "Event_Treasure_842_06.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_06.png",
+          "pixels": {
+            "width": 640,
+            "height": 320
+          },
+          "sha256": "3dd7fefec6f58031857c981b33fd88065d02549afb6e617c582e45a38ba1c4fd"
+        },
+        {
+          "itemIndex": 7,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 3
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 3
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 7,
+          "sourceItemName": "Character Cushion",
+          "fileName": "Event_Treasure_842_07.png",
+          "imagePath": "sources/secret-midnight-party-oni-holds-a-bell/raw/Event_Treasure_842_07.png",
+          "pixels": {
+            "width": 480,
+            "height": 480
+          },
+          "sha256": "473d5ca23b02a555b52d4a49e20e46cc49996915afbe6644f6873bd2e3b778d4"
+        }
+      ]
+    },
+    {
+      "eventId": 3,
+      "slug": "a-flower-blooms-among-the-hundred-honorable-sea-showdown",
+      "displayName": "A Flower Blooms Among The Hundred ～ Honorable Sea Showdown ～",
+      "referenceChineseName": "百花缭乱泳装",
+      "wikiUrl": "https://bluearchive.wiki/wiki/A_Flower_Blooms_Among_The_Hundred_%EF%BD%9E_Honorable_Sea_Showdown_%EF%BD%9E",
+      "itemCount": 7,
+      "items": [
+        {
+          "itemIndex": 1,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 2
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 1,
+          "sourceItemName": "Sunscreen",
+          "fileName": "Event_Treasure_847_01.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_01.png",
+          "pixels": {
+            "width": 160,
+            "height": 320
+          },
+          "sha256": "bafd4ef4a47c55577ee3aa50174e5d3ffd7afead60dee4e3d01084a084334c9c"
+        },
+        {
+          "itemIndex": 2,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 2,
+          "sourceItemName": "Waterproof Smartphone Case",
+          "fileName": "Event_Treasure_847_02.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_02.png",
+          "pixels": {
+            "width": 480,
+            "height": 160
+          },
+          "sha256": "20bb0cbea46e406f41920682471f031b89cd015b69f825156f46d21c21d121e5"
+        },
+        {
+          "itemIndex": 3,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 4
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 3,
+          "sourceItemName": "Parasol",
+          "fileName": "Event_Treasure_847_03.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_03.png",
+          "pixels": {
+            "width": 160,
+            "height": 640
+          },
+          "sha256": "9f2228d530c84a7742afed59e2d3fb59e4dba6ad53ec0f2d40a506332705ea2b"
+        },
+        {
+          "itemIndex": 4,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 2
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 4,
+          "sourceItemName": "Bandana",
+          "fileName": "Event_Treasure_847_04.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_04.png",
+          "pixels": {
+            "width": 320,
+            "height": 320
+          },
+          "sha256": "51b64118532a19ae54c553b2eaf32bf54f197220265d28a903a76f56a7496136"
+        },
+        {
+          "itemIndex": 5,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 5,
+          "sourceItemName": "Rifle Water Gun",
+          "fileName": "Event_Treasure_847_05.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_05.png",
+          "pixels": {
+            "width": 480,
+            "height": 320
+          },
+          "sha256": "a4cabe8ffe90e73f4f9c9fc39935c10c60ba8f51320785417d2403a6c93115ca"
+        },
+        {
+          "itemIndex": 6,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 4,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 6,
+          "sourceItemName": "Surfboard",
+          "fileName": "Event_Treasure_847_06.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_06.png",
+          "pixels": {
+            "width": 640,
+            "height": 320
+          },
+          "sha256": "ce126af7f70cbeed4c6071da5d6da757a1f6f222e5e1ed9c5f352b7b57402804"
+        },
+        {
+          "itemIndex": 7,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 3
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 3
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 7,
+          "sourceItemName": "Swimming Tube",
+          "fileName": "Event_Treasure_847_07.png",
+          "imagePath": "sources/a-flower-blooms-among-the-hundred-honorable-sea-showdown/raw/Event_Treasure_847_07.png",
+          "pixels": {
+            "width": 480,
+            "height": 480
+          },
+          "sha256": "e0ff2a0514dd2787c3cf929cd1f60580744f0dd0c9cb2e3f81a83ec33daa8881"
+        }
+      ]
+    },
+    {
+      "eventId": 4,
+      "slug": "dive-into-ocean",
+      "displayName": "Dive into OCEAN!",
+      "referenceChineseName": "潜水部",
+      "wikiUrl": "https://bluearchive.wiki/wiki/Dive_into_OCEAN!",
+      "itemCount": 7,
+      "items": [
+        {
+          "itemIndex": 1,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 2
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 1,
+          "sourceItemName": "Sea Slug",
+          "fileName": "Event_Treasure_861_01.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_01.png",
+          "pixels": {
+            "width": 160,
+            "height": 320
+          },
+          "sha256": "99fae8d8c8c78e4ead13f5b24924d4e0889173d3332a350b87ad6a853cbe2ead"
+        },
+        {
+          "itemIndex": 2,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 1
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 2,
+          "sourceItemName": "Seahorse",
+          "fileName": "Event_Treasure_861_02.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_02.png",
+          "pixels": {
+            "width": 480,
+            "height": 160
+          },
+          "sha256": "1deb136ea8d84ba41bccb5536d4522cb1a6bd1390ddf44166cfd6b2a15f81ffa"
+        },
+        {
+          "itemIndex": 3,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 1
+          },
+          "nativeGrid": {
+            "columns": 1,
+            "rows": 4
+          },
+          "initialOrientation": "vertical",
+          "needsQuarterTurnForCanonical": true,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 3,
+          "sourceItemName": "Seaweed",
+          "fileName": "Event_Treasure_861_03.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_03.png",
+          "pixels": {
+            "width": 160,
+            "height": 640
+          },
+          "sha256": "0f8ac4eecdae9f4a7781d9ef293e6883fb599c01a06f59819898c049fda2bac2"
+        },
+        {
+          "itemIndex": 4,
+          "canonicalSize": {
+            "columns": 2,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 2,
+            "rows": 2
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 4,
+          "sourceItemName": "Starfish",
+          "fileName": "Event_Treasure_861_04.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_04.png",
+          "pixels": {
+            "width": 320,
+            "height": 320
+          },
+          "sha256": "8fd5d453dfeabcd0228667896cd1063f559282acae745be912ed179f1ef893df"
+        },
+        {
+          "itemIndex": 5,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 5,
+          "sourceItemName": "Sea Urchin",
+          "fileName": "Event_Treasure_861_05.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_05.png",
+          "pixels": {
+            "width": 480,
+            "height": 320
+          },
+          "sha256": "23cbb87c52f9fa6a74a20b84c6bc23e7cab6e0fe4720aacc6540e4d4d6633f93"
+        },
+        {
+          "itemIndex": 6,
+          "canonicalSize": {
+            "columns": 4,
+            "rows": 2
+          },
+          "nativeGrid": {
+            "columns": 4,
+            "rows": 2
+          },
+          "initialOrientation": "horizontal",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 6,
+          "sourceItemName": "Seashell",
+          "fileName": "Event_Treasure_861_06.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_06.png",
+          "pixels": {
+            "width": 640,
+            "height": 320
+          },
+          "sha256": "b74a371b30d871e4651ded4bb3a0768f799caecb2ed18312c531faad1ec5880b"
+        },
+        {
+          "itemIndex": 7,
+          "canonicalSize": {
+            "columns": 3,
+            "rows": 3
+          },
+          "nativeGrid": {
+            "columns": 3,
+            "rows": 3
+          },
+          "initialOrientation": "square",
+          "needsQuarterTurnForCanonical": false,
+          "orientationBasis": "png_canvas_aspect_ratio",
+          "sourceFileOrdinal": 7,
+          "sourceItemName": "Turtle Shell",
+          "fileName": "Event_Treasure_861_07.png",
+          "imagePath": "sources/dive-into-ocean/raw/Event_Treasure_861_07.png",
+          "pixels": {
+            "width": 480,
+            "height": 480
+          },
+          "sha256": "3fb4e6805215a74af7a6529d9aac8cc1ce8e3a0f9521d9fed16f35ff2db28244"
+        }
+      ]
+    }
+  ]
+}

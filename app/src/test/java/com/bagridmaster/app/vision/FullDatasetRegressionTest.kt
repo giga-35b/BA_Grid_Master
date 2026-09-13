@@ -27,8 +27,12 @@ class FullDatasetRegressionTest {
         val annotations = root.resolve("file_tree.txt").readLines().mapNotNull { line ->
             Regex("(Screenshot_.*?\\.jpg)\\s+(.*)").find(line)?.let { it.groupValues[1] to it.groupValues[2] }
         }.toMap()
-        val images = root.walkTopDown().filter { it.isFile && it.extension.lowercase() in setOf("jpg", "jpeg", "png") }.sortedBy { it.path }.toList()
-        assertEquals("Update coverage when adding dataset images", 59, images.size)
+        val allImages = root.walkTopDown().filter {
+            it.isFile && it.extension.lowercase() in setOf("jpg", "jpeg", "png") &&
+                !Regex("_marked\\d*$", RegexOption.IGNORE_CASE).containsMatchIn(it.nameWithoutExtension)
+        }.sortedBy { it.path }.toList()
+        val images = allImages.filterNot { it.name in setOf("selection_only_3_cells.jpg", "selection_only_4_cells.jpg") }
+        assertEquals("Update coverage when adding dataset images", 70, allImages.size)
         val opened = mutableSetOf<GridCell>()
         var valid = 0; var rejected = 0; var matched = 0; var fallback = 0; var finishCards = 0; var selectionDifferences = 0
         for (file in images) {
@@ -133,7 +137,7 @@ class FullDatasetRegressionTest {
             println("DATASET ${file.name}: board=OK Finish=${cards.filter { it.isFinished }.map { it.index + 1 }} lit=${lit.size} matched=${lit.count { it.localMatch?.accepted == true }} suggestions=${completion.recommendations.map { cellAddress(it.row, it.column) }}")
         }
         println("DATASET TOTAL images=${images.size} valid=$valid rejected=$rejected FinishCards=$finishCards matched=$matched fallback=$fallback selectionDifferences=$selectionDifferences")
-        assertEquals(54, valid); assertEquals(5, rejected)
+        assertEquals(63, valid); assertEquals(5, rejected)
         assertEquals("No neighboring-border selection errors", 0, selectionDifferences)
         if (calibrated) assertTrue("dataset must establish at least one trusted profile", tracker.profiles.isNotEmpty())
     }

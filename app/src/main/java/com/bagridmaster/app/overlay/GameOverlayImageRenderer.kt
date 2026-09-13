@@ -27,6 +27,10 @@ object GameOverlayImageRenderer {
             inventoryAnnotations = if (settings.showInventoryInfo) {
                 inventoryOverlayAnnotations(result, board)
             } else emptyList(),
+            eventTemplateSummaryLines = if (settings.showEventTemplateOverlay) {
+                result.eventTemplateOverlayLines()
+            } else emptyList(),
+            eventTemplateTextSizeSp = settings.eventTemplateOverlayTextSp,
             viewportWidthPx = bitmap.width,
             viewportHeightPx = bitmap.height,
             // Reconstruct the same roughly 45dp board-cell scale used by the live overlay.

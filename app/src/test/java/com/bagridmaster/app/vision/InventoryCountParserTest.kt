@@ -25,6 +25,11 @@ class InventoryCountParserTest {
         assertFalse(parseInventoryCount("×4").isFinished)
         assertTrue(parseInventoryCount("Finish").isFinished)
         assertEquals(0, parseInventoryCount("×O").remainingCount)
+        assertEquals(1, parseInventoryCount("xI").remainingCount)
+        assertEquals(1, parseInventoryCount("×l").remainingCount)
+        assertEquals(1, parseInventoryCount("x|").remainingCount)
+        assertEquals(1, parseInventoryCount("I").remainingCount)
+        assertEquals(null, parseInventoryCount("SILK").remainingCount)
     }
 
     private fun card() = ItemCardRecognition(0, ScreenRegion(0, 0, 100, 100), ScreenRegion(0, 0, 100, 70),

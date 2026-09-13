@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "event": {
+    "name": "A Flower Blooms Among The Hundred ～ Honorable Sea Showdown ～",
+    "slug": "a-flower-blooms-among-the-hundred-honorable-sea-showdown",
+    "wikiUrl": "https://bluearchive.wiki/wiki/A_Flower_Blooms_Among_The_Hundred_%EF%BD%9E_Honorable_Sea_Showdown_%EF%BD%9E"
+  },
+  "sourceListUrl": "https://bluearchive.wiki/wiki/Events#eventtable:primary=jp&release=new",
+  "collectedAt": "2026-09-12T13:45:54.379Z",
+  "status": "downloaded_unreviewed",
+  "manualReview": "pending",
+  "expectedUniqueSizes": [
+    "2x1",
+    "3x1",
+    "4x1",
+    "2x2",
+    "3x2",
+    "4x2",
+    "3x3"
+  ],
+  "assets": [
+    {
+      "fileName": "Event_Treasure_847_05.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_05.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/0/02/Event_Treasure_847_05.png/150px-Event_Treasure_847_05.png",
+      "wikiWidth": 480,
+      "wikiHeight": 320,
+      "itemName": "Rifle Water Gun",
+      "rowText": "Rifle Water Gun 3x2 2 1 1 5 10 1 1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/0/02/Event_Treasure_847_05.png",
+      "size": {
+        "wiki": "3x2",
+        "normalized": "3x2"
+      },
+      "localFile": "raw/Event_Treasure_847_05.png",
+      "bytes": 91325,
+      "sha256": "a4cabe8ffe90e73f4f9c9fc39935c10c60ba8f51320785417d2403a6c93115ca",
+      "png": {
+        "width": 480,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_847_02.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_02.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/0/0e/Event_Treasure_847_02.png/300px-Event_Treasure_847_02.png",
+      "wikiWidth": 480,
+      "wikiHeight": 160,
+      "itemName": "Waterproof Smartphone Case",
+      "rowText": "Waterproof Smartphone Case 3x1 5 3 1 7 12 20 1 7 20 40 1 2 2 T3 3 T2 7 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/0/0e/Event_Treasure_847_02.png",
+      "size": {
+        "wiki": "3x1",
+        "normalized": "3x1"
+      },
+      "localFile": "raw/Event_Treasure_847_02.png",
+      "bytes": 64781,
+      "sha256": "20bb0cbea46e406f41920682471f031b89cd015b69f825156f46d21c21d121e5",
+      "png": {
+        "width": 480,
+        "height": 160,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_847_01.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_01.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/3/37/Event_Treasure_847_01.png/50px-Event_Treasure_847_01.png",
+      "wikiWidth": 160,
+      "wikiHeight": 320,
+      "itemName": "Sunscreen",
+      "rowText": "Sunscreen 1x2 2 6 1 2 4 1 5 1 10 1 1 1 1 T4 1 T3 3 T2 5 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/3/37/Event_Treasure_847_01.png",
+      "size": {
+        "wiki": "1x2",
+        "normalized": "2x1"
+      },
+      "localFile": "raw/Event_Treasure_847_01.png",
+      "bytes": 40714,
+      "sha256": "bafd4ef4a47c55577ee3aa50174e5d3ffd7afead60dee4e3d01084a084334c9c",
+      "png": {
+        "width": 160,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_847_06.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_06.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/8/81/Event_Treasure_847_06.png/200px-Event_Treasure_847_06.png",
+      "wikiWidth": 640,
+      "wikiHeight": 320,
+      "itemName": "Surfboard",
+      "rowText": "Surfboard 4x2 1 2 1 10 20 2 5 10 40 3 1 3 T3 2 T2 20 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/8/81/Event_Treasure_847_06.png",
+      "size": {
+        "wiki": "4x2",
+        "normalized": "4x2"
+      },
+      "localFile": "raw/Event_Treasure_847_06.png",
+      "bytes": 78525,
+      "sha256": "ce126af7f70cbeed4c6071da5d6da757a1f6f222e5e1ed9c5f352b7b57402804",
+      "png": {
+        "width": 640,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_847_03.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_03.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/1/1d/Event_Treasure_847_03.png/25px-Event_Treasure_847_03.png",
+      "wikiWidth": 160,
+      "wikiHeight": 640,
+      "itemName": "Parasol",
+      "rowText": "Parasol 1x4 2 4 6 5 20 1 5 5 1 1 2 3 T3 3 T2 11 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/1/1d/Event_Treasure_847_03.png",
+      "size": {
+        "wiki": "1x4",
+        "normalized": "4x1"
+      },
+      "localFile": "raw/Event_Treasure_847_03.png",
+      "bytes": 57240,
+      "sha256": "9f2228d530c84a7742afed59e2d3fb59e4dba6ad53ec0f2d40a506332705ea2b",
+      "png": {
+        "width": 160,
+        "height": 640,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_847_07.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_07.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/d/d9/Event_Treasure_847_07.png/100px-Event_Treasure_847_07.png",
+      "wikiWidth": 480,
+      "wikiHeight": 480,
+      "itemName": "Swimming Tube",
+      "rowText": "Swimming Tube 3x3 1 7 2 8 30 30 2 8 4 20 2 4 1 T2 4 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/d/d9/Event_Treasure_847_07.png",
+      "size": {
+        "wiki": "3x3",
+        "normalized": "3x3"
+      },
+      "localFile": "raw/Event_Treasure_847_07.png",
+      "bytes": 177708,
+      "sha256": "e0ff2a0514dd2787c3cf929cd1f60580744f0dd0c9cb2e3f81a83ec33daa8881",
+      "png": {
+        "width": 480,
+        "height": 480,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_847_04.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_847_04.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/6/66/Event_Treasure_847_04.png/100px-Event_Treasure_847_04.png",
+      "wikiWidth": 320,
+      "wikiHeight": 320,
+      "itemName": "Bandana",
+      "rowText": "Bandana 2x2 4 4 7 10 20 1 4 9 1 2 2 1 T3 1 T2 2 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/6/66/Event_Treasure_847_04.png",
+      "size": {
+        "wiki": "2x2",
+        "normalized": "2x2"
+      },
+      "localFile": "raw/Event_Treasure_847_04.png",
+      "bytes": 78321,
+      "sha256": "51b64118532a19ae54c553b2eaf32bf54f197220265d28a903a76f56a7496136",
+      "png": {
+        "width": 320,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    }
+  ]
+}

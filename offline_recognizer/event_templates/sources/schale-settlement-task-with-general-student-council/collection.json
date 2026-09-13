@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "event": {
+    "name": "SCHALE Settlement Task with General Student Council",
+    "slug": "schale-settlement-task-with-general-student-council",
+    "wikiUrl": "https://bluearchive.wiki/wiki/Events/Mini_Event/SCHALE_Settlement_Task_with_General_Student_Council"
+  },
+  "sourceListUrl": "https://bluearchive.wiki/wiki/Events#eventtable:primary=jp&release=new",
+  "collectedAt": "2026-09-12T13:47:17.383Z",
+  "status": "downloaded_unreviewed",
+  "manualReview": "pending",
+  "expectedUniqueSizes": [
+    "2x1",
+    "3x1",
+    "4x1",
+    "2x2",
+    "3x2",
+    "4x2",
+    "3x3"
+  ],
+  "assets": [
+    {
+      "fileName": "Event_Treasure_60000_05.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_05.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/5/55/Event_Treasure_60000_05.png/100px-Event_Treasure_60000_05.png",
+      "wikiWidth": 320,
+      "wikiHeight": 320,
+      "itemName": "Pollack Roe Flavored Snack",
+      "rowText": "Pollack Roe Flavored Snack 2x2 3",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/5/55/Event_Treasure_60000_05.png",
+      "size": {
+        "wiki": "2x2",
+        "normalized": "2x2"
+      },
+      "localFile": "raw/Event_Treasure_60000_05.png",
+      "bytes": 74454,
+      "sha256": "483e6bcc6eb4ff586cf19b26b78d4ff35e31c5b444334df4791a4dc00702342a",
+      "png": {
+        "width": 320,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_60000_06.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_06.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/4/40/Event_Treasure_60000_06.png/150px-Event_Treasure_60000_06.png",
+      "wikiWidth": 480,
+      "wikiHeight": 320,
+      "itemName": "Shopping Bag",
+      "rowText": "Shopping Bag 3x2 2",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/4/40/Event_Treasure_60000_06.png",
+      "size": {
+        "wiki": "3x2",
+        "normalized": "3x2"
+      },
+      "localFile": "raw/Event_Treasure_60000_06.png",
+      "bytes": 70103,
+      "sha256": "fb17246e85173194f28548513992d8ab72f61eba6abbb191afa2892de6823af9",
+      "png": {
+        "width": 480,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_60000_07.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_07.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/0/02/Event_Treasure_60000_07.png/200px-Event_Treasure_60000_07.png",
+      "wikiWidth": 640,
+      "wikiHeight": 320,
+      "itemName": "Toy Box",
+      "rowText": "Toy Box 4x2 1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/0/02/Event_Treasure_60000_07.png",
+      "size": {
+        "wiki": "4x2",
+        "normalized": "4x2"
+      },
+      "localFile": "raw/Event_Treasure_60000_07.png",
+      "bytes": 120290,
+      "sha256": "e2fa23441607fa8b508683f50f32f069fda4b81b0510d5b964ca2bcfdbfcccbd",
+      "png": {
+        "width": 640,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_60000_02.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_02.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/b/be/Event_Treasure_60000_02.png/200px-Event_Treasure_60000_02.png",
+      "wikiWidth": 320,
+      "wikiHeight": 160,
+      "itemName": "Luxury Fountain Pen",
+      "rowText": "Luxury Fountain Pen 2x1 7",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/b/be/Event_Treasure_60000_02.png",
+      "size": {
+        "wiki": "2x1",
+        "normalized": "2x1"
+      },
+      "localFile": "raw/Event_Treasure_60000_02.png",
+      "bytes": 33348,
+      "sha256": "cc397bc7ca74727f500a45fa037b7c91978bc9a5fb61d41ea1951f0f283b6863",
+      "png": {
+        "width": 320,
+        "height": 160,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_60000_03.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_03.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/b/bc/Event_Treasure_60000_03.png/33px-Event_Treasure_60000_03.png",
+      "wikiWidth": 160,
+      "wikiHeight": 480,
+      "itemName": "Receipt",
+      "rowText": "Receipt 1x3 3",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/b/bc/Event_Treasure_60000_03.png",
+      "size": {
+        "wiki": "1x3",
+        "normalized": "3x1"
+      },
+      "localFile": "raw/Event_Treasure_60000_03.png",
+      "bytes": 37372,
+      "sha256": "f5bd685446fee2aac6165042140f8e66e04f938826b602f06fa45f0ddb17b118",
+      "png": {
+        "width": 160,
+        "height": 480,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_60000_04.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_04.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/b/b1/Event_Treasure_60000_04.png/25px-Event_Treasure_60000_04.png",
+      "wikiWidth": 160,
+      "wikiHeight": 640,
+      "itemName": "Umbrella",
+      "rowText": "Umbrella 1x4 2",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/b/b1/Event_Treasure_60000_04.png",
+      "size": {
+        "wiki": "1x4",
+        "normalized": "4x1"
+      },
+      "localFile": "raw/Event_Treasure_60000_04.png",
+      "bytes": 45156,
+      "sha256": "4844dc856c0fc91fe29d37959c6da12927bc827831a9e83081f8df3db545979d",
+      "png": {
+        "width": 160,
+        "height": 640,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_60000_08.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_60000_08.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/d/d8/Event_Treasure_60000_08.png/100px-Event_Treasure_60000_08.png",
+      "wikiWidth": 480,
+      "wikiHeight": 480,
+      "itemName": "Gaming Magazine",
+      "rowText": "Gaming Magazine 3x3 1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/d/d8/Event_Treasure_60000_08.png",
+      "size": {
+        "wiki": "3x3",
+        "normalized": "3x3"
+      },
+      "localFile": "raw/Event_Treasure_60000_08.png",
+      "bytes": 194205,
+      "sha256": "17fb1bfd0da11a0b94c61f56572a17e620687c997cd03728db39ec3a963c0467",
+      "png": {
+        "width": 480,
+        "height": 480,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": false,
+      "reviewStatus": "downloaded_unreviewed"
+    }
+  ]
+}

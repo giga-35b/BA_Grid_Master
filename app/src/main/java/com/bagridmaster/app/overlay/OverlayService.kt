@@ -658,6 +658,10 @@ class OverlayService : Service() {
             boardObjects = result.boardObjects,
             boardCells = result.boardCells,
             inventoryAnnotations = if (currentSettings.showInventoryInfo) inventoryOverlayAnnotations(result, overlayBoard) else emptyList(),
+            eventTemplateSummaryLines = if (currentSettings.showEventTemplateOverlay) {
+                result.eventTemplateOverlayLines()
+            } else emptyList(),
+            eventTemplateTextSizeSp = currentSettings.eventTemplateOverlayTextSp,
             viewportWidthPx = usableWidth,
             viewportHeightPx = usableHeight,
         )

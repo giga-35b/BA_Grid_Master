@@ -17,7 +17,7 @@ fun AnalysisResult.timingLogLine(): String = buildString {
     val t = timings
     if (t == null) append(" timings=unavailable") else {
         append(" inputMs=${t.inputMs} recognitionMs=${t.recognitionMs} recommendationMs=${t.recommendationMs}")
-        append(" boardMs=${t.boardMs} ocrMs=${t.inventoryOcrMs} previewMs=${t.templatePreparationMs}")
+        append(" boardMs=${t.boardMs} ocrMs=${t.inventoryOcrMs} previewMs=${t.templatePreparationMs} eventTemplateMs=${t.eventTemplateMs}")
         append(" objectMs=${t.objectRecognitionMs} placementMs=${t.placementMatchingMs}")
         append(" completionMs=${t.completionMs} explorationMs=${t.explorationMs}")
     }

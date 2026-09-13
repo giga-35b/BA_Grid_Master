@@ -34,6 +34,54 @@ data class AnalysisResult(
     val frameWidthPx: Int = 0,
     val frameHeightPx: Int = 0,
     val timings: AnalysisTimings? = null,
+    val eventTemplateRecognition: EventTemplateRecognition? = null,
+)
+
+enum class EventTemplateStatus(val label: String) {
+    KNOWN_EVENT("已识别活动"),
+    NEW_EVENT("疑似新活动"),
+    AMBIGUOUS("活动不确定"),
+    INSUFFICIENT_VISIBLE_CARDS("可见贴图不足"),
+}
+
+data class EventTemplateCandidate(
+    val eventId: Int,
+    val eventName: String,
+    val eventChineseName: String,
+    val score: Double,
+    val supportingCards: Int,
+    val itemIndex: Int? = null,
+    val itemName: String? = null,
+    val maskScore: Double = 0.0,
+    val chromaScore: Double = 0.0,
+    val textureScore: Double = 0.0,
+    val edgeScore: Double = 0.0,
+    val paletteScore: Double = 0.0,
+)
+
+data class InventoryTemplateCardMatch(
+    val cardIndex: Int,
+    val usable: Boolean,
+    val bestScore: Double,
+    val bestMargin: Double,
+    val candidates: List<EventTemplateCandidate>,
+    val assignedItemIndex: Int? = null,
+    val assignedItemName: String? = null,
+    val inferredFromEvent: Boolean = false,
+)
+
+data class EventTemplateRecognition(
+    val status: EventTemplateStatus,
+    val eventId: Int?,
+    val eventName: String?,
+    val eventChineseName: String?,
+    val score: Double,
+    val margin: Double,
+    val usableCards: Int,
+    val supportingCards: Int,
+    val candidates: List<EventTemplateCandidate>,
+    val cards: List<InventoryTemplateCardMatch>,
+    val elapsedMs: Long,
 )
 
 data class CellRecommendation(

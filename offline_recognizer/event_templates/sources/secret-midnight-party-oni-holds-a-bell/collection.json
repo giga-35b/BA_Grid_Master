@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "event": {
+    "name": "Secret Midnight Party ~ Oni Holds a Bell ~",
+    "slug": "secret-midnight-party-oni-holds-a-bell",
+    "wikiUrl": "https://bluearchive.wiki/wiki/Secret_Midnight_Party_~_Oni_Holds_a_Bell_~"
+  },
+  "sourceListUrl": "https://bluearchive.wiki/wiki/Events#eventtable:primary=jp&release=new",
+  "collectedAt": "2026-09-12T13:46:00.628Z",
+  "status": "downloaded_unreviewed",
+  "manualReview": "pending",
+  "expectedUniqueSizes": [
+    "2x1",
+    "3x1",
+    "4x1",
+    "2x2",
+    "3x2",
+    "4x2",
+    "3x3"
+  ],
+  "assets": [
+    {
+      "fileName": "Event_Treasure_842_05.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_05.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/1/12/Event_Treasure_842_05.png/150px-Event_Treasure_842_05.png",
+      "wikiWidth": 480,
+      "wikiHeight": 320,
+      "itemName": "Slippers",
+      "rowText": "Slippers 3x2 2",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/1/12/Event_Treasure_842_05.png",
+      "size": {
+        "wiki": "3x2",
+        "normalized": "3x2"
+      },
+      "localFile": "raw/Event_Treasure_842_05.png",
+      "bytes": 92514,
+      "sha256": "4a5ae7c0c989284a1e646e67ec568f483adf9c8d8b379ec08e0b8508d005f0fd",
+      "png": {
+        "width": 480,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_842_02.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_02.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/9/98/Event_Treasure_842_02.png/300px-Event_Treasure_842_02.png",
+      "wikiWidth": 480,
+      "wikiHeight": 160,
+      "itemName": "Character Toothbrush",
+      "rowText": "Character Toothbrush 3x1 5",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/9/98/Event_Treasure_842_02.png",
+      "size": {
+        "wiki": "3x1",
+        "normalized": "3x1"
+      },
+      "localFile": "raw/Event_Treasure_842_02.png",
+      "bytes": 38244,
+      "sha256": "0a3932716f4b0376610b35b69b067e286e42ec316f338d5970566cd44a83949b",
+      "png": {
+        "width": 480,
+        "height": 160,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_842_01.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_01.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/e/ee/Event_Treasure_842_01.png/200px-Event_Treasure_842_01.png",
+      "wikiWidth": 320,
+      "wikiHeight": 160,
+      "itemName": "Purple Scarf",
+      "rowText": "Purple Scarf 2x1 2",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/e/ee/Event_Treasure_842_01.png",
+      "size": {
+        "wiki": "2x1",
+        "normalized": "2x1"
+      },
+      "localFile": "raw/Event_Treasure_842_01.png",
+      "bytes": 30678,
+      "sha256": "d7a224ea21167bc20d427883562ed72e4cdfdb2d3e96b7d47c8576ddef54817c",
+      "png": {
+        "width": 320,
+        "height": 160,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_842_06.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_06.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/c/cf/Event_Treasure_842_06.png/200px-Event_Treasure_842_06.png",
+      "wikiWidth": 640,
+      "wikiHeight": 320,
+      "itemName": "Board game \"KIVOPOLY\"",
+      "rowText": "Board game \"KIVOPOLY\" 4x2 1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/c/cf/Event_Treasure_842_06.png",
+      "size": {
+        "wiki": "4x2",
+        "normalized": "4x2"
+      },
+      "localFile": "raw/Event_Treasure_842_06.png",
+      "bytes": 156475,
+      "sha256": "3dd7fefec6f58031857c981b33fd88065d02549afb6e617c582e45a38ba1c4fd",
+      "png": {
+        "width": 640,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_842_03.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_03.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/c/c1/Event_Treasure_842_03.png/25px-Event_Treasure_842_03.png",
+      "wikiWidth": 160,
+      "wikiHeight": 640,
+      "itemName": "Dakimakura",
+      "rowText": "Dakimakura 1x4 2",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/c/c1/Event_Treasure_842_03.png",
+      "size": {
+        "wiki": "1x4",
+        "normalized": "4x1"
+      },
+      "localFile": "raw/Event_Treasure_842_03.png",
+      "bytes": 58522,
+      "sha256": "758c53ecf13bdb644cbf1ef06a72c49966818ec0669585a13f4d6d39c6d9e8b8",
+      "png": {
+        "width": 160,
+        "height": 640,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_842_07.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_07.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/d/d0/Event_Treasure_842_07.png/100px-Event_Treasure_842_07.png",
+      "wikiWidth": 480,
+      "wikiHeight": 480,
+      "itemName": "Character Cushion",
+      "rowText": "Character Cushion 3x3 1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/d/d0/Event_Treasure_842_07.png",
+      "size": {
+        "wiki": "3x3",
+        "normalized": "3x3"
+      },
+      "localFile": "raw/Event_Treasure_842_07.png",
+      "bytes": 157277,
+      "sha256": "473d5ca23b02a555b52d4a49e20e46cc49996915afbe6644f6873bd2e3b778d4",
+      "png": {
+        "width": 480,
+        "height": 480,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_842_04.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_842_04.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/0/0e/Event_Treasure_842_04.png/100px-Event_Treasure_842_04.png",
+      "wikiWidth": 320,
+      "wikiHeight": 320,
+      "itemName": "Hairband",
+      "rowText": "Hairband 2x2 4",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/0/0e/Event_Treasure_842_04.png",
+      "size": {
+        "wiki": "2x2",
+        "normalized": "2x2"
+      },
+      "localFile": "raw/Event_Treasure_842_04.png",
+      "bytes": 51184,
+      "sha256": "6e15d532b229c738819c572e5a5431b647b249adda964d5fb9915c902aa336ca",
+      "png": {
+        "width": 320,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ if (!$DebugKeyStore) {
 $buildConfig = Get-Content -LiteralPath (Join-Path $workspace 'app/build.gradle.kts') -Raw
 $versionName = [regex]::Match($buildConfig, 'versionName\s*=\s*"([^"]+)"').Groups[1].Value
 $versionCode = [int][regex]::Match($buildConfig, 'versionCode\s*=\s*(\d+)').Groups[1].Value
-if ($versionName -notmatch '^\d+\.\d+\.\d+$' -or $versionCode -le 0) { throw 'Cannot read build version.' }
+if ($versionName -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$' -or $versionCode -le 0) { throw 'Cannot read build version.' }
 $unsigned = Join-Path $workspace 'app/build/outputs/apk/release/app-release-unsigned.apk'
 $reference = Join-Path $workspace 'app/build/outputs/apk/debug/app-debug.apk'
 $destination = Join-Path $workspace "app/build/outputs/apk/$Variant"

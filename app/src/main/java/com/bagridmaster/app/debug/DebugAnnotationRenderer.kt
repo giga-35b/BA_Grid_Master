@@ -12,6 +12,7 @@ object DebugAnnotationRenderer {
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11f * unit }
         val background = Paint().apply { color = Color.argb(205, 12, 18, 24) }
         for (annotation in annotations) {
+            if (annotation.textOnly) continue
             stroke.color = annotation.color
             stroke.strokeWidth = (if (annotation.emphasis) 3.5f else 1f) * unit
             val region = annotation.region

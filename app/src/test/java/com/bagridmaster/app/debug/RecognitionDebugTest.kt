@@ -1,6 +1,10 @@
 package com.bagridmaster.app.debug
 
 import com.bagridmaster.app.analysis.AnalysisResult
+import com.bagridmaster.app.analysis.EventTemplateCandidate
+import com.bagridmaster.app.analysis.EventTemplateRecognition
+import com.bagridmaster.app.analysis.EventTemplateStatus
+import com.bagridmaster.app.analysis.InventoryTemplateCardMatch
 import com.bagridmaster.app.analysis.BoardGeometry
 import com.bagridmaster.app.analysis.BoardObjectObservation
 import com.bagridmaster.app.analysis.BoardObjectPhase
@@ -96,5 +100,42 @@ class RecognitionDebugTest {
         assertTrue(enriched.debugReport().contains("候选1 物品a"))
         assertFalse(enriched.debugReport().contains("采用摆法"))
         assertFalse(enriched.debugAnnotations().filter { it.label.startsWith("L1") }.any { it.label.contains("2/3") })
+    }
+
+    @Test fun eventTemplateRecognitionAppearsInTopLeftAnnotationsAndReport() {
+        val candidate = EventTemplateCandidate(
+            eventId = 4, eventName = "Dive into OCEAN!", eventChineseName = "潜水部",
+            score = 0.82, supportingCards = 2, itemIndex = 2, itemName = "Seahorse",
+        )
+        val match = EventTemplateRecognition(
+            status = EventTemplateStatus.KNOWN_EVENT,
+            eventId = 4,
+            eventName = "Dive into OCEAN!",
+            eventChineseName = "潜水部",
+            score = 0.82,
+            margin = 0.21,
+            usableCards = 2,
+            supportingCards = 2,
+            candidates = listOf(candidate),
+            cards = listOf(InventoryTemplateCardMatch(
+                cardIndex = 0,
+                usable = true,
+                bestScore = 0.82,
+                bestMargin = 0.21,
+                candidates = listOf(candidate),
+                assignedItemIndex = 2,
+                assignedItemName = "Seahorse",
+            )),
+            elapsedMs = 9,
+        )
+        val enriched = result.copy(eventTemplateRecognition = match)
+        val annotations = enriched.debugAnnotations()
+        assertEquals(4, annotations.count { it.textOnly })
+        assertTrue(annotations.any { it.textOnly && it.label == "活动模板：潜水部  置信度：82%" })
+        assertTrue(annotations.any {
+            it.textOnly && it.label.startsWith("物品a：Seahorse") && it.label.endsWith("置信度：82%")
+        })
+        assertTrue(enriched.debugReport().contains("预置活动贴图匹配"))
+        assertTrue(enriched.debugReport().contains("E4 潜水部"))
     }
 }

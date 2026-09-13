@@ -28,7 +28,8 @@ class MlKitInventoryCountRecognizer : AutoCloseable {
             bitmap.recycle()
         }
         var countEvidence = ""
-        if (text.isBlank()) {
+        val firstText = text
+        if (parseInventoryCount(text).remainingCount == null) {
             val retryRegion = expandedCountRegion(card.countRegion, card.cardRegion)
             val retryBitmap = frame.cropBitmap(retryRegion, upscale = 4, enhanceText = true)
             text = try {
@@ -36,10 +37,26 @@ class MlKitInventoryCountRecognizer : AutoCloseable {
             } finally {
                 retryBitmap.recycle()
             }
-            countEvidence = if (text.isBlank()) {
-                "首次 OCR 为空；扩区并增强对比度后重试仍为空"
+            countEvidence = if (parseInventoryCount(text).remainingCount == null) {
+                "首次 OCR 未得到数量「${firstText.replace('\n', ' ')}」；扩区增强重试仍未得到数量「${text.replace('\n', ' ')}」"
             } else {
-                "首次 OCR 为空；扩区并增强对比度后重试识别为「${text.replace('\n', ' ')}」"
+                "首次 OCR 未得到数量「${firstText.replace('\n', ' ')}」；扩区增强重试识别为「${text.replace('\n', ' ')}」"
+            }
+        }
+        if (parseInventoryCount(text).remainingCount == null) {
+            // A thin alternate glyph for digit 1 can disappear after expanding the ROI. Retry the
+            // original badge at a larger scale; this path runs only after both normal attempts fail.
+            val tightBitmap = frame.cropBitmap(card.countRegion, upscale = 5, enhanceText = true)
+            val tightText = try {
+                recognizeText(tightBitmap)
+            } finally {
+                tightBitmap.recycle()
+            }
+            if (parseInventoryCount(tightText).remainingCount != null) {
+                text = tightText
+                countEvidence += "；紧框高倍率重试识别为「${tightText.replace('\n', ' ')}」"
+            } else {
+                countEvidence += "；紧框高倍率重试仍未得到数量「${tightText.replace('\n', ' ')}」"
             }
         }
         // The central Finish banner is NOT inside the bottom-right count ROI.
@@ -148,7 +165,15 @@ internal data class ParsedInventoryCount(
 )
 
 internal fun parseInventoryCount(text: String): ParsedInventoryCount {
-    val normalized = text.replace('O', '0').replace('o', '0')
+    val common = text.replace('O', '0').replace('o', '0')
+    // Narrow alternate glyphs for digit 1 are accepted only as the whole count token or
+    // immediately after an explicit multiplier. This avoids converting letters in artwork text.
+    val multiplierNormalized = Regex("(?i)([x×])\\s*[il|!](?![A-Za-z])").replace(common) { match ->
+        "${match.groupValues[1]}1"
+    }
+    val normalized = if (multiplierNormalized.trim().matches(Regex("(?i)[il|!]"))) {
+        "1"
+    } else multiplierNormalized
     val count = Regex("\\d{1,2}").findAll(normalized)
         .mapNotNull { it.value.toIntOrNull() }
         .lastOrNull()

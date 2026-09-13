@@ -6,12 +6,13 @@ data class AnalysisTimings(
     val boardMs: Long = 0,
     val inventoryOcrMs: Long = 0,
     val templatePreparationMs: Long = 0,
+    val eventTemplateMs: Long = 0,
     val objectRecognitionMs: Long = 0,
     val placementMatchingMs: Long = 0,
     val completionMs: Long = 0,
     val explorationMs: Long = 0,
 ) {
-    val recognitionMs: Long get() = boardMs + inventoryOcrMs + templatePreparationMs + objectRecognitionMs + placementMatchingMs
+    val recognitionMs: Long get() = boardMs + inventoryOcrMs + templatePreparationMs + eventTemplateMs + objectRecognitionMs + placementMatchingMs
     val recommendationMs: Long get() = completionMs + explorationMs
 }
 

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "two-by-two-background-edge",
+    "image": "dataset/regressions/two-by-two-background-edge-20260908.png",
+    "expected_counts": [3, 4, 0]
+  },
+  {
+    "name": "two-by-two-clean-opposites",
+    "image": "dataset/regressions/two-by-two-clean-opposites-20260908.png",
+    "expected_counts": [1, 2, 0]
+  },
+  {
+    "name": "blue-theme-completed-silhouettes",
+    "image": "dataset/202608292110_1st_round/Screenshot_2026-08-29-21-09-10-945_com.YostarJP..jpg",
+    "required_silhouettes": [
+      ["A5", "B5", "C5", "D5"],
+      ["B4", "C4", "D4", "E4"]
+    ]
+  },
+  {
+    "name": "multicolor-closed-board",
+    "image": "dataset/regressions/multicolor-rectangular-items-20260902.jpg",
+    "expected_silhouettes": []
+  },
+  {
+    "name": "multicolor-fragments-only",
+    "image": "dataset/regressions/three-sided-fragments-square-item-20260902.jpg",
+    "expected_silhouettes": []
+  }
+]

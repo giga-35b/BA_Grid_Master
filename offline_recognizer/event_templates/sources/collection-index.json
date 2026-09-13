@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "source": "https://bluearchive.wiki/wiki/Events#eventtable:primary=jp&release=new",
+  "filter": {
+    "primary": "jp",
+    "release": "new"
+  },
+  "generatedAt": "2026-09-12T13:45:36.884Z",
+  "mode": "collect",
+  "scanned": [
+    {
+      "name": "Dive into OCEAN!",
+      "url": "https://bluearchive.wiki/wiki/Dive_into_OCEAN!",
+      "rowText": "JP Dive into OCEAN! Dive into OCEAN！ 2026/08/26 – 2026/09/09 TBD",
+      "status": "downloaded_unreviewed",
+      "eventSlug": "dive-into-ocean",
+      "assetCount": 7,
+      "sizes": [
+        "3x1",
+        "4x1",
+        "3x2",
+        "2x1",
+        "2x2",
+        "4x2",
+        "3x3"
+      ]
+    },
+    {
+      "name": "Set Sail! Man-of-Pandemonium: Chairman Makoto's Magnificent Summer Retreat",
+      "url": "https://bluearchive.wiki/wiki/Set_Sail!_Man-of-Pandemonium:_Chairman_Makoto%27s_Magnificent_Summer_Retreat",
+      "rowText": "JP Set Sail! Man-of-Pandemonium: Chairman Makoto's Magnificent Summer Retreat 出航！万魔船 マコト議長の華麗なる避暑 2026/07/29 – 2026/08/12 TBD",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Clear Skies After the Storm",
+      "url": "https://bluearchive.wiki/wiki/Clear_Skies_After_the_Storm",
+      "rowText": "JP Clear Skies After the Storm 嵐過天晴 2026/06/24 – 2026/07/08 TBD",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Special Operation: Lore Pursuit",
+      "url": "https://bluearchive.wiki/wiki/Special_Operation:_Lore_Pursuit_(Season_2)",
+      "rowText": "JP Special Operation: Lore Pursuit 特殊作戦：ロア追跡編 2026/05/27 – 2026/06/10 TBD Season 2",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Special Operation: Lore Pursuit",
+      "url": "https://bluearchive.wiki/wiki/Special_Operation:_Lore_Pursuit",
+      "rowText": "JP Special Operation: Lore Pursuit 特殊作戦：ロア追跡編 GL Special Mission: Lore Pursuit 2026/04/21 – 2026/05/06 2026/08/18 – 2026/09/01",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Kivotos Unsolved Mysteries ～The Great Tsuchinoko Investigation to Ward Off Evil～",
+      "url": "https://bluearchive.wiki/wiki/Kivotos_Unsolved_Mysteries_%EF%BD%9EThe_Great_Tsuchinoko_Investigation_to_Ward_Off_Evil%EF%BD%9E",
+      "rowText": "JP Kivotos Unsolved Mysteries ～The Great Tsuchinoko Investigation to Ward Off Evil～ キヴォトス・未確認ミステリー～邪を払うツチノコ大調査～ GL Kivotos' Unsolved Mystery: In Search of Tsuchinoko, the Unknown Creature 2026/03/18 – 2026/04/01 2026/07/21 – 2026/08/04",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Game Development Department Cleanup Mission!",
+      "url": "https://bluearchive.wiki/wiki/Game_Development_Department_Cleanup_Mission!",
+      "rowText": "JP Game Development Department Cleanup Mission! ゲーム開発部のお掃除大作戦！ GL Game Development Department's Cleanup Operation! 2026/02/18 – 2026/03/04 2026/06/30 – 2026/07/14",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Steel Continent Assault",
+      "url": "https://bluearchive.wiki/wiki/Steel_Continent_Assault",
+      "rowText": "JP Steel Continent Assault 鋼鉄大陸攻略戦 GL Operational Plan: Steel Continent 2026/01/20 – 2026/02/18 2026/05/26 – 2026/06/30",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "An Unconcealed Path ～Fashion Show Security Detail!～",
+      "url": "https://bluearchive.wiki/wiki/An_Unconcealed_Path_%EF%BD%9EFashion_Show_Security_Detail!%EF%BD%9E",
+      "rowText": "JP An Unconcealed Path ～Fashion Show Security Detail!～ 不忍ノ道～ファッションショー警護任務！の巻～ GL An Unconcealed Path - Episode: Fashion Show Security Duty! 2025/12/24 – 2026/01/07 2026/04/28 – 2026/05/12",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Winter Skies Renaissance ～On Wholesome Cultural Exchange～",
+      "url": "https://bluearchive.wiki/wiki/Winter_Skies_Renaissance_%EF%BD%9EOn_Wholesome_Cultural_Exchange%EF%BD%9E",
+      "rowText": "JP Winter Skies Renaissance ～On Wholesome Cultural Exchange～ 冬空の文芸復興～健全なる文化の交流について～ GL Winter Sky's Renaissance: Thesis on Cultural Exchange 2025/11/19 – 2025/12/03 2026/04/07 – 2026/04/21",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Magical Girl Heavy Caliber ～Era's Ambition and the Right to Justice～",
+      "url": "https://bluearchive.wiki/wiki/Magical_Girl_Heavy_Caliber_%EF%BD%9EEra%27s_Ambition_and_the_Right_to_Justice%EF%BD%9E",
+      "rowText": "JP Magical Girl Heavy Caliber ～Era's Ambition and the Right to Justice～ 魔法少女ヘヴィキャリバー～エラの野望と正義の資格～ GL Magical Girl Heavy Caliber: Era's Ambitions and the Qualifications of Justice 2025/10/22 – 2025/11/05 2026/03/10 – 2026/03/24",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Art for Whom? ～Art Forgery and the Pursuit of Beauty～",
+      "url": "https://bluearchive.wiki/wiki/Art_for_Whom%3F_%EF%BD%9EArt_Forgery_and_the_Pursuit_of_Beauty%EF%BD%9E",
+      "rowText": "JP Art for Whom? ～Art Forgery and the Pursuit of Beauty～ 誰が為の芸術～偽飾の絵画と美学の行方～ GL To Whom Art Belongs: The Fate of Forgeries and Aesthetics 2025/09/24 – 2025/10/15 2026/02/10 – 2026/03/03",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "We are the Occult Research Society! ～Academy Mysteries and Ancient Spells～",
+      "url": "https://bluearchive.wiki/wiki/We_are_the_Occult_Research_Society!_%EF%BD%9EAcademy_Mysteries_and_Ancient_Spells%EF%BD%9E",
+      "rowText": "JP We are the Occult Research Society! ～Academy Mysteries and Ancient Spells～ 我らオカルト研究会！～学院の不思議と古の呪文～ GL We Are the Occult Investigation Society! Ancient Spells and Mysteries 2025/08/20 – 2025/09/03 2026/01/13 – 2026/01/27",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Summer Sky's Promise",
+      "url": "https://bluearchive.wiki/wiki/Summer_Sky%27s_Promise",
+      "rowText": "JP Summer Sky's Promise 夏空のやくそく GL Summer Sky's Promise 2025/07/22 – 2025/08/06 2025/12/16 – 2025/12/30",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "A Flower Blooms Among The Hundred ～ Honorable Sea Showdown ～",
+      "url": "https://bluearchive.wiki/wiki/A_Flower_Blooms_Among_The_Hundred_%EF%BD%9E_Honorable_Sea_Showdown_%EF%BD%9E",
+      "rowText": "JP A Flower Blooms Among The Hundred ～ Honorable Sea Showdown ～ 百ヨリ出ズル一輪ノ～いざ尋常に、水上勝負～ GL A Flower Blooms Among the Hundred: Fair and Square Aquatic Showdown 2025/06/25 – 2025/07/09 2025/11/18 – 2025/12/02",
+      "status": "downloaded_unreviewed",
+      "eventSlug": "a-flower-blooms-among-the-hundred-honorable-sea-showdown",
+      "assetCount": 7,
+      "sizes": [
+        "3x2",
+        "3x1",
+        "2x1",
+        "4x2",
+        "4x1",
+        "3x3",
+        "2x2"
+      ]
+    },
+    {
+      "name": "Highlander Railroad Runaway Incident 〜 And Then The Train Was Gone 〜",
+      "url": "https://bluearchive.wiki/wiki/Highlander_Railroad_Runaway_Incident_%E3%80%9C_And_Then_The_Train_Was_Gone_%E3%80%9C",
+      "rowText": "JP Highlander Railroad Runaway Incident 〜 And Then The Train Was Gone 〜 ハイランダー鉄道爆走事件 〜そして列車はなくなった〜 GL Highlander Railroad Runaway Incident: And Then The Train Disappeared 2025/04/22 – 2025/05/07 2025/09/23 – 2025/10/07",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Pray-Ball! ～ Aim for a Grand Slam Home Run ～",
+      "url": "https://bluearchive.wiki/wiki/Pray-Ball!_%EF%BD%9E_Aim_for_a_Grand_Slam_Home_Run_%EF%BD%9E",
+      "rowText": "JP Pray-Ball! ～ Aim for a Grand Slam Home Run ～ プレイボール！ ～目指せ！満塁ホームラン～ GL Pray-Ball! Swing for the Grand Slam! 2025/03/26 – 2025/04/09 2025/08/26 – 2025/09/09",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Pandemic Hazard ～ Miracle Pancake ～",
+      "url": "https://bluearchive.wiki/wiki/Pandemic_Hazard_%EF%BD%9E_Miracle_Pancake_%EF%BD%9E",
+      "rowText": "JP Pandemic Hazard ～ Miracle Pancake ～ パンデミック・ハザード～奇跡の一枚～ GL Pandemic Hazard: Miraculous Pancake 2025/02/26 – 2025/03/12 2025/08/05 – 2025/08/19",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Code: BOX Shadow Looming Over Millennium",
+      "url": "https://bluearchive.wiki/wiki/Code:_BOX_Shadow_Looming_Over_Millennium_%EF%BD%9EOne_Question_and_Two_Answers%EF%BD%9E",
+      "rowText": "JP Code: BOX Shadow Looming Over Millennium Code:BOX ミレニアムに迫る影 GL Code: BOX - The Shadow Approaching Millennium 2025/01/20 – 2025/02/03 2025/07/08 – 2025/07/22",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Secret Midnight Party ~ Oni Holds a Bell ~",
+      "url": "https://bluearchive.wiki/wiki/Secret_Midnight_Party_~_Oni_Holds_a_Bell_~",
+      "rowText": "JP Secret Midnight Party ~ Oni Holds a Bell ~ 秘密のミッドナイトパーティー～オニの手は鐘と共に～ GL Secret Midnight Party: The Chimes of Tag 2024/12/24 – 2025/01/08 2025/06/10 – 2025/06/24",
+      "status": "downloaded_unreviewed",
+      "eventSlug": "secret-midnight-party-oni-holds-a-bell",
+      "assetCount": 7,
+      "sizes": [
+        "3x2",
+        "3x1",
+        "2x1",
+        "4x2",
+        "4x1",
+        "3x3",
+        "2x2"
+      ]
+    },
+    {
+      "name": "Serenade Promenade",
+      "url": "https://bluearchive.wiki/wiki/Serenade_Promenade",
+      "rowText": "JP Serenade Promenade Serenade Promenade GL Serenade Promenade 2024/10/23 – 2024/11/06 2025/04/15 – 2025/04/29",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Descent of the Five Senses",
+      "url": "https://bluearchive.wiki/wiki/Descent_of_the_Five_Senses",
+      "rowText": "JP Descent of the Five Senses 五塵来降 GL The Senses Descend 2024/09/25 – 2024/10/10 2025/03/18 – 2025/04/01",
+      "status": "downloaded_unreviewed",
+      "eventSlug": "descent-of-the-five-senses",
+      "assetCount": 7,
+      "sizes": [
+        "3x2",
+        "3x1",
+        "2x1",
+        "4x2",
+        "2x2",
+        "3x3",
+        "4x1"
+      ]
+    },
+    {
+      "name": "Moonlight Dream",
+      "url": "https://bluearchive.wiki/wiki/Moonlight_Dream",
+      "rowText": "JP Moonlight Dream 月華夢騒 GL Radiant Moon, Raucous Dream 2024/08/21 – 2024/09/04 2025/02/18 – 2025/03/04",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Sheside outside",
+      "url": "https://bluearchive.wiki/wiki/Sheside_outside",
+      "rowText": "JP Sheside outside Sheside outside GL Sheside outside 2024/07/22 – 2024/08/07 2025/01/23 – 2025/02/08",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Say-Bing!",
+      "url": "https://bluearchive.wiki/wiki/Say-Bing!",
+      "rowText": "JP Say-Bing! Say-Bing! GL Say-Bing! 2024/06/26 – 2024/07/10 2024/12/24 – 2025/01/07",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "-ive aLIVE!",
+      "url": "https://bluearchive.wiki/wiki/-ive_aLIVE!",
+      "rowText": "JP -ive aLIVE! -ive aLIVE! GL -ive aLIVE! 2024/04/24 – 2024/05/08 2024/10/22 – 2024/11/05",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Get Hyped and March On!",
+      "url": "https://bluearchive.wiki/wiki/Get_Hyped_and_March_On!",
+      "rowText": "JP Get Hyped and March On! にぎにぎと ゆきゆきて GL Rowdy and Cheery 2024/03/27 – 2024/04/11 2024/09/24 – 2024/10/08",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "0068 from Opera with Love!",
+      "url": "https://bluearchive.wiki/wiki/0068_from_Opera_with_Love!",
+      "rowText": "JP 0068 from Opera with Love! 0068 オペラより愛をこめて！ GL From Opera 0068 with Love! 2024/02/21 – 2024/03/06 2024/08/20 – 2024/09/03",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Sunshine Girls' Serenade",
+      "url": "https://bluearchive.wiki/wiki/Sunshine_Girls%27_Serenade",
+      "rowText": "JP Sunshine Girls' Serenade 陽ひらく彼女たちの小夜曲 GL Basking in the Brilliance of Their Serenade 2024/01/24 – 2024/02/07 2024/07/23 – 2024/08/06",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "(Cyber) New Year March",
+      "url": "https://bluearchive.wiki/wiki/New_Year_March",
+      "rowText": "JP (Cyber) New Year March （電脳）新春行進曲 GL Cyber New Year March 2023/12/27 – 2024/01/10 2024/06/25 – 2024/07/09",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Special Operation: Decagrammaton",
+      "url": "https://bluearchive.wiki/wiki/Decagrammaton",
+      "rowText": "JP Special Operation: Decagrammaton 特殊作戦 デカグラマトン編 GL Special Mission Decagrammaton Special Operation Part 5 2023/12/06 – 2023/12/20 Special Operation Part 4 2022/11/16 – 2022/11/30 Special Operation Part 3 2022/07/06 – 2022/07/20 Special Operation Part 2 2022/06/08 – 2022/06/22 Special Operation Part 1 2021/11/09 – 2021/11/24 Special Operation Part 5 2024/06/11 – 2024/06/25 Special Operation Part 4 2023/05/16 – 2023/05/30 Special Operation Part 3 2023/02/14 – 2023/02/28 Special Operation Part 2 2022/12/27 – 2023/01/10 Special Operation Part 1 2022/06/21 – 2022/07/05",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "A Certain Scientific Blue Archive",
+      "url": "https://bluearchive.wiki/wiki/A_Certain_Scientific_Blue_Archive",
+      "rowText": "JP A Certain Scientific Blue Archive とある科学の青春記録 GL A Certain Scientific Record of Youth 2023/10/24 – 2023/11/08 2024/04/30 – 2024/05/14 Collaboration Event",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Trip-Trap-Train",
+      "url": "https://bluearchive.wiki/wiki/Trip-Trap-Train",
+      "rowText": "JP Trip-Trap-Train Trip-Trap-Train GL Trip-Trap-Train 2023/09/27 – 2023/10/11 2024/04/02 – 2024/04/16",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "An Academy Club's Story ~ The Two Girls' Wish for the Final Volume ~",
+      "url": "https://bluearchive.wiki/wiki/An_Academy_Club%27s_Story_~_The_Two_Girls%27_Wish_for_the_Final_Volume_~",
+      "rowText": "JP An Academy Club's Story ~ The Two Girls' Wish for the Final Volume ~ 学漫同人物語～2人が求める最終回～ GL Academy Club Story: A Finale for Two 2023/08/23 – 2023/09/06 2024/02/27 – 2024/03/12",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "In Search of a Hidden Heritage ~ Trinity's Extracurricular Activities ~",
+      "url": "https://bluearchive.wiki/wiki/In_Search_of_a_Hidden_Heritage_~_Trinity%27s_Extracurricular_Activities_~",
+      "rowText": "JP In Search of a Hidden Heritage ~ Trinity's Extracurricular Activities ~ 隠されし遺産を求めて ～トリニティの課外活動～ GL Trinity Extracurriculars: In Search of Hidden Ruins 2023/07/24 – 2023/08/09 2024/01/30 – 2024/02/15",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Summer Special Operation! RABBIT Squad and the Mystery of the Missing Shrimp",
+      "url": "https://bluearchive.wiki/wiki/Summer_Special_Operation!_RABBIT_Squad_and_the_Mystery_of_the_Missing_Shrimp",
+      "rowText": "JP Summer Special Operation! RABBIT Squad and the Mystery of the Missing Shrimp 夏の特殊作戦！RABBIT小隊と消えたエビの謎 GL Special Summer Mission! RABBIT SQUAD and the Mystery of the Missing Shrimp 2023/06/21 – 2023/07/05 2023/12/26 – 2024/01/09",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Dragon & Tortoise ~ Working Together for a Better Future ~",
+      "url": "https://bluearchive.wiki/wiki/Dragon_%26_Tortoise_~_Working_Together_for_a_Better_Future_~",
+      "rowText": "JP Dragon & Tortoise ~ Working Together for a Better Future ~ 龍武同舟 ～思い描くは、ひとつの未来～ GL Dragon & Tortoise, Working Together for a Better Future 2023/05/24 – 2023/06/07 2023/11/28 – 2023/12/12",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Alabaster Calling Card ~Mansion Masquerade and the Essence of Beauty~",
+      "url": "https://bluearchive.wiki/wiki/Alabaster_Calling_Card_~_Mansion_Masquerade_and_the_Essence_of_Beauty_~",
+      "rowText": "JP Alabaster Calling Card ~Mansion Masquerade and the Essence of Beauty~ 白亜の予告状～虚飾の館と美学の在り処～ GL Alabaster Calling Card ~Mansion Masquerade and the Essence of Beauty~ 2023/04/26 – 2023/05/10 2023/10/31 – 2023/11/14",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Restoration Project: D.U. Shiratori Ward",
+      "url": "https://bluearchive.wiki/wiki/Restoration_Project:_D.U._Shiratori_Ward",
+      "rowText": "JP Restoration Project: D.U. Shiratori Ward 復旧作業 D.U. シラトリ区 GL Restoration Project: D.U. Shiratori City 2023/03/12 – 2023/03/22 2023/09/09 – 2023/09/19",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "PHT Showdown",
+      "url": "https://bluearchive.wiki/wiki/PHT_Showdown",
+      "rowText": "JP PHT Showdown PHT決戦 GL Phrenapates Showdown 2023/03/08 – 2023/03/22 2023/09/05 – 2023/09/19",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "A-H.A Conquest",
+      "url": "https://bluearchive.wiki/wiki/A-H.A_Conquest",
+      "rowText": "JP A-H.A Conquest A-H.A占領戦 GL The Ark of Atrahasis Conquest 2023/02/22 – 2023/03/08 2023/08/22 – 2023/09/05",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "F.SCT Battle Operation",
+      "url": "https://bluearchive.wiki/wiki/F.SCT_Battle_Operation",
+      "rowText": "JP F.SCT Battle Operation F.SCT攻略戦 GL Operational Plan: Nisir's Summit 2023/01/24 – 2023/02/22 2023/07/25 – 2023/08/22 Combined Operations",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "A Game Before the New Year's Feast ~ One-and-Done Match ~",
+      "url": "https://bluearchive.wiki/wiki/A_Game_Before_the_New_Year%27s_Feast_~_One-and-Done_Match_~",
+      "rowText": "JP A Game Before the New Year's Feast ~ One-and-Done Match ~ 喰積の 前にいささか ～一番勝負～ GL New Year's Aperitif ~One-and-Done Match~ 2022/12/28 – 2023/01/11 2023/06/27 – 2023/07/11",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "The Cathedral's Merry Christmas ~ Rescue Knights' Gift ~",
+      "url": "https://bluearchive.wiki/wiki/The_Cathedral%27s_Merry_Christmas",
+      "rowText": "JP The Cathedral's Merry Christmas ~ Rescue Knights' Gift ~ 聖堂のメリークリスマス〜救護騎士団の贈り物〜 GL The Cathedral's Merry Christmas: Remedial Knights' Gift 2022/12/14 – 2022/12/28 2023/06/13 – 2023/06/27",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Get Set, Go! ~ Kivotos Halo Festival ~",
+      "url": "https://bluearchive.wiki/wiki/Get_Set,_Go!",
+      "rowText": "JP Get Set, Go! ~ Kivotos Halo Festival ~ Get Set, Go! ～キヴォトス晄輪大祭～ GL Get Set, Go! Kivotos Halo Festival! 2022/10/26 – 2022/11/09 2023/04/25 – 2023/05/09",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "On your mark @ Millennium ~ Kivotos Kourin Taisai ~",
+      "url": "https://bluearchive.wiki/wiki/On_your_mark_@_Millennium",
+      "rowText": "JP On your mark @ Millennium ~ Kivotos Kourin Taisai ~ On your mark ＠ Millennium ～キヴォトス晄輪大祭～ GL On your mark @ Millennium ~ Kivotos Halo Festival ~ 2022/09/28 – 2022/10/12 2023/03/28 – 2023/04/11",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "After School Sweets Story: Sweet Secrets and Gun Fights!",
+      "url": "https://bluearchive.wiki/wiki/After_School_Sweets_Story:_Sweet_Secrets_and_Gun_Fights!",
+      "rowText": "JP After School Sweets Story: Sweet Secrets and Gun Fights! 放課後スイーツ物語 ～甘い秘密と銃撃戦～ GL After-School Sweets Story: Sweet Secrets and Shootouts 2022/08/24 – 2022/09/07 2023/02/28 – 2023/03/14",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Business Trip! Momoyodou Beach House Franchise Plan!",
+      "url": "https://bluearchive.wiki/wiki/Business_Trip!_The_Momoyodou_Beach_House_Franchise_Plan!",
+      "rowText": "JP Business Trip! Momoyodou Beach House Franchise Plan! 出張！百夜堂 海の家FC計画 GL Business Trip! Momoyodou Beach Shack Franchise Plan 2022/07/20 – 2022/08/03 2023/01/31 – 2023/02/14",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Abydos Resort Restoration Committee",
+      "url": "https://bluearchive.wiki/wiki/Abydos_Resort_Restoration_Committee",
+      "rowText": "JP Abydos Resort Restoration Committee アビドスリゾート復旧対策委員会 GL Abydos Resort Restoration Task Force 2022/06/22 – 2022/07/06 2023/01/17 – 2023/01/31",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "An Unconcealed Heart",
+      "url": "https://bluearchive.wiki/wiki/An_Unconcealed_Heart",
+      "rowText": "JP An Unconcealed Heart 不忍ノ心 GL An Unconcealed Heart 2022/04/27 – 2022/05/11 2022/11/29 – 2022/12/13",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Slapstick Sister and Magician of the Old Bookstore",
+      "url": "https://bluearchive.wiki/wiki/Slapstick_Sister_and_Magician_of_the_Old_Bookstore",
+      "rowText": "JP Slapstick Sister and Magician of the Old Bookstore どたばたシスターと古書館の魔術師 GL The Clumsy Sister and the Magician of the Old Library 2022/02/23 – 2022/03/09 2022/10/04 – 2022/10/18",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Happy Schale ♡ Valentine patrol / Silence and feast of Kosaka Wakamo",
+      "url": "https://bluearchive.wiki/wiki/Happy_Schale_%E2%99%A1_Valentine_patrol",
+      "rowText": "JP Happy Schale ♡ Valentine patrol / Silence and feast of Kosaka Wakamo シャーレのハッピー♡バレンタインパトロール 狐坂ワカモの沈黙と祝宴 GL Schale's Happy ♥ Valentine Patrol 2022/01/26 – 2022/02/09 2022/09/06 – 2022/09/20",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "New Years' Rhapsody No. 68",
+      "url": "https://bluearchive.wiki/wiki/New_Years%27_Rhapsody_No._68",
+      "rowText": "JP New Years' Rhapsody No. 68 第68番 新春狂想曲 GL New Years' Rhapsody No. 68 2021/12/29 – 2022/01/12 2022/08/09 – 2022/08/23",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Operation record of No. 227 Hot Spring Resort ~ Warmth in a Snowy Landscape ~",
+      "url": "https://bluearchive.wiki/wiki/Operation_record_of_No._227_Hot_Spring_Resort",
+      "rowText": "JP Operation record of No. 227 Hot Spring Resort ~ Warmth in a Snowy Landscape ~ 227号温泉郷の運営記録！白い吐息は寄り添って GL Hot Springs Resort No. 227 Daily Logs! 2021/11/30 – 2021/12/15 2022/07/12 – 2022/07/26",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Hatsune Miku’s SPECIAL LIVE in Kivotos ~Rehearsal~",
+      "url": "https://bluearchive.wiki/wiki/Hatsune_Miku_Special_Live_In_Kivotos_~Rehearsal~",
+      "rowText": "JP Hatsune Miku’s SPECIAL LIVE in Kivotos ~Rehearsal~ 初音ミクのスペシャルライブ in キヴォトス ～リハーサル篇～ GL Hatsune Miku’s SPECIAL LIVE in Kivotos ~Rehearsal~ 2021/11/03 – 2021/11/17 2022/06/14 – 2022/06/28 Collaboration Event",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Bunny Chaser Aboard",
+      "url": "https://bluearchive.wiki/wiki/Bunny_Chaser_Aboard",
+      "rowText": "JP Bunny Chaser Aboard 船上のバニーチェイサー GL Bunny Chasers on Board 2021/09/29 – 2021/10/12 2022/05/03 – 2022/05/17",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Catch in Neverland",
+      "url": "https://bluearchive.wiki/wiki/Catch_in_Neverland",
+      "rowText": "JP Catch in Neverland ネバーランドでつかまえて GL Playing Tag at Neverland 2021/08/26 – 2021/09/09 2022/04/19 – 2022/05/03",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "～Emergency Special Order of the Disciplinary committee Officer～ President Hina's Summer Vacation!",
+      "url": "https://bluearchive.wiki/wiki/President_Hina%27s_Summer_Vacation",
+      "rowText": "JP ～Emergency Special Order of the Disciplinary committee Officer～ President Hina's Summer Vacation! ～風紀委員会行政官緊急特務命令～ ヒナ委員長のなつやすみっ！ GL ～Prefect Team Administrator Emergency Special Order～ Head Prefect Hina's Summer Break! 2021/07/29 – 2021/08/12 2022/03/22 – 2022/04/05",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Summer Sky's Wishlist",
+      "url": "https://bluearchive.wiki/wiki/Summer_Sky%27s_Wishlist",
+      "rowText": "JP Summer Sky's Wishlist 夏空のウィッシュリスト GL Summer Sky's Wishlist 2021/06/30 – 2021/07/15 2022/02/22 – 2022/03/08",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Revolutionary Ivan Kupala: Moustache, Pudding and Red Winter",
+      "url": "https://bluearchive.wiki/wiki/Ivan_Kupala",
+      "rowText": "JP Revolutionary Ivan Kupala: Moustache, Pudding and Red Winter 革命のイワン・クパーラ 髭とプリンとレッドウィンター GL Revolutionary Ivan Kupala: Moustache, Pudding and Red Winter 2021/04/29 – 2021/05/13 2022/01/11 – 2022/01/25",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "Cherry Blossom Festival Commotion! ~Flowers in the Sky, Ninja on the Ground~",
+      "url": "https://bluearchive.wiki/wiki/Ouka_ranman",
+      "rowText": "JP Cherry Blossom Festival Commotion! ~Flowers in the Sky, Ninja on the Ground~ 桜花爛漫お祭り騒ぎ！~空に徒花 地に忍び~ GL Cherry Blossom Festival Commotion! ~Flowers in the Sky, Ninja on the Ground~ 2021/02/25 – 2021/03/11 2021/11/29 – 2021/12/14",
+      "status": "no_inventory_management"
+    },
+    {
+      "name": "SCHALE Settlement Task with General Student Council",
+      "url": "https://bluearchive.wiki/wiki/Events/Mini_Event/SCHALE_Settlement_Task_with_General_Student_Council",
+      "rowText": "Linked by Dive into OCEAN! as the preceding Inventory Management mini-event",
+      "discovery": "linked_predecessor",
+      "status": "downloaded_unreviewed",
+      "eventSlug": "schale-settlement-task-with-general-student-council",
+      "assetCount": 7,
+      "sizes": [
+        "2x2",
+        "3x2",
+        "4x2",
+        "2x1",
+        "3x1",
+        "4x1",
+        "3x3"
+      ]
+    }
+  ],
+  "summary": {
+    "downloaded_unreviewed": 5,
+    "no_inventory_management": 57
+  }
+}

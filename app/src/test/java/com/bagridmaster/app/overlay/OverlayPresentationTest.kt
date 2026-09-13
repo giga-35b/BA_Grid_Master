@@ -117,9 +117,48 @@ class OverlayPresentationTest {
         assertEquals(0.60f, AppSettings().bubbleOpacity)
         assertEquals(OverlayContentMode.COMPACT, AppSettings().overlayContentMode)
         assertTrue(AppSettings().showInventoryInfo)
+        assertTrue(AppSettings().showEventTemplateOverlay)
+        assertEquals(10.5f, AppSettings().eventTemplateOverlayTextSp)
+        assertEquals(8f, normalizedEventTemplateOverlayTextSize(2f))
+        assertEquals(20f, normalizedEventTemplateOverlayTextSize(40f))
+        assertEquals(10.5f, normalizedEventTemplateOverlayTextSize(Float.NaN))
         assertEquals(2f, AppSettings().markerStrokeDp)
         assertEquals(5, AppSettings().temporaryHideSeconds)
         assertEquals(1, normalizedTemporaryHideSeconds(-1))
         assertEquals(10, normalizedTemporaryHideSeconds(99))
+    }
+
+    @Test fun eventTemplateSummaryUsesExactlyFourStableLines() {
+        val cards = listOf(card(0, 1, 3, 4), card(1, 1, 4, 3), card(2, 2, 3, 1))
+        val candidate = EventTemplateCandidate(4, "Dive into OCEAN!", "潜水部", .80, 3)
+        val matches = listOf("Seahorse", "Seaweed", "Sea Urchin").mapIndexed { index, name ->
+            InventoryTemplateCardMatch(index, true, .8, .2, listOf(candidate), index + 1, name)
+        }
+        val known = EventTemplateRecognition(
+            EventTemplateStatus.KNOWN_EVENT, 4, "Dive into OCEAN!", "潜水部", .80, .32,
+            3, 3, listOf(candidate), matches, 12,
+        )
+        assertEquals(listOf(
+            "活动模板：潜水部  置信度：80%",
+            "物品a：Seahorse  尺寸：3×1  剩余数量：4  置信度：80%",
+            "物品b：Seaweed  尺寸：4×1  剩余数量：3  置信度：80%",
+            "物品c：Sea Urchin  尺寸：3×2  剩余数量：1  置信度：80%",
+        ), result().copy(inventory = cards, eventTemplateRecognition = known).eventTemplateOverlayLines())
+
+        val ambiguous = known.copy(
+            status = EventTemplateStatus.AMBIGUOUS,
+            eventId = null,
+            eventName = null,
+            eventChineseName = null,
+            score = .59,
+            candidates = listOf(candidate.copy(score = .59)),
+            cards = emptyList(),
+        )
+        assertEquals(listOf(
+            "未匹配到已有活动  （潜在备选：潜水部  置信度：59%）",
+            "物品a：ItemII  尺寸：3×1  剩余数量：4",
+            "物品b：ItemIII  尺寸：4×1  剩余数量：3",
+            "物品c：ItemV  尺寸：3×2  剩余数量：1",
+        ), result().copy(inventory = cards, eventTemplateRecognition = ambiguous).eventTemplateOverlayLines())
     }
 }

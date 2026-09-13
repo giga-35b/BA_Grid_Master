@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "event": {
+    "name": "Dive into OCEAN!",
+    "slug": "dive-into-ocean",
+    "wikiUrl": "https://bluearchive.wiki/wiki/Dive_into_OCEAN!"
+  },
+  "sourceListUrl": "https://bluearchive.wiki/wiki/Events#eventtable:primary=jp&release=new",
+  "collectedAt": "2026-09-12T13:45:37.587Z",
+  "status": "downloaded_unreviewed",
+  "manualReview": "pending",
+  "expectedUniqueSizes": [
+    "2x1",
+    "3x1",
+    "4x1",
+    "2x2",
+    "3x2",
+    "4x2",
+    "3x3"
+  ],
+  "assets": [
+    {
+      "fileName": "Event_Treasure_861_02.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_02.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/3/39/Event_Treasure_861_02.png/300px-Event_Treasure_861_02.png",
+      "wikiWidth": 480,
+      "wikiHeight": 160,
+      "itemName": "Seahorse",
+      "rowText": "Seahorse 3x1 4 1 1 14 16 5 14 14 1 2 T2 4 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/3/39/Event_Treasure_861_02.png",
+      "size": {
+        "wiki": "3x1",
+        "normalized": "3x1"
+      },
+      "localFile": "raw/Event_Treasure_861_02.png",
+      "bytes": 69324,
+      "sha256": "1deb136ea8d84ba41bccb5536d4522cb1a6bd1390ddf44166cfd6b2a15f81ffa",
+      "png": {
+        "width": 480,
+        "height": 160,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_861_03.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_03.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/a/a9/Event_Treasure_861_03.png/25px-Event_Treasure_861_03.png",
+      "wikiWidth": 160,
+      "wikiHeight": 640,
+      "itemName": "Seaweed",
+      "rowText": "Seaweed 1x4 3 9 2 2 3 2 3 1 2 T3 1 T2 2 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/a/a9/Event_Treasure_861_03.png",
+      "size": {
+        "wiki": "1x4",
+        "normalized": "4x1"
+      },
+      "localFile": "raw/Event_Treasure_861_03.png",
+      "bytes": 68220,
+      "sha256": "0f8ac4eecdae9f4a7781d9ef293e6883fb599c01a06f59819898c049fda2bac2",
+      "png": {
+        "width": 160,
+        "height": 640,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_861_05.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_05.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/e/e0/Event_Treasure_861_05.png/150px-Event_Treasure_861_05.png",
+      "wikiWidth": 480,
+      "wikiHeight": 320,
+      "itemName": "Sea Urchin",
+      "rowText": "Sea Urchin 3x2 1 1 1 3 2 T4",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/e/e0/Event_Treasure_861_05.png",
+      "size": {
+        "wiki": "3x2",
+        "normalized": "3x2"
+      },
+      "localFile": "raw/Event_Treasure_861_05.png",
+      "bytes": 161484,
+      "sha256": "23cbb87c52f9fa6a74a20b84c6bc23e7cab6e0fe4720aacc6540e4d4d6633f93",
+      "png": {
+        "width": 480,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_861_01.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_01.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/e/e8/Event_Treasure_861_01.png/50px-Event_Treasure_861_01.png",
+      "wikiWidth": 160,
+      "wikiHeight": 320,
+      "itemName": "Sea Slug",
+      "rowText": "Sea Slug 1x2 3 3 1 2 1 2 3 2 1 2 T3 1 T2 2 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/e/e8/Event_Treasure_861_01.png",
+      "size": {
+        "wiki": "1x2",
+        "normalized": "2x1"
+      },
+      "localFile": "raw/Event_Treasure_861_01.png",
+      "bytes": 44982,
+      "sha256": "99fae8d8c8c78e4ead13f5b24924d4e0889173d3332a350b87ad6a853cbe2ead",
+      "png": {
+        "width": 160,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_861_04.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_04.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/9/91/Event_Treasure_861_04.png/100px-Event_Treasure_861_04.png",
+      "wikiWidth": 320,
+      "wikiHeight": 320,
+      "itemName": "Starfish",
+      "rowText": "Starfish 2x2 4 1 1 6 12 17 5 14 16 1 2 2 T2 4 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/9/91/Event_Treasure_861_04.png",
+      "size": {
+        "wiki": "2x2",
+        "normalized": "2x2"
+      },
+      "localFile": "raw/Event_Treasure_861_04.png",
+      "bytes": 73039,
+      "sha256": "8fd5d453dfeabcd0228667896cd1063f559282acae745be912ed179f1ef893df",
+      "png": {
+        "width": 320,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_861_06.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_06.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/0/0c/Event_Treasure_861_06.png/200px-Event_Treasure_861_06.png",
+      "wikiWidth": 640,
+      "wikiHeight": 320,
+      "itemName": "Seashell",
+      "rowText": "Seashell 4x2 1 3 2 1 2 T4",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/0/0c/Event_Treasure_861_06.png",
+      "size": {
+        "wiki": "4x2",
+        "normalized": "4x2"
+      },
+      "localFile": "raw/Event_Treasure_861_06.png",
+      "bytes": 120211,
+      "sha256": "b74a371b30d871e4651ded4bb3a0768f799caecb2ed18312c531faad1ec5880b",
+      "png": {
+        "width": 640,
+        "height": 320,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    },
+    {
+      "fileName": "Event_Treasure_861_07.png",
+      "filePageUrl": "https://bluearchive.wiki/wiki/File:Event_Treasure_861_07.png",
+      "displayedSrc": "https://static.wikitide.net/bluearchivewiki/thumb/d/d0/Event_Treasure_861_07.png/100px-Event_Treasure_861_07.png",
+      "wikiWidth": 480,
+      "wikiHeight": 480,
+      "itemName": "Turtle Shell",
+      "rowText": "Turtle Shell 3x3 1 3 2 2 1 1 2 2 1 2 1 1 1 T4 1 T3 2 T2 1 T1",
+      "sourceUrl": "https://static.wikitide.net/bluearchivewiki/d/d0/Event_Treasure_861_07.png",
+      "size": {
+        "wiki": "3x3",
+        "normalized": "3x3"
+      },
+      "localFile": "raw/Event_Treasure_861_07.png",
+      "bytes": 198822,
+      "sha256": "3fb4e6805215a74af7a6529d9aac8cc1ce8e3a0f9521d9fed16f35ff2db28244",
+      "png": {
+        "width": 480,
+        "height": 480,
+        "colorType": 6,
+        "hasAlpha": true
+      },
+      "reused": true,
+      "reviewStatus": "downloaded_unreviewed"
+    }
+  ]
+}

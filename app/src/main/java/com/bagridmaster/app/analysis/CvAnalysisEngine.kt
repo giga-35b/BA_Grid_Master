@@ -9,7 +9,8 @@ import com.bagridmaster.app.vision.BoardCellState
 import com.bagridmaster.app.vision.ItemTemplateStore
 import com.bagridmaster.app.vision.MlKitInventoryCountRecognizer
 import com.bagridmaster.app.vision.FragmentCompletionPlanner
-import com.bagridmaster.app.vision.LocalTemplateMatcher
+import com.bagridmaster.app.vision.TemplatePreviewNormalizer
+import com.bagridmaster.app.vision.EventTemplateMatcher
 import com.bagridmaster.app.vision.RgbaFrame
 import com.bagridmaster.app.vision.recoverSingleMissingCountFromThirtyCells
 import com.bagridmaster.app.debug.RecognitionDebugSnapshot
@@ -35,6 +36,7 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
     private val galleryFrameSource = LatestGalleryFrameSource(context)
     private val selectedFrameSource = SelectedGalleryFrameSource(context)
     private val calibration = BoardCalibrationRepository(context)
+    private val eventTemplateMatcher = EventTemplateMatcher(context.applicationContext)
 
     override suspend fun analyze(request: AnalysisRequest): AnalysisResult {
         val startedAt = System.nanoTime()
@@ -126,8 +128,8 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
         val stableInventory = ItemTemplateStore.recoverFinishedArtwork(ocrInventory)
         val previewStarted = System.nanoTime()
         val provisionalInventory = withContext(Dispatchers.Default) {
-            val matcher = LocalTemplateMatcher()
-            stableInventory.map { it.copy(templatePreview = matcher.preparePreview(it)) }
+            val previews = TemplatePreviewNormalizer().preparePreviews(stableInventory)
+            stableInventory.zip(previews) { card, preview -> card.copy(templatePreview = preview) }
         }
         var timings = AnalysisTimings(inputMs = inputMs, boardMs = boardMs, inventoryOcrMs = ocrMs,
             templatePreparationMs = elapsedMillis(previewStarted))
@@ -145,6 +147,11 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
         )
         recovered.note?.let { notes += it }
         val inventory = recovered.inventory
+        val eventTemplateStarted = System.nanoTime()
+        val eventTemplateRecognition = withContext(Dispatchers.Default) {
+            eventTemplateMatcher.match(inventory)
+        }
+        timings = timings.copy(eventTemplateMs = elapsedMillis(eventTemplateStarted))
         if (inventory.any { !it.isFinished && (it.shape == null || it.remainingCount == null) }) {
             notes += "形状或数量不完整，暂缓额外探索，仅保留碎片补全建议"
         }
@@ -189,6 +196,7 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
             boardObjects = objects,
             boardContentScore = detection.boardContentScore,
             diagnosticNotes = notes,
+            eventTemplateRecognition = eventTemplateRecognition,
             statusText = when {
                 boardCells.any { it.state == BoardCellState.UNCERTAIN } -> "存在待确认格 · 请重新识别"
                 recommendations.isEmpty() -> "暂无可靠建议"

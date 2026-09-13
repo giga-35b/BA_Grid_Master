@@ -2,20 +2,38 @@ package com.bagridmaster.app.debug
 
 import com.bagridmaster.app.analysis.itemCode
 import com.bagridmaster.app.overlay.displayAddress
+import com.bagridmaster.app.overlay.eventTemplateOverlayLines
 import com.bagridmaster.app.analysis.AnalysisResult
 import com.bagridmaster.app.analysis.BoardObjectPhase
 import com.bagridmaster.app.analysis.ScreenRegion
 import com.bagridmaster.app.analysis.cellAddress
 import com.bagridmaster.app.vision.BoardCellState
+import kotlin.math.roundToInt
 
 data class DebugAnnotation(
     val region: ScreenRegion, val label: String, val color: Int,
     val bottomLabel: Boolean = false, val aboveLabel: Boolean = false,
     val centerLabel: Boolean = false, val emphasis: Boolean = false,
+    val textOnly: Boolean = false,
 )
 
 /** Capture-pixel coordinates only: the preview must not apply overlay/system-bar offsets. */
 fun AnalysisResult.debugAnnotations(): List<DebugAnnotation> = buildList {
+    if (eventTemplateRecognition != null) {
+        val width = frameWidthPx.takeIf { it > 0 } ?: geometry.board.region.right
+        val unit = width / 1280f
+        val lineStep = (17f * unit).roundToInt().coerceAtLeast(14)
+        eventTemplateOverlayLines().forEachIndexed { line, label ->
+            val top = 4 + line * lineStep
+            add(DebugAnnotation(
+                ScreenRegion(8, top, 8, top),
+                label,
+                0xFFFFFFFF.toInt(),
+                emphasis = true,
+                textOnly = true,
+            ))
+        }
+    }
     val board = geometry.board
     add(DebugAnnotation(board.region, "棋盘 ${board.columns}×${board.rows}", 0xFF50DDFF.toInt(), aboveLabel = true))
     boardCells.forEach { cell ->
@@ -55,3 +73,6 @@ fun AnalysisResult.debugAnnotations(): List<DebugAnnotation> = buildList {
         add(DebugAnnotation(region, "建议 ${cell.displayAddress()}", 0xFF38E8C6.toInt(), centerLabel = true, emphasis = true))
     }
 }
+
+
+private fun annotationPercent(value: Double): String = "${(value * 100).roundToInt()}%"

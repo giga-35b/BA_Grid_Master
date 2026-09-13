@@ -1,0 +1,103 @@
+{
+  "description": "Board-only dataset expectations. Regions are stable scene references; small detector jitter is handled by board_audit.py tolerances.",
+  "groups": [
+    {
+      "glob": "202608292110_1st_round/*.jpg",
+      "region": [
+        1145,
+        260,
+        2190,
+        841
+      ],
+      "exclude": [
+        "202608292110_1st_round/Screenshot_2026-08-29-21-11-21-376_com.YostarJP..jpg"
+      ],
+      "source": "continuous-sequence median of verified App detections"
+    },
+    {
+      "glob": "video/202609021145_cn1_frames/*.jpg",
+      "region": [
+        609,
+        134,
+        1177,
+        451
+      ],
+      "source": "continuous fixed-camera sequence; late frames must keep the same row phase"
+    }
+  ],
+  "regions": {
+    "regressions/board-one-row-phase-slip-20260909.png": [
+      1146,
+      263,
+      2185,
+      840
+    ],
+    "regressions/finish-tray-20260902.jpg": [
+      919,
+      221,
+      1747,
+      681
+    ],
+    "regressions/gallery-20260830-104931.jpg": [
+      1148,
+      261,
+      2189,
+      839
+    ],
+    "regressions/new-theme-color-blocks-20260910.jpg": [
+      1137,
+      432,
+      2302,
+      1081
+    ],
+    "regressions/new-theme-tray-shift-20260912.png": [
+      1144,
+      258,
+      2185,
+      836
+    ],
+    "regressions/multicolor-rectangular-items-20260902.jpg": [
+      610,
+      136,
+      1178,
+      452
+    ],
+    "regressions/shell-corner-20260831-112136.jpg": [
+      613,
+      138,
+      1168,
+      447
+    ],
+    "regressions/three-sided-fragments-square-item-20260902.jpg": [
+      610,
+      134,
+      1176,
+      449
+    ],
+    "regressions/two-by-two-background-edge-20260908.png": [
+      1149,
+      261,
+      2188,
+      838
+    ],
+    "regressions/two-by-two-clean-opposites-20260908.png": [
+      1149,
+      263,
+      2189,
+      840
+    ],
+    "regressions/two-by-two-edge-occupancy-20260909.png": [
+      1148,
+      261,
+      2189,
+      839
+    ]
+  },
+  "no_board": [
+    "202608292110_1st_round/Screenshot_2026-08-29-21-11-21-376_com.YostarJP..jpg",
+    "others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_00.11_[2026.08.29_22.27.39].png",
+    "others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_00.14_[2026.08.29_22.28.03].png",
+    "others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_00.46_[2026.08.29_22.28.20].png",
+    "others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_05.23_[2026.08.29_22.28.36].png"
+  ]
+}

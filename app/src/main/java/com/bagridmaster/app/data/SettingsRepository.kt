@@ -15,6 +15,7 @@ import com.bagridmaster.app.model.OverlayContentMode
 import com.bagridmaster.app.model.StrategyAlgorithm
 import com.bagridmaster.app.model.ImageInputMode
 import com.bagridmaster.app.model.normalizedBubbleSize
+import com.bagridmaster.app.model.normalizedEventTemplateOverlayTextSize
 import com.bagridmaster.app.model.normalizedTemporaryHideSeconds
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
@@ -49,6 +50,9 @@ class SettingsRepository(context: Context) {
     suspend fun setShowBoardHeaders(value: Boolean) = update(Keys.SHOW_BOARD_HEADERS, value)
     suspend fun setShowKnownObjects(value: Boolean) = update(Keys.SHOW_KNOWN_OBJECTS, value)
     suspend fun setShowInventoryInfo(value: Boolean) = update(Keys.SHOW_INVENTORY_INFO, value)
+    suspend fun setShowEventTemplateOverlay(value: Boolean) = update(Keys.SHOW_EVENT_TEMPLATE_OVERLAY, value)
+    suspend fun setEventTemplateOverlayTextSize(value: Float) =
+        update(Keys.EVENT_TEMPLATE_OVERLAY_TEXT_SIZE, normalizedEventTemplateOverlayTextSize(value))
     suspend fun setExperienceCalibrationEnabled(value: Boolean) = update(Keys.EXPERIENCE_CALIBRATION, value)
     suspend fun setBlackBorderDetectionEnabled(value: Boolean) = update(Keys.BLACK_BORDER_DETECTION, value)
     suspend fun setImageInputMode(value: ImageInputMode?) {
@@ -88,6 +92,10 @@ class SettingsRepository(context: Context) {
         showBoardHeaders = preferences[Keys.SHOW_BOARD_HEADERS] ?: true,
         showKnownObjects = preferences[Keys.SHOW_KNOWN_OBJECTS] ?: true,
         showInventoryInfo = preferences[Keys.SHOW_INVENTORY_INFO] ?: true,
+        showEventTemplateOverlay = preferences[Keys.SHOW_EVENT_TEMPLATE_OVERLAY] ?: true,
+        eventTemplateOverlayTextSp = normalizedEventTemplateOverlayTextSize(
+            preferences[Keys.EVENT_TEMPLATE_OVERLAY_TEXT_SIZE] ?: 10.5f,
+        ),
         experienceCalibrationEnabled = preferences[Keys.EXPERIENCE_CALIBRATION] ?: true,
         blackBorderDetectionEnabled = preferences[Keys.BLACK_BORDER_DETECTION] ?: true,
         imageInputMode = preferences[Keys.IMAGE_INPUT_MODE]?.let { saved -> ImageInputMode.entries.firstOrNull { it.name == saved } }
@@ -112,6 +120,8 @@ class SettingsRepository(context: Context) {
         val SHOW_BOARD_HEADERS = booleanPreferencesKey("show_board_headers")
         val SHOW_KNOWN_OBJECTS = booleanPreferencesKey("show_known_objects")
         val SHOW_INVENTORY_INFO = booleanPreferencesKey("show_inventory_info")
+        val SHOW_EVENT_TEMPLATE_OVERLAY = booleanPreferencesKey("show_event_template_overlay")
+        val EVENT_TEMPLATE_OVERLAY_TEXT_SIZE = floatPreferencesKey("event_template_overlay_text_size_sp")
         val EXPERIENCE_CALIBRATION = booleanPreferencesKey("experience_calibration_enabled")
         val BLACK_BORDER_DETECTION = booleanPreferencesKey("black_border_detection_enabled")
         val IMAGE_INPUT_MODE = stringPreferencesKey("image_input_mode")

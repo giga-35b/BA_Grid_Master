@@ -77,6 +77,15 @@ fun AnalysisResult.debugReport(): String = buildString {
             appendLine("完成状态：${item.finishEvidence} / 中央区 OCR「${item.finishText.replace('\n', ' ')}」")
         }
     }
+    eventTemplateRecognition?.let { match ->
+        appendLine("\n预置活动贴图匹配")
+        appendLine("${match.status.label}：${match.eventId?.let { "E$it " }.orEmpty()}${match.eventChineseName.orEmpty()} · 得分${percent(match.score)} · 差距${percent(match.margin)} · 可见${match.usableCards} · 支持${match.supportingCards} · ${match.elapsedMs} ms")
+        match.cards.forEach { card ->
+            val candidates = card.candidates.joinToString("；") { "E${it.eventId}${it.eventChineseName} ${percent(it.score)}" }
+            val assignment = card.assignedItemName?.let { "；关联 $it${if (card.inferredFromEvent) "（活动+规格推断）" else ""}" }.orEmpty()
+            appendLine("物品${itemCode(card.cardIndex)}：${if (card.usable) candidates else "不参与外观投票"}$assignment")
+        }
+    }
     appendLine("\n格子：·未开 S勾选 E空 L点亮 C完成剪影 ?待确认")
     appendLine("  " + (0 until geometry.board.columns).joinToString(" ") { ('A' + it).toString() })
     for (row in 0 until geometry.board.rows) {
