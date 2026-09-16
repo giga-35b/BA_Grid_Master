@@ -14,7 +14,7 @@ import org.junit.Test
 
 class LocalTemplateMatcherTest {
     @Test fun matchesSeahorseMiddleInReportedGalleryFrame() {
-        val (frame, detection) = load("dataset/regressions/gallery-20260830-104931.jpg")
+        val (frame, detection) = load("dataset/202609140000_misc_samples/sample0403_origin1.jpg")
         val item = BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, detection.itemCards)
             .single { it.phase == BoardObjectPhase.LIT }
         val result = LocalTemplateMatcher().match(frame, detection.geometry.board, detection.boardCells, item, detection.itemCards)
@@ -33,34 +33,34 @@ class LocalTemplateMatcherTest {
 
     @Test fun prealignmentMatchesAllKnownEndAndMiddleSections() {
         val cases = mapOf(
-            "21-06-37-762" to setOf("B1", "B2", "B3"),
-            "21-07-58-619" to setOf("B4", "C4", "D4", "E4"),
-            "21-08-44-066" to setOf("A5", "B5", "C5", "D5"),
-            "21-09-05-966" to setOf("E5", "F5", "G5"),
-            "21-09-43-626" to setOf("D1", "E1", "D2", "E2", "D3", "E3"),
-            "21-10-18-410" to setOf("G2", "G3", "G4"),
-            "21-10-58-958" to setOf("F1", "F2", "F3", "F4"),
-            "21-11-11-314" to setOf("I1", "I2", "I3"))
-        for ((time, expected) in cases) {
-            val (frame, detection) = load("dataset/202608292110_1st_round/Screenshot_2026-08-29-${time}_com.YostarJP..jpg")
+            "sample0103_origin1.jpg" to setOf("B1", "B2", "B3"),
+            "sample0105_origin1.jpg" to setOf("B4", "C4", "D4", "E4"),
+            "sample0108_origin1.jpg" to setOf("A5", "B5", "C5", "D5"),
+            "sample0110_origin1.jpg" to setOf("E5", "F5", "G5"),
+            "sample0113_origin1.jpg" to setOf("D1", "E1", "D2", "E2", "D3", "E3"),
+            "sample0116_origin1.jpg" to setOf("G2", "G3", "G4"),
+            "sample0118_origin1.jpg" to setOf("F1", "F2", "F3", "F4"),
+            "sample0119_origin1.jpg" to setOf("I1", "I2", "I3"))
+        for ((name, expected) in cases) {
+            val (frame, detection) = load("dataset/202608292110_1st_round/$name")
             for (item in BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, detection.itemCards).filter { it.phase == BoardObjectPhase.LIT }) {
                 val result = LocalTemplateMatcher().match(frame, detection.geometry.board, detection.boardCells, item, detection.itemCards)
-                println("$time ${item.observedCells} match=$result")
-                assertEquals("$time best footprint", expected, result.candidates.first().cells.map { cellAddress(it.row, it.column) }.toSet())
-                assertTrue("$time $result", result.accepted)
+                println("$name ${item.observedCells} match=$result")
+                assertEquals("$name best footprint", expected, result.candidates.first().cells.map { cellAddress(it.row, it.column) }.toSet())
+                assertTrue("$name $result", result.accepted)
                 assertNotNull(result.candidates.first().preRotationDegrees)
                 assertTrue(result.candidates.all { it.cells.containsAll(item.observedCells) })
             }
             val completion = FragmentCompletionPlanner().analyze(frame, detection, detection.itemCards)
             val addresses = completion.recommendations.map { cellAddress(it.row, it.column) }.toSet()
-            println("$time final completion=$addresses objects=${completion.objects.filter { it.phase == BoardObjectPhase.LIT }}")
-            assertTrue("$time invented cells: $addresses", addresses.all { it in expected })
-            assertTrue("$time must retain a useful completion", addresses.isNotEmpty())
+            println("$name final completion=$addresses objects=${completion.objects.filter { it.phase == BoardObjectPhase.LIT }}")
+            assertTrue("$name invented cells: $addresses", addresses.all { it in expected })
+            assertTrue("$name must retain a useful completion", addresses.isNotEmpty())
         }
     }
 
     @Test fun identicalCandidateTypesDoNotInventCertainty() {
-        val (frame, detection) = load("dataset/regressions/gallery-20260830-104931.jpg")
+        val (frame, detection) = load("dataset/202609140000_misc_samples/sample0403_origin1.jpg")
         val item = BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, detection.itemCards).single()
         val original = detection.itemCards.first()
         val result = LocalTemplateMatcher().match(frame, detection.geometry.board, detection.boardCells,
@@ -70,7 +70,7 @@ class LocalTemplateMatcherTest {
     }
 
     @Test fun shuffledPixelsWithSameColorsCannotPassSpatialMatch() {
-        val (frame, detection) = load("dataset/regressions/gallery-20260830-104931.jpg")
+        val (frame, detection) = load("dataset/202609140000_misc_samples/sample0403_origin1.jpg")
         val item = BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, detection.itemCards).single()
         val card = detection.itemCards.first()
         val bytes = card.spriteTemplate.rgba8888
@@ -83,7 +83,7 @@ class LocalTemplateMatcherTest {
     }
 
     @Test fun partialMatchingWorksAtDifferentScreenshotSizes() {
-        val (original, _) = load("dataset/regressions/gallery-20260830-104931.jpg")
+        val (original, _) = load("dataset/202609140000_misc_samples/sample0403_origin1.jpg")
         for (width in listOf(1280, 1800)) {
             val height = original.height * width / original.width
             val bytes = ByteArray(width * height * 4)
@@ -100,26 +100,26 @@ class LocalTemplateMatcherTest {
     }
 
     @Test fun endSectionsAndFinishSurviveResizedJpegScreenshots() {
-        val cases = mapOf("21-10-18-410" to setOf("G3", "G4"), "21-11-11-314" to setOf("I2", "I3"),
-            "21-10-58-958" to setOf("F2", "F3", "F4"), "21-09-05-966" to setOf("E5", "F5"))
-        for ((time, expected) in cases) for (width in listOf(1280, 1800, 1920)) {
-            val (original, _) = load("dataset/202608292110_1st_round/Screenshot_2026-08-29-${time}_com.YostarJP..jpg")
+        val cases = mapOf("sample0116_origin1.jpg" to setOf("G3", "G4"), "sample0119_origin1.jpg" to setOf("I2", "I3"),
+            "sample0118_origin1.jpg" to setOf("F2", "F3", "F4"), "sample0110_origin1.jpg" to setOf("E5", "F5"))
+        for ((name, expected) in cases) for (width in listOf(1280, 1800, 1920)) {
+            val (original, _) = load("dataset/202608292110_1st_round/$name")
             val frame = resizedJpeg(original, width)
             val detection = checkNotNull(GameVisionDetector().analyze(frame))
             val completion = FragmentCompletionPlanner().analyze(frame, detection, detection.itemCards)
             val lit = completion.objects.single { it.phase == BoardObjectPhase.LIT }
-            println("RESIZED $time width=$width match=${lit.localMatch}")
-            assertEquals("$time width=$width", expected, completion.recommendations.map { cellAddress(it.row, it.column) }.toSet())
-            assertTrue("$time width=$width ${lit.localMatch}", lit.localMatch?.accepted == true)
-            if (time != "21-09-05-966") {
-                FinishLabelDetector.detect(detection.itemCards[2].spriteTemplate) { println("FINISH $time width=$width $it") }
-                assertTrue("$time width=$width Finish", detection.itemCards[2].isFinished)
+            println("RESIZED $name width=$width match=${lit.localMatch}")
+            assertEquals("$name width=$width", expected, completion.recommendations.map { cellAddress(it.row, it.column) }.toSet())
+            assertTrue("$name width=$width ${lit.localMatch}", lit.localMatch?.accepted == true)
+            if (name != "sample0110_origin1.jpg") {
+                FinishLabelDetector.detect(detection.itemCards[2].spriteTemplate) { println("FINISH $name width=$width $it") }
+                assertTrue("$name width=$width Finish", detection.itemCards[2].isFinished)
             }
         }
     }
 
     @Test fun mixedSquareAndNonSquareTypesMustNotPretendSquareWasCompared() {
-        val (frame, detection) = load("dataset/regressions/gallery-20260830-104931.jpg")
+        val (frame, detection) = load("dataset/202609140000_misc_samples/sample0403_origin1.jpg")
         val item = BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, detection.itemCards).single()
         val square = detection.itemCards.first().copy(index = 3, shape = ItemShape(2, 2,
             setOf(ShapeCell(0, 0), ShapeCell(0, 1), ShapeCell(1, 0), ShapeCell(1, 1))))
@@ -135,13 +135,15 @@ class LocalTemplateMatcherTest {
             setOf("D1", "E1", "D2", "E2", "D3", "E3"), setOf("G2", "G3", "G4"),
             setOf("F1", "F2", "F3", "F4"), setOf("I1", "I2", "I3"))
         val folder = sequenceOf(File("dataset/202608292110_1st_round"), File("../dataset/202608292110_1st_round")).first { it.exists() }
-        val samples = folder.listFiles()!!.filter { it.extension == "jpg" && !it.name.contains("21-11-32") }
+        val samples = folder.listFiles()!!.filter {
+            it.extension == "jpg" && it.name != "sample0121_origin1.jpg"
+        }
         assertTrue(samples.size >= 30)
         var acceptedCount = 0
         for (sample in samples) {
             val frame = readFrame(sample.absolutePath)
             val detected = GameVisionDetector().analyze(frame)
-            if (sample.name.contains("21-11-21")) {
+            if (sample.name == "sample0120_origin1.jpg") {
                 // This is the dimmed end-of-round prompt, not an active treasure board.
                 assertNull("end-of-round overlay must remain rejected", detected)
                 continue

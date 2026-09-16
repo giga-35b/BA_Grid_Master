@@ -14,7 +14,8 @@ data class FragmentCompletion(
 
 /** Texture alignment first, shape-constrained edge continuation only when alignment is uncertain. */
 class FragmentCompletionPlanner {
-    fun analyze(frame: RgbaFrame, detection: GameVisionDetection, cards: List<ItemCardRecognition>): FragmentCompletion {
+    fun analyze(frame: RgbaFrame, detection: GameVisionDetection, cards: List<ItemCardRecognition>,
+                templateMatchingEnabled: Boolean = true): FragmentCompletion {
         val objectStarted = System.nanoTime()
         val recognition = BoardObjectRecognizer().recognizeWithCorrections(
             frame, detection.geometry.board, detection.boardCells, cards)
@@ -22,9 +23,9 @@ class FragmentCompletionPlanner {
         val boardCells = recognition.cells
         val objectMs = elapsedMillis(objectStarted)
         val matchStarted = System.nanoTime()
-        val matcher = LocalTemplateMatcher()
+        val matcher = if (templateMatchingEnabled) LocalTemplateMatcher() else null
         val matched = objects.map { item ->
-            if (item.phase != BoardObjectPhase.LIT) item else item.copy(
+            if (item.phase != BoardObjectPhase.LIT || matcher == null) item else item.copy(
                 localMatch = matcher.match(frame, detection.geometry.board, boardCells, item, cards))
         }
         val consolidated = mergeDisconnectedLitObjects(

@@ -38,6 +38,7 @@ class BoardStrategySolverTest {
                     configuration.items,
                     algorithm,
                     sampleBudget = 25_000,
+                    extraLookaheadSteps = 1,
                 ).first()
                 val firstCell = GridCell(first.row, first.column)
                 val second = solver.rankComputed(
@@ -45,6 +46,7 @@ class BoardStrategySolverTest {
                     configuration.items,
                     algorithm,
                     sampleBudget = 25_000,
+                    extraLookaheadSteps = 1,
                 ).first()
                 val entry = PresetOpeningBook.get(configuration, algorithm)
                 assertEquals(address(first), address(entry.first))

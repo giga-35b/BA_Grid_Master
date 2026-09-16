@@ -17,6 +17,7 @@ import com.bagridmaster.app.model.ImageInputMode
 import com.bagridmaster.app.model.normalizedBubbleSize
 import com.bagridmaster.app.model.normalizedEventTemplateOverlayTextSize
 import com.bagridmaster.app.model.normalizedTemporaryHideSeconds
+import com.bagridmaster.app.model.normalizedExtraLookaheadSteps
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -55,6 +56,8 @@ class SettingsRepository(context: Context) {
         update(Keys.EVENT_TEMPLATE_OVERLAY_TEXT_SIZE, normalizedEventTemplateOverlayTextSize(value))
     suspend fun setExperienceCalibrationEnabled(value: Boolean) = update(Keys.EXPERIENCE_CALIBRATION, value)
     suspend fun setBlackBorderDetectionEnabled(value: Boolean) = update(Keys.BLACK_BORDER_DETECTION, value)
+    suspend fun setPresetItemTemplatesEnabled(value: Boolean) = update(Keys.PRESET_ITEM_TEMPLATES, value)
+    suspend fun setExtraLookaheadSteps(value: Int) = update(Keys.EXTRA_LOOKAHEAD_STEPS, normalizedExtraLookaheadSteps(value))
     suspend fun setImageInputMode(value: ImageInputMode?) {
         dataStore.edit { preferences ->
             if (value == null) preferences.remove(Keys.IMAGE_INPUT_MODE)
@@ -98,6 +101,8 @@ class SettingsRepository(context: Context) {
         ),
         experienceCalibrationEnabled = preferences[Keys.EXPERIENCE_CALIBRATION] ?: true,
         blackBorderDetectionEnabled = preferences[Keys.BLACK_BORDER_DETECTION] ?: true,
+        presetItemTemplatesEnabled = preferences[Keys.PRESET_ITEM_TEMPLATES] ?: true,
+        extraLookaheadSteps = normalizedExtraLookaheadSteps(preferences[Keys.EXTRA_LOOKAHEAD_STEPS] ?: 0),
         imageInputMode = preferences[Keys.IMAGE_INPUT_MODE]?.let { saved -> ImageInputMode.entries.firstOrNull { it.name == saved } }
             ?: ImageInputMode.SCREEN_CAPTURE,
         hasSelectedImageSource = ImageInputMode.entries.any { it.name == preferences[Keys.IMAGE_INPUT_MODE] },
@@ -124,6 +129,8 @@ class SettingsRepository(context: Context) {
         val EVENT_TEMPLATE_OVERLAY_TEXT_SIZE = floatPreferencesKey("event_template_overlay_text_size_sp")
         val EXPERIENCE_CALIBRATION = booleanPreferencesKey("experience_calibration_enabled")
         val BLACK_BORDER_DETECTION = booleanPreferencesKey("black_border_detection_enabled")
+        val PRESET_ITEM_TEMPLATES = booleanPreferencesKey("preset_item_templates_enabled")
+        val EXTRA_LOOKAHEAD_STEPS = intPreferencesKey("extra_lookahead_steps")
         val IMAGE_INPUT_MODE = stringPreferencesKey("image_input_mode")
         val BUBBLE_X = intPreferencesKey("bubble_x")
         val BUBBLE_Y = intPreferencesKey("bubble_y")

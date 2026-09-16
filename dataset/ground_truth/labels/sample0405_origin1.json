@@ -1,0 +1,403 @@
+{
+  "schema": "ba-grid-ground-truth-v1",
+  "sample": "sample0405_origin1",
+  "source_image": "202609140000_misc_samples/sample0405_origin1.jpg",
+  "board_present": true,
+  "event": {
+    "event_id": 3,
+    "name": "A Flower Blooms Among The Hundred ～ Honorable Sea Showdown ～",
+    "name_zh": "百花缭乱泳装"
+  },
+  "sequence_id": "isolated-0405",
+  "resolution": {
+    "width": 2400,
+    "height": 1500
+  },
+  "board_region": {
+    "left": 1138,
+    "top": 435,
+    "right": 2301,
+    "bottom": 1081
+  },
+  "inventory": [
+    {
+      "slot": "a",
+      "item_name": "Rifle Water Gun",
+      "preset_item_index": 5,
+      "size": {
+        "columns": 3,
+        "rows": 2
+      },
+      "native_png_grid": {
+        "columns": 3,
+        "rows": 2
+      },
+      "remaining_count": 2,
+      "finished": false,
+      "source": "原图物品栏复核"
+    },
+    {
+      "slot": "b",
+      "item_name": "Waterproof Smartphone Case",
+      "preset_item_index": 2,
+      "size": {
+        "columns": 3,
+        "rows": 1
+      },
+      "native_png_grid": {
+        "columns": 3,
+        "rows": 1
+      },
+      "remaining_count": 5,
+      "finished": false,
+      "source": "原图物品栏复核"
+    },
+    {
+      "slot": "c",
+      "item_name": "Sunscreen",
+      "preset_item_index": 1,
+      "size": {
+        "columns": 2,
+        "rows": 1
+      },
+      "native_png_grid": {
+        "columns": 1,
+        "rows": 2
+      },
+      "remaining_count": 2,
+      "finished": false,
+      "source": "原图物品栏复核"
+    }
+  ],
+  "cells": [
+    {
+      "address": "A1",
+      "row": 0,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B1",
+      "row": 0,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C1",
+      "row": 0,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D1",
+      "row": 0,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E1",
+      "row": 0,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F1",
+      "row": 0,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G1",
+      "row": 0,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H1",
+      "row": 0,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I1",
+      "row": 0,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A2",
+      "row": 1,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B2",
+      "row": 1,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C2",
+      "row": 1,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D2",
+      "row": 1,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E2",
+      "row": 1,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F2",
+      "row": 1,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G2",
+      "row": 1,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H2",
+      "row": 1,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I2",
+      "row": 1,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A3",
+      "row": 2,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B3",
+      "row": 2,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C3",
+      "row": 2,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D3",
+      "row": 2,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E3",
+      "row": 2,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F3",
+      "row": 2,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G3",
+      "row": 2,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H3",
+      "row": 2,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I3",
+      "row": 2,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A4",
+      "row": 3,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B4",
+      "row": 3,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C4",
+      "row": 3,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D4",
+      "row": 3,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E4",
+      "row": 3,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F4",
+      "row": 3,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G4",
+      "row": 3,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H4",
+      "row": 3,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I4",
+      "row": 3,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A5",
+      "row": 4,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B5",
+      "row": 4,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C5",
+      "row": 4,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D5",
+      "row": 4,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E5",
+      "row": 4,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F5",
+      "row": 4,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G5",
+      "row": 4,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H5",
+      "row": 4,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I5",
+      "row": 4,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    }
+  ],
+  "lit_objects": [],
+  "silhouettes": [],
+  "rotation_convention": "counter-clockwise degrees from the native preset PNG canvas",
+  "template_coordinate_convention": "one-based row/column in the unrotated native preset PNG grid",
+  "evaluation": {
+    "include_in_default_cv_metrics": true,
+    "exclusion_reason": null
+  },
+  "review": {
+    "status": "verified",
+    "verified_on": "2026-09-16",
+    "source": "生产CV候选+原图目视复核",
+    "issues": []
+  }
+}

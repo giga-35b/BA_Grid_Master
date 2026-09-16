@@ -43,6 +43,17 @@ class KnownObjectAnnotationsTest {
         assertEquals(board.cellRegion(0, BoardCellState.OPEN_EMPTY.ordinal), mark.region)
     }
 
+    @Test fun acceptedEstimatedRectangleIsSeparateFromObservedCells() {
+        val item = obj(BoardObjectPhase.LIT, 1, GridCell(3, 5)).copy(
+            estimatedFootprint = (3..4).flatMap { r -> (5..7).map { c -> GridCell(r,c) } }.toSet())
+        val marks = knownObjectAnnotations(board, listOf(item), emptyList())
+        assertEquals(2, marks.size)
+        assertEquals("b 推定 F4:H5", marks.first().label)
+        assertEquals(0xFFFFFF40.toInt(), marks.first().color)
+        assertEquals("b 点亮", marks.last().label)
+        assertEquals(1, item.observedCells.size)
+    }
+
     @Test fun uncertainTypesAreNotInventedAndOutOfBoundsIgnored() {
         val unknown = obj(BoardObjectPhase.LIT, null, GridCell(0, 0), GridCell(-1, 0))
         val ambiguous = unknown.copy(possibleItemIndices = listOf(0, 2))

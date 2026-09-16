@@ -24,6 +24,8 @@ data class GameVisionDetection(
     val strictSquareFitUsed: Boolean = false,
     val strictSquareFitConfidence: Double = 0.0,
     val strictSquareAnchorCount: Int = 0,
+    /** True only when failed initial inventory validation required a bounded retry. */
+    val initialInventoryRecoveryUsed: Boolean = false,
 )
 
 data class BoundaryOccupancySide(
@@ -197,6 +199,10 @@ class GameVisionDetector : FrameGeometryDetector {
                 cell.state == BoardCellState.OPEN_EMPTY || cell.state == BoardCellState.UNCERTAIN
             } else cell.state == BoardCellState.CLOSED
             if (!eligible) return@mapNotNull null
+            // A zero/absent alternative is NOT a tied visual hypothesis. Counts cannot create
+            // evidence for an empty/covered cell, especially before silhouettes are classified.
+            val alternative = if (needClosed) scores.closedScore else scores.emptyScore
+            if (alternative < 0.35 || scores.fragmentScore >= 0.50) return@mapNotNull null
             val margin = scores.closedScore - scores.emptyScore
             val visuallyCompatible = if (needClosed) margin >= -maximumVisualShift else margin <= maximumVisualShift
             if (!visuallyCompatible) null else cell to margin
@@ -222,11 +228,10 @@ class GameVisionDetector : FrameGeometryDetector {
         viewport: ScreenRegion,
         squareFit: StrictSquareFit? = null,
     ): GameVisionDetection? {
-        val traySelection = locateItemTrayCandidates(gray, board.region, viewport)
-            .map { candidate ->
+        fun recognizeTray(candidate: TrayCandidate): TraySelection {
                 val candidateCards = recognizeItemCards(frame, candidate.region)
                 val labelPairs = candidateCards.map { card -> hasInventoryLabelPair(frame, card.cardRegion) }
-                TraySelection(
+                return TraySelection(
                     region = candidate.region,
                     cards = candidateCards,
                     latticeScore = candidate.score,
@@ -234,23 +239,62 @@ class GameVisionDetector : FrameGeometryDetector {
                         candidateCards[index].shape != null || candidateCards[index].isFinished || labelPairs[index]
                     },
                     finishCardCount = candidateCards.count { it.isFinished },
+                    structureScore = candidate.structureScore,
+                    labelPairCount = labelPairs.count { it },
                 )
-            }
-            .maxWithOrNull(compareBy<TraySelection>(
+        }
+        val ranking = compareBy<TraySelection>(
                 // A completed card is still a real third card. Its central Finish banner and
                 // dimmed shape/count badges must beat a shifted lattice containing two live
                 // cards plus scenery.
                 { it.validCardCount },
+                { it.structureScore },
+                { it.labelPairCount },
                 { it.finishCardCount },
                 { it.cards.count { card -> card.shape != null } },
                 { it.cards.map { card -> card.confidence }.average() },
                 { it.latticeScore },
-            ))
-        val tray = traySelection?.region
-        val cards = traySelection?.cards.orEmpty()
+            )
+        val legacy = locateItemTrayCandidates(gray, board.region, viewport).map(::recognizeTray)
+        // Keep already-complete three-card observations on the original inexpensive path.
+        // Ambiguous crops (including all-null shapes) get independent top/bottom hypotheses
+        // BEFORE the first scene validation, rather than relying on post-success repair.
+        val legacyBest = legacy.maxWithOrNull(compareBy<TraySelection>(
+            { it.validCardCount }, { it.finishCardCount },
+            { it.cards.count { card -> card.shape != null } },
+            { it.cards.map { card -> card.confidence }.average() }, { it.latticeScore },
+        ))
+        val complete = legacyBest?.takeIf { it.cards.all { card ->
+            card.shape != null && card.confidence >= .85
+        } }
+        val soundFrame = if (complete == null && legacyBest != null && legacyBest.validCardCount == 3 &&
+            InventoryRecognitionRecovery().hasCompleteFrame(frame, legacyBest.region)) legacyBest else null
+        val traySelection = complete ?: soundFrame ?: (legacy + ThreeCardTrayLocator().locate(frame, board.region, viewport)
+            .map { recognizeTray(TrayCandidate(it.region, it.score * 100.0, it.score)) }).maxWithOrNull(ranking)
+        var tray = traySelection?.region
+        var cards = traySelection?.cards.orEmpty()
+        var initialRecoveryUsed = false
         val boardEvidence = inspectBoard(frame, board)
-        val recognizedShapes = cards.count { it.shape != null }
         val uncertainCells = boardEvidence.cells.count { it.state == BoardCellState.UNCERTAIN }
+        // A strong board with a failed inventory must be allowed to reach bounded recovery.
+        // Do not weaken final scene validation or accept a board-only result.
+        val initiallyRecognized = cards.count { it.shape != null }
+        if (tray != null && cards.size == 3 && boardEvidence.contentScore >= .70 &&
+            squareFit != null && squareFit.anchorCount >= 4 &&
+            (initiallyRecognized == 0 || (initiallyRecognized == 1 && uncertainCells >= 3))) {
+            val provisional = GameVisionDetection(
+                geometry = RecognitionGeometry(board = board, itemTray = tray, detectorLabel = "inventory validation pending"),
+                itemCards = cards, boardContentScore = boardEvidence.contentScore,
+                boardCells = boardEvidence.cells, fragmentEdges = boardEvidence.fragmentEdges,
+            )
+            val repaired = InventoryRecognitionRecovery().recover(frame, provisional)
+            if (repaired.diagnostic.applied) {
+                initialRecoveryUsed = true
+                tray = repaired.detection.geometry.itemTray
+                cards = repaired.detection.itemCards
+            }
+        }
+        val recognizedShapes = cards.count { it.shape != null }
         if (boardEvidence.contentScore < MIN_BOARD_CONTENT_SCORE || cards.size != 3 || recognizedShapes < 1 ||
             (recognizedShapes == 1 && uncertainCells >= 3)) {
             return null
@@ -291,6 +335,7 @@ class GameVisionDetector : FrameGeometryDetector {
             strictSquareFitUsed = squareFit != null,
             strictSquareFitConfidence = squareFit?.confidence ?: 0.0,
             strictSquareAnchorCount = squareFit?.anchorCount ?: 0,
+            initialInventoryRecoveryUsed = initialRecoveryUsed,
         )
     }
 
@@ -459,13 +504,21 @@ class GameVisionDetector : FrameGeometryDetector {
                     } else {
                         doubleArrayOf(cell.topEdge, cell.rightEdge, cell.bottomEdge, cell.leftEdge)
                     }
-                    val occupancy = AdaptiveBoundaryContacts.measureOccupancy(
+                    val measured = AdaptiveBoundaryContacts.measureOccupancy(
                         frame, regions[row][column], openedBackground)
+                    val occupancy = measured.copy(
+                        top = if (row == 0) BoundaryOccupancySide() else measured.top,
+                        right = if (column == BOARD_COLUMNS - 1) BoundaryOccupancySide() else measured.right,
+                        bottom = if (row == BOARD_ROWS - 1) BoundaryOccupancySide() else measured.bottom,
+                        left = if (column == 0) BoundaryOccupancySide() else measured.left)
+                    fun interior(side: Int, value: Double) = if (
+                        (side == 0 && row == 0) || (side == 1 && column == BOARD_COLUMNS - 1) ||
+                        (side == 2 && row == BOARD_ROWS - 1) || (side == 3 && column == 0)) 0.0 else value
                     FragmentEdgeEvidence(GridCell(row, column),
-                        raw.topEdge, raw.rightEdge, raw.bottomEdge, raw.leftEdge,
+                        interior(0,raw.topEdge), interior(1,raw.rightEdge), interior(2,raw.bottomEdge), interior(3,raw.leftEdge),
                         cell.verticalAxisHint, cell.horizontalAxisHint,
-                        cell.topEdge, cell.rightEdge, cell.bottomEdge, cell.leftEdge,
-                        assisted[0], assisted[1], assisted[2], assisted[3], occupancy)
+                        interior(0,cell.topEdge), interior(1,cell.rightEdge), interior(2,cell.bottomEdge), interior(3,cell.leftEdge),
+                        interior(0,assisted[0]), interior(1,assisted[1]), interior(2,assisted[2]), interior(3,assisted[3]), occupancy)
                 }
             } },
             cells = cells.flatMapIndexed { row, rowCells ->
@@ -1581,13 +1634,15 @@ class GameVisionDetector : FrameGeometryDetector {
     )
 
     private data class TrayLattice(val left: Int, val step: Int, val score: Double)
-    private data class TrayCandidate(val region: ScreenRegion, val score: Double)
+    private data class TrayCandidate(val region: ScreenRegion, val score: Double, val structureScore: Double = 0.0)
     private data class TraySelection(
         val region: ScreenRegion,
         val cards: List<ItemCardRecognition>,
         val latticeScore: Double,
         val validCardCount: Int,
         val finishCardCount: Int,
+        val structureScore: Double,
+        val labelPairCount: Int,
     )
 
     private data class Component(

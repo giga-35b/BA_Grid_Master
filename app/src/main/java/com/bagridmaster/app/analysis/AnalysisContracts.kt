@@ -18,6 +18,9 @@ data class AnalysisRequest(
     val selectedImageUri: String? = null,
     val experienceCalibrationEnabled: Boolean = true,
     val blackBorderDetectionEnabled: Boolean = true,
+    /** Also disables live inventory-tile matching; geometry-only completion remains available. */
+    val presetItemTemplatesEnabled: Boolean = true,
+    val extraLookaheadSteps: Int = 0,
 )
 
 data class AnalysisResult(

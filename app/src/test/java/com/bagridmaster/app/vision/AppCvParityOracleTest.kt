@@ -28,6 +28,11 @@ class AppCvParityOracleTest {
         val phaseGuard = System.getenv("BA_GRID_PARITY_PHASE_GUARD").equals("true", ignoreCase = true)
         val silhouetteRecovery = System.getenv("BA_GRID_PARITY_SILHOUETTE_RECOVERY").equals("true", ignoreCase = true)
         val inventoryRecovery = System.getenv("BA_GRID_PARITY_INVENTORY_RECOVERY").equals("true", ignoreCase = true)
+        val boardMatchMode = when (System.getenv("BA_GRID_PARITY_BOARD_MATCH_MODE").orEmpty().uppercase()) {
+            "PRESET", "PRESET_ONLY" -> OfflinePresetBoardMatcher.Mode.PRESET_ONLY
+            "FALLBACK", "FALLBACK_ONLY" -> OfflinePresetBoardMatcher.Mode.FALLBACK_ONLY
+            else -> OfflinePresetBoardMatcher.Mode.AUTO
+        }
         val previewRoot = System.getenv("BA_GRID_PARITY_PREVIEW_DIR").orEmpty()
             .takeIf { it.isNotBlank() }?.let(::File)
         val paths = File(input).readLines().filter { it.isNotBlank() }
@@ -37,6 +42,11 @@ class AppCvParityOracleTest {
         val eventTemplateMatcher = EventTemplateMatcher(
             File(eventTemplateRoot, "library.json").readText(Charsets.UTF_8),
             { relative -> readPatch(File(eventTemplateRoot, relative)) },
+        )
+        val presetBoardMatcher = OfflinePresetBoardMatcher(
+            File(eventTemplateRoot, "library.json").readText(Charsets.UTF_8),
+            { relative -> readPatch(File(eventTemplateRoot, relative)) },
+            boardMatchMode,
         )
         val lines = paths.map { path ->
             if (!stateful) ItemTemplateStore.update(emptyList())
@@ -50,13 +60,10 @@ class AppCvParityOracleTest {
             ))
             val phaseResult = if (phaseGuard) OfflineBoardPhaseCorrectorV2().correct(frame, detector, initialDetected)
                 else OfflineBoardPhaseCorrectorV2.Result(initialDetected, null)
-            val silhouetteResult = if (silhouetteRecovery) {
-                OfflineSilhouettePriorityRecovery().recover(frame, phaseResult.detection)
-            } else OfflineSilhouettePriorityRecovery.Result(phaseResult.detection, emptyList())
             val inventoryResult = if (inventoryRecovery) {
-                OfflineInventoryRecognitionRecovery().recover(frame, silhouetteResult.detection)
+                OfflineInventoryRecognitionRecovery().recover(frame, phaseResult.detection)
             } else OfflineInventoryRecognitionRecovery.Result(
-                silhouetteResult.detection,
+                phaseResult.detection,
                 OfflineInventoryRecognitionRecovery.Diagnostic(
                     applied = false,
                     trayReplaced = false,
@@ -68,16 +75,47 @@ class AppCvParityOracleTest {
                     reason = "offline inventory recovery disabled",
                 ),
             )
-            val detected = inventoryResult.detection
+            val cellRefiner = OfflineCellStateRefiner()
+            val initialCellRefinement = cellRefiner.refine(frame, inventoryResult.detection)
+            // Completed silhouettes are found before the final state decision. Their non-dark
+            // pixels provide a board-local opened-background model for late-board ambiguities.
+            val initialSilhouetteResult = if (silhouetteRecovery) {
+                OfflineSilhouettePriorityRecovery().recover(frame, initialCellRefinement.detection)
+            } else OfflineSilhouettePriorityRecovery.Result(initialCellRefinement.detection, emptyList())
+            val silhouetteCells = initialSilhouetteResult.candidates
+                .flatMapTo(mutableSetOf()) { it.cells }
+            val backgroundRefinement = if (silhouetteRecovery) {
+                cellRefiner.refineWithSilhouetteBackground(
+                    frame, initialSilhouetteResult.detection, silhouetteCells)
+            } else OfflineCellStateRefiner.Result(
+                initialSilhouetteResult.detection,
+                OfflineCellStateRefiner.Diagnostic(emptyList(), emptyList(), emptyList(), 0, 0.0, 0.0),
+            )
+            val cellRefinement = OfflineCellStateRefiner.Result(
+                backgroundRefinement.detection,
+                cellRefiner.mergeDiagnostics(initialCellRefinement.diagnostic,
+                    backgroundRefinement.diagnostic),
+            )
+            val silhouetteResult = initialSilhouetteResult.copy(detection = cellRefinement.detection)
+            val detected = silhouetteResult.detection
             val stable = ItemTemplateStore.recoverFinishedArtwork(detected.itemCards)
             val previews = TemplatePreviewNormalizer().preparePreviews(stable)
             val cards = stable.zip(previews) { card, preview -> card.copy(templatePreview = preview) }
             val previewFiles = exportPreviewFiles(path, cards, previewRoot)
             val eventTemplate = eventTemplateMatcher.match(cards)
-            val completion = FragmentCompletionPlanner().analyze(frame, detected, cards)
+            val scoredPresetBoard = presetBoardMatcher.match(
+                frame, detected, cards, eventTemplate, silhouetteResult)
+            val legacyCompletion = FragmentCompletionPlanner().analyze(frame,
+                if (scoredPresetBoard.source == OfflinePresetBoardMatcher.Source.LIVE_LEGACY_FALLBACK) detected
+                else scoredPresetBoard.detection, cards)
+            val presetBoard = presetBoardMatcher.validateLiveAgainstLegacy(scoredPresetBoard, legacyCompletion, cards, detected)
+            val templateDetected = presetBoard.detection
+            val completion = presetBoardMatcher.applyToCompletion(legacyCompletion, cards, presetBoard)
             if (stateful) ItemTemplateStore.update(cards)
-            encode(path, frame, detected, cards, completion, phaseResult.diagnostic,
-                silhouetteResult.candidates, inventoryResult.diagnostic, previewFiles, eventTemplate)
+            encode(path, frame, templateDetected, cards, completion, phaseResult.diagnostic,
+                silhouetteResult.candidates, silhouetteResult.proposals, silhouetteResult.debugMask,
+                cellRefinement.diagnostic, inventoryResult.diagnostic, previewFiles, eventTemplate,
+                presetBoard)
         }
         File(output).apply { parentFile?.mkdirs() }.writeText(lines.joinToString("\n"), Charsets.UTF_8)
     }
@@ -90,9 +128,13 @@ class AppCvParityOracleTest {
         completion: FragmentCompletion,
         phaseDiagnostic: OfflineBoardPhaseCorrectorV2.Diagnostic?,
         silhouetteCandidates: List<OfflineSilhouettePriorityRecovery.Candidate>,
+        silhouetteProposals: List<OfflineSilhouettePriorityRecovery.Candidate>,
+        silhouetteDebugMask: OfflineSilhouettePriorityRecovery.DebugMask?,
+        cellRefinement: OfflineCellStateRefiner.Diagnostic,
         inventoryDiagnostic: OfflineInventoryRecognitionRecovery.Diagnostic,
         previewFiles: List<PreviewFiles>,
         eventTemplate: EventTemplateRecognition,
+        presetBoard: OfflinePresetBoardMatcher.Result,
     ): String {
         val board = detected.geometry.board
         return json(obj(
@@ -141,11 +183,85 @@ class AppCvParityOracleTest {
                     "columns" to candidate.columns,
                     "cells" to candidate.cells.map(::cell).sorted(),
                     "mean_dark_ratio" to candidate.meanDarkRatio,
+                    "mean_strict_dark_ratio" to candidate.meanStrictDarkRatio,
+                    "minimum_expanded_dark_ratio" to candidate.minimumExpandedDarkRatio,
                     "maximum_third_colour_ratio" to candidate.maximumThirdColourRatio,
+                    "mean_third_colour_ratio" to candidate.meanThirdColourRatio,
                     "connected_dark_ratio" to candidate.connectedDarkRatio,
+                    "touched_cells" to candidate.touchedCells,
+                    "outer_ring_dark_ratio" to candidate.outerRingDarkRatio,
                     "prior_open_evidence_cells" to candidate.priorOpenEvidenceCells,
+                    "cell_expanded_ratios" to candidate.cellExpandedRatios,
+                    "internal_segment_count" to candidate.internalSegmentCount,
+                    "crossed_internal_segments" to candidate.crossedInternalSegments,
+                    "reliable_gap_segments" to candidate.reliableGapSegments,
+                    "unknown_internal_segments" to candidate.unknownInternalSegments,
+                    "structure_score" to candidate.structureScore,
+                    "soft_score" to candidate.softScore,
+                    "negative_evidence" to candidate.negativeEvidence,
                     "score" to candidate.score,
+                    "perimeter_segment_count" to candidate.perimeterSegmentCount,
+                    "touched_perimeter_segments" to candidate.touchedPerimeterSegments,
+                    "crossed_outside_segments" to candidate.crossedOutsideSegments,
+                    "visible_internal_grid_segments" to candidate.visibleInternalGridSegments,
+                    "confirmed_perimeter_grid_segments" to candidate.confirmedPerimeterGridSegments,
+                    "accepted" to candidate.accepted,
+                    "rejection_reason" to candidate.rejectionReason,
                 ) },
+                "proposals" to silhouetteProposals.map { candidate -> obj(
+                    "rows" to candidate.rows,
+                    "columns" to candidate.columns,
+                    "cells" to candidate.cells.map(::cell).sorted(),
+                    "mean_dark_ratio" to candidate.meanDarkRatio,
+                    "mean_strict_dark_ratio" to candidate.meanStrictDarkRatio,
+                    "minimum_expanded_dark_ratio" to candidate.minimumExpandedDarkRatio,
+                    "maximum_third_colour_ratio" to candidate.maximumThirdColourRatio,
+                    "mean_third_colour_ratio" to candidate.meanThirdColourRatio,
+                    "connected_dark_ratio" to candidate.connectedDarkRatio,
+                    "touched_cells" to candidate.touchedCells,
+                    "outer_ring_dark_ratio" to candidate.outerRingDarkRatio,
+                    "prior_open_evidence_cells" to candidate.priorOpenEvidenceCells,
+                    "cell_expanded_ratios" to candidate.cellExpandedRatios,
+                    "internal_segment_count" to candidate.internalSegmentCount,
+                    "crossed_internal_segments" to candidate.crossedInternalSegments,
+                    "reliable_gap_segments" to candidate.reliableGapSegments,
+                    "unknown_internal_segments" to candidate.unknownInternalSegments,
+                    "structure_score" to candidate.structureScore,
+                    "soft_score" to candidate.softScore,
+                    "negative_evidence" to candidate.negativeEvidence,
+                    "score" to candidate.score,
+                    "perimeter_segment_count" to candidate.perimeterSegmentCount,
+                    "touched_perimeter_segments" to candidate.touchedPerimeterSegments,
+                    "crossed_outside_segments" to candidate.crossedOutsideSegments,
+                    "visible_internal_grid_segments" to candidate.visibleInternalGridSegments,
+                    "confirmed_perimeter_grid_segments" to candidate.confirmedPerimeterGridSegments,
+                    "accepted" to candidate.accepted,
+                    "rejection_reason" to candidate.rejectionReason,
+                ) },
+                "debug_mask" to silhouetteDebugMask?.let { mask -> obj(
+                    "width" to mask.width,
+                    "height" to mask.height,
+                    "strict_rows_rle" to mask.strictRowsRle,
+                    "expanded_rows_rle" to mask.expandedRowsRle,
+                    "relative_rows_rle" to mask.relativeRowsRle,
+                    "third_colour_rows_rle" to mask.thirdColourRowsRle,
+                    "scanned_shapes" to mask.scannedShapes,
+                    "closed_twin_repairs" to mask.closedTwinRepairs,
+                ) },
+            ),
+            "offline_cell_state_refinement" to obj(
+                "selected_downgrades" to cellRefinement.selectedDowngrades,
+                "closed_texture_repairs" to cellRefinement.closedTextureRepairs,
+                "empty_texture_repairs" to cellRefinement.emptyTextureRepairs,
+                "silhouette_background_repairs" to cellRefinement.silhouetteBackgroundRepairs,
+                "silhouette_closed_repairs" to cellRefinement.silhouetteClosedRepairs,
+                "silhouette_background_prototype_count" to cellRefinement.silhouetteBackgroundPrototypeCount,
+                "multi_hypothesis_background_repairs" to cellRefinement.multiHypothesisBackgroundRepairs,
+                "multi_hypothesis_closed_repairs" to cellRefinement.multiHypothesisClosedRepairs,
+                "background_iteration_count" to cellRefinement.backgroundIterationCount,
+                "closed_anchor_count" to cellRefinement.closedAnchorCount,
+                "closed_gradient_density_median" to cellRefinement.closedGradientDensityMedian,
+                "closed_gradient_p90_median" to cellRefinement.closedGradientP90Median,
             ),
             "offline_inventory_recovery" to obj(
                 "applied" to inventoryDiagnostic.applied,
@@ -215,7 +331,21 @@ class AppCvParityOracleTest {
                         "item_name" to candidate.itemName,
                     ) },
                 ) },
-            ),            "cells" to completion.boardCells.map { cell -> obj(
+            ),
+            "offline_preset_board_match" to obj(
+                "source" to presetBoard.source.name,
+                "event_id" to presetBoard.eventId,
+                "event_name" to presetBoard.eventName,
+                "explanation" to presetBoard.explanation,
+                "accepted" to presetBoard.accepted.map(::presetCandidateJson),
+                "candidates" to presetBoard.candidates.map(::presetCandidateJson),
+                "fragment_foreground_mask" to presetBoard.fragmentForegroundMask?.let { mask -> obj(
+                    "width" to mask.width,
+                    "height" to mask.height,
+                    "rows_rle" to mask.rowsRle,
+                ) },
+            ),
+            "cells" to completion.boardCells.map { cell -> obj(
                 "row" to cell.row,
                 "column" to cell.column,
                 "state" to cell.state.name,
@@ -302,6 +432,50 @@ class AppCvParityOracleTest {
     )
 
 
+    private fun presetCandidateJson(value: OfflinePresetBoardMatcher.Candidate) = obj(
+        "phase" to value.phase.name,
+        "event_id" to value.eventId,
+        "item_index" to value.itemIndex,
+        "item_name" to value.itemName,
+        "origin" to cell(value.origin),
+        "rows" to value.rows,
+        "columns" to value.columns,
+        "rotation_degrees" to value.rotationDegrees,
+        "cells" to value.cells.map(::cell).sorted(),
+        "observed_cells" to value.observedCells.map(::cell).sorted(),
+        "mask_score" to value.maskScore,
+        "colour_score" to value.colourScore,
+        "texture_score" to value.textureScore,
+        "contour_score" to value.contourScore,
+        "contour_samples" to value.contourSamples,
+        "gradient_score" to value.gradientScore,
+        "wrong_colour_ratio" to value.wrongColourRatio,
+        "extension_score" to value.extensionScore,
+        "structure_score" to value.structureScore,
+        "score" to value.score,
+        "alignment_offset_x" to value.alignmentOffsetX,
+        "alignment_offset_y" to value.alignmentOffsetY,
+        "equivalent_rotations" to value.equivalentRotations,
+        "ambiguity_margin" to value.ambiguityMargin,
+        "accepted" to value.accepted,
+        "rejection_reason" to value.rejectionReason,
+        "tiles" to value.tileEvidence.map { tile -> obj(
+            "cell" to cell(tile.cell),
+            "template_row" to tile.templateRow,
+            "template_column" to tile.templateColumn,
+            "mask_score" to tile.maskScore,
+            "colour_score" to tile.colourScore,
+            "texture_score" to tile.textureScore,
+            "texture_reliable" to tile.textureReliable,
+            "contour_score" to tile.contourScore,
+            "contour_samples" to tile.contourSamples,
+            "gradient_score" to tile.gradientScore,
+            "wrong_colour_ratio" to tile.wrongColourRatio,
+            "extension_score" to tile.extensionScore,
+            "extension_contradictions" to tile.extensionContradictions,
+            "score" to tile.score,
+        ) },
+    )
     private data class PreviewFiles(val aligned: String?, val tiles: List<String>)
 
     private fun exportPreviewFiles(

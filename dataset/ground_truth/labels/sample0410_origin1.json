@@ -1,0 +1,691 @@
+{
+  "schema": "ba-grid-ground-truth-v1",
+  "sample": "sample0410_origin1",
+  "source_image": "202609140000_misc_samples/sample0410_origin1.png",
+  "board_present": true,
+  "event": {
+    "event_id": 4,
+    "name": "Dive into OCEAN!",
+    "name_zh": "潜水部"
+  },
+  "sequence_id": "isolated-0410",
+  "resolution": {
+    "width": 2400,
+    "height": 1080
+  },
+  "board_region": {
+    "left": 1149,
+    "top": 263,
+    "right": 2189,
+    "bottom": 840
+  },
+  "inventory": [
+    {
+      "slot": "a",
+      "item_name": "Seahorse",
+      "preset_item_index": 2,
+      "size": {
+        "columns": 3,
+        "rows": 1
+      },
+      "native_png_grid": {
+        "columns": 3,
+        "rows": 1
+      },
+      "remaining_count": 1,
+      "finished": false,
+      "source": "原图物品栏复核"
+    },
+    {
+      "slot": "b",
+      "item_name": "Starfish",
+      "preset_item_index": 4,
+      "size": {
+        "columns": 2,
+        "rows": 2
+      },
+      "native_png_grid": {
+        "columns": 2,
+        "rows": 2
+      },
+      "remaining_count": 2,
+      "finished": false,
+      "source": "原图物品栏复核"
+    },
+    {
+      "slot": "c",
+      "item_name": "Turtle Shell",
+      "preset_item_index": 7,
+      "size": {
+        "columns": 3,
+        "rows": 3
+      },
+      "native_png_grid": {
+        "columns": 3,
+        "rows": 3
+      },
+      "remaining_count": 0,
+      "finished": true,
+      "source": "原图物品栏复核"
+    }
+  ],
+  "cells": [
+    {
+      "address": "A1",
+      "row": 0,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B1",
+      "row": 0,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C1",
+      "row": 0,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D1",
+      "row": 0,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E1",
+      "row": 0,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F1",
+      "row": 0,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G1",
+      "row": 0,
+      "column": 6,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C1",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "template_row": 1,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "H1",
+      "row": 0,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I1",
+      "row": 0,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A2",
+      "row": 1,
+      "column": 0,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C2",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "template_row": 1,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "B2",
+      "row": 1,
+      "column": 1,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C2",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "template_row": 1,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "C2",
+      "row": 1,
+      "column": 2,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C3",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "template_row": 1,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "D2",
+      "row": 1,
+      "column": 3,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 1,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "E2",
+      "row": 1,
+      "column": 4,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 1,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "F2",
+      "row": 1,
+      "column": 5,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 1,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "G2",
+      "row": 1,
+      "column": 6,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C1",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "template_row": 1,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "H2",
+      "row": 1,
+      "column": 7,
+      "state": "FRAGMENT",
+      "state_zh": "物品碎片",
+      "object_id": "P1",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "template_row": 2,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "I2",
+      "row": 1,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A3",
+      "row": 2,
+      "column": 0,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C2",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "template_row": 2,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "B3",
+      "row": 2,
+      "column": 1,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C2",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "template_row": 2,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "C3",
+      "row": 2,
+      "column": 2,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C3",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "template_row": 1,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "D3",
+      "row": 2,
+      "column": 3,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 2,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "E3",
+      "row": 2,
+      "column": 4,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 2,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "F3",
+      "row": 2,
+      "column": 5,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 2,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "G3",
+      "row": 2,
+      "column": 6,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C1",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "template_row": 1,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "H3",
+      "row": 2,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I3",
+      "row": 2,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A4",
+      "row": 3,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B4",
+      "row": 3,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C4",
+      "row": 3,
+      "column": 2,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C3",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "template_row": 1,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "D4",
+      "row": 3,
+      "column": 3,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 3,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "E4",
+      "row": 3,
+      "column": 4,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 3,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "F4",
+      "row": 3,
+      "column": 5,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "template_row": 3,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "G4",
+      "row": 3,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H4",
+      "row": 3,
+      "column": 7,
+      "state": "OPEN_EMPTY",
+      "state_zh": "空"
+    },
+    {
+      "address": "I4",
+      "row": 3,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "A5",
+      "row": 4,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B5",
+      "row": 4,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C5",
+      "row": 4,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D5",
+      "row": 4,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E5",
+      "row": 4,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F5",
+      "row": 4,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G5",
+      "row": 4,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H5",
+      "row": 4,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I5",
+      "row": 4,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    }
+  ],
+  "lit_objects": [
+    {
+      "object_id": "P1",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "footprint": [
+        "H1",
+        "H2",
+        "I1",
+        "I2"
+      ],
+      "visible_cells": [
+        "H2"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 0,
+      "candidate_score": 0.8371167195087114
+    }
+  ],
+  "silhouettes": [
+    {
+      "object_id": "C1",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "footprint": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "visible_cells": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 270,
+      "rotation_scores": [
+        {
+          "rotation": 270,
+          "score": 0.8438190906469287,
+          "alpha_recall": 0.9125711463991475
+        },
+        {
+          "rotation": 90,
+          "score": 0.4723096407737181,
+          "alpha_recall": 0.6396808482989839
+        }
+      ],
+      "rotation_review": "resolved"
+    },
+    {
+      "object_id": "C2",
+      "item_slot": "b",
+      "item_name": "Starfish",
+      "footprint": [
+        "A2",
+        "A3",
+        "B2",
+        "B3"
+      ],
+      "visible_cells": [
+        "A2",
+        "A3",
+        "B2",
+        "B3"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 0,
+      "rotation_scores": [
+        {
+          "rotation": 0,
+          "score": 0.8809585291535402,
+          "alpha_recall": 0.9332020351222715
+        },
+        {
+          "rotation": 270,
+          "score": 0.4428444092304645,
+          "alpha_recall": 0.6115487718146507
+        },
+        {
+          "rotation": 90,
+          "score": 0.4401629134621088,
+          "alpha_recall": 0.6089775151813557
+        },
+        {
+          "rotation": 180,
+          "score": 0.34075723830734966,
+          "alpha_recall": 0.5064007877892663
+        }
+      ],
+      "rotation_review": "resolved"
+    },
+    {
+      "object_id": "C3",
+      "item_slot": "a",
+      "item_name": "Seahorse",
+      "footprint": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "visible_cells": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 270,
+      "rotation_scores": [
+        {
+          "rotation": 270,
+          "score": 0.8390555354776533,
+          "alpha_recall": 0.905086155365543
+        },
+        {
+          "rotation": 90,
+          "score": 0.47275603920660647,
+          "alpha_recall": 0.6367960080047821
+        }
+      ],
+      "rotation_review": "resolved"
+    },
+    {
+      "object_id": "C4",
+      "item_slot": "c",
+      "item_name": "Turtle Shell",
+      "footprint": [
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "E3",
+        "E4",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "visible_cells": [
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "E3",
+        "E4",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 0,
+      "rotation_scores": [
+        {
+          "rotation": 0,
+          "score": 0.9670104747762571,
+          "alpha_recall": 0.9851448040885861
+        },
+        {
+          "rotation": 90,
+          "score": 0.8977161995598892,
+          "alpha_recall": 0.9479454855195911
+        },
+        {
+          "rotation": 180,
+          "score": 0.8945618770897893,
+          "alpha_recall": 0.9461873935264055
+        },
+        {
+          "rotation": 270,
+          "score": 0.8850769230769231,
+          "alpha_recall": 0.9408654173764907
+        }
+      ],
+      "rotation_review": "resolved"
+    }
+  ],
+  "rotation_convention": "counter-clockwise degrees from the native preset PNG canvas",
+  "template_coordinate_convention": "one-based row/column in the unrotated native preset PNG grid",
+  "evaluation": {
+    "include_in_default_cv_metrics": true,
+    "exclusion_reason": null
+  },
+  "review": {
+    "status": "verified",
+    "verified_on": "2026-09-16",
+    "source": "生产CV候选+原图目视复核",
+    "issues": []
+  }
+}

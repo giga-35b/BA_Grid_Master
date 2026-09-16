@@ -34,6 +34,8 @@ STAGES = {
     "object_type_and_grouping": [
         "app/src/main/java/com/bagridmaster/app/vision/BoardObjectRecognizer.kt",
         "app/src/main/java/com/bagridmaster/app/vision/FragmentPixels.kt",
+        "app/src/test/java/com/bagridmaster/app/vision/OfflineCellStateRefiner.kt",
+        "app/src/test/java/com/bagridmaster/app/vision/OfflineSilhouettePriorityRecovery.kt",
     ],
     "template_and_placement": [
         "app/src/main/java/com/bagridmaster/app/vision/LocalTemplateMatcher.kt",
@@ -41,6 +43,8 @@ STAGES = {
         "app/src/main/java/com/bagridmaster/app/vision/LegalObjectPlacements.kt",
         "app/src/main/java/com/bagridmaster/app/vision/SquarePlacementResolver.kt",
         "app/src/main/java/com/bagridmaster/app/vision/FragmentCompletionPlanner.kt",
+        "app/src/test/java/com/bagridmaster/app/vision/OfflinePresetBoardMatcher.kt",
+        "app/src/test/java/com/bagridmaster/app/vision/AppCvParityOracleTest.kt",
     ],
 }
 OCR_EXCEPTION = {

@@ -1,0 +1,24 @@
+new_filename,old_relative_path,role
+sample0401_origin1.png,regressions/board-one-row-phase-slip-20260909.png,board phase regression
+sample0402_origin1.jpg,regressions/finish-tray-20260902.jpg,finished-card tray regression
+sample0403_origin1.jpg,regressions/gallery-20260830-104931.jpg,gallery capture regression
+sample0404_origin1.jpg,regressions/multicolor-rectangular-items-20260902.jpg,multicolour closed-board regression
+sample0405_origin1.jpg,regressions/new-theme-color-blocks-20260910.jpg,new-theme board regression
+sample0406_origin1.png,regressions/new-theme-tray-shift-20260912.png,new-theme tray regression
+sample0407_origin1.jpg,regressions/shell-corner-20260831-112136.jpg,pale fragment regression
+sample0408_origin1.jpg,regressions/three-sided-fragments-square-item-20260902.jpg,fragment-edge regression
+sample0409_origin1.png,regressions/two-by-two-background-edge-20260908.png,background-edge regression
+sample0410_origin1.png,regressions/two-by-two-clean-opposites-20260908.png,clean-opposite-edge regression
+sample0411_origin1.png,regressions/two-by-two-edge-occupancy-20260909.png,edge-occupancy regression
+sample0412_origin1.png,others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_00.11_[2026.08.29_22.27.39].png,no-board negative
+sample0413_origin1.png,others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_00.14_[2026.08.29_22.28.03].png,no-board negative
+sample0414_origin1.png,others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_00.46_[2026.08.29_22.28.20].png,no-board negative
+sample0415_origin1.png,others/Screenrecorder-2026-08-29-21-06-03-818.mp4_snapshot_05.23_[2026.08.29_22.28.36].png,no-board negative
+sample0416_origin1.jpg,selection_states/selection_only_3_cells.jpg,selection-state UI reference
+sample0417_origin1.jpg,selection_states/selection_only_4_cells.jpg,selection-state UI reference
+sample0418_origin1.jpg,video/202609021145_cn1_frames/202609021145_cn1_01_initial.jpg,video frame initial
+sample0419_origin1.jpg,video/202609021145_cn1_frames/202609021145_cn1_02_selected.jpg,video frame selected
+sample0420_origin1.jpg,video/202609021145_cn1_frames/202609021145_cn1_03_partial.jpg,video frame partial
+sample0421_origin1.jpg,video/202609021145_cn1_frames/202609021145_cn1_04_progress.jpg,video frame progress
+sample0422_origin1.jpg,video/202609021145_cn1_frames/202609021145_cn1_05_late.jpg,video frame late
+sample0423_origin1.jpg,video/202609021145_cn1_frames/202609021145_cn1_06_late_selected.jpg,video frame late selected

@@ -8,6 +8,12 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class BoardRemainingCountTest {
+    @Test fun zeroScoresNeverAuthorizeChangingACell() {
+        val cells=(0 until 45).map { cell(it,BoardCellState.CLOSED,0.0,0.0) }
+        val adjusted=GameVisionDetector().applyRemainingCountPrior(detection(cells),
+            BoardRemainingCountEvidence(14,45,1.0,"14/45"))
+        assertEquals(cells,adjusted.boardCells)
+    }
     @Test fun parsesOnlyOnePlausibleNOver45Token() {
         assertEquals(39, parseBoardRemainingCount("剩余格子数量: 39/45")?.remaining)
         assertEquals(7, parseBoardRemainingCount("７／４５")?.remaining)

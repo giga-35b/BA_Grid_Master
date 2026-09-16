@@ -20,7 +20,7 @@ import org.junit.Test
 class GameVisionDetectorDatasetTest {
     @Test
     fun lateBoardRecoversOneGridRowPhaseSlipWithCandidateAndExperience() {
-        val frame = loadFrame(resolveFile("dataset/regressions/board-one-row-phase-slip-20260909.png"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0401_origin1.png"))
         val detector = GameVisionDetector()
         val result = checkNotNull(detector.analyze(frame))
         val rawBoard = result.geometry.board.region
@@ -38,7 +38,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun threeSidedFragmentsKeepEveryVisibleDirectionAndSquareInventoryShape() {
-        val frame = loadFrame(resolveFile("dataset/regressions/three-sided-fragments-square-item-20260902.jpg"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0408_origin1.jpg"))
         val result = checkNotNull(GameVisionDetector().analyze(frame))
         assertEquals(listOf(6, 8, 9), result.itemCards.map { it.shape?.cellCount })
 
@@ -62,7 +62,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun twoByTwoFragmentRejectsBackgroundOnlyTopAndRightEdges() {
-        val frame = loadFrame(resolveFile("dataset/regressions/two-by-two-background-edge-20260908.png"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0409_origin1.png"))
         val result = checkNotNull(GameVisionDetector().analyze(frame))
         val edge = checkNotNull(result.fragmentEdges.singleOrNull {
             it.cell.row == 3 && it.cell.column == 1
@@ -75,7 +75,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun twoByTwoWeakMainEdgeAndCleanOppositesDetermineTheCorner() {
-        val frame = loadFrame(resolveFile("dataset/regressions/two-by-two-clean-opposites-20260908.png"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0410_origin1.png"))
         val detector = GameVisionDetector()
         val raw = checkNotNull(detector.analyze(frame))
         val result = checkNotNull(detector.reinspect(
@@ -116,7 +116,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun continuousEdgeOccupancyBeatsFourHighTextureScores() {
-        val frame = loadFrame(resolveFile("dataset/regressions/two-by-two-edge-occupancy-20260909.png"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0411_origin1.png"))
         val detector = GameVisionDetector()
         val raw = checkNotNull(detector.analyze(frame))
         val result = checkNotNull(detector.reinspect(
@@ -162,7 +162,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun multicolorCoveredBoardDoesNotBecomeStaircaseObjectsAndInventoryStaysRectangular() {
-        val frame = loadFrame(resolveFile("dataset/regressions/multicolor-rectangular-items-20260902.jpg"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0404_origin1.jpg"))
         val result = checkNotNull(GameVisionDetector().analyze(frame))
         assertEquals(45, result.boardCells.count { it.state == BoardCellState.CLOSED })
         assertEquals(0, result.boardCells.count { it.state == BoardCellState.OPEN_FRAGMENT })
@@ -176,7 +176,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun finishedThirdCardKeepsTrayAlignedToAllThreeInventorySlots() {
-        val frame = loadFrame(resolveFile("dataset/regressions/finish-tray-20260902.jpg"))
+        val frame = loadFrame(resolveFile("dataset/202609140000_misc_samples/sample0402_origin1.jpg"))
         val result = checkNotNull(GameVisionDetector().analyze(frame))
         val tray = checkNotNull(result.geometry.itemTray)
         // The old winner started around x=65 in this resized source, exactly one card too far
@@ -207,7 +207,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun locatesBoardAndInitialInventory() {
-        val frame = loadFrame("Screenshot_2026-08-29-21-06-10-167_com.YostarJP..jpg")
+        val frame = loadFrame("sample0101_origin1.jpg")
         val result = GameVisionDetector().analyze(frame)
         assertNotNull(result)
         result as GameVisionDetection
@@ -241,12 +241,12 @@ class GameVisionDetectorDatasetTest {
     @Test
     fun remainsStableAcrossBoardStatesAndNextRound() {
         val samples = listOf(
-            "Screenshot_2026-08-29-21-06-13-120_com.YostarJP..jpg", // selected
-            "Screenshot_2026-08-29-21-07-58-619_com.YostarJP..jpg", // partial item
-            "Screenshot_2026-08-29-21-09-48-685_com.YostarJP..jpg", // five selections
-            "Screenshot_2026-08-29-21-09-53-968_com.YostarJP..jpg", // many opened cells
-            "Screenshot_2026-08-29-21-11-11-314_com.YostarJP..jpg", // two finished cards
-            "Screenshot_2026-08-29-21-11-32-464_com.YostarJP..jpg", // next round
+            "sample0101_origin2.jpg", // selected
+            "sample0105_origin1.jpg", // partial item
+            "sample0113_origin2.jpg", // five selections
+            "sample0114_origin1.jpg", // many opened cells
+            "sample0119_origin1.jpg", // two finished cards
+            "sample0121_origin1.jpg", // next round
         )
         for (sample in samples) {
             val result = GameVisionDetector().analyze(loadFrame(sample))
@@ -279,9 +279,13 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun rejectsDialogsAndRewardOverlaysEvenWhenGridRemainsBehindThem() {
-        val directory = resolveFile("dataset/others")
-        val samples = checkNotNull(directory.listFiles())
-            .filter { it.extension.equals("png", ignoreCase = true) }
+        val directory = resolveFile("dataset/202609140000_misc_samples")
+        val samples = checkNotNull(directory.listFiles()).filter {
+            it.name in setOf(
+                "sample0412_origin1.png", "sample0413_origin1.png",
+                "sample0414_origin1.png", "sample0415_origin1.png",
+            )
+        }
         assertTrue("negative samples missing", samples.isNotEmpty())
         for (sample in samples) {
             assertEquals(sample.name, null, GameVisionDetector().analyze(loadFrame(sample)))
@@ -290,16 +294,16 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun followsFragmentAcrossCellBoundariesWithoutAssumingSpriteRotation() {
-        val addresses = recommendations("Screenshot_2026-08-29-21-06-37-762_com.YostarJP..jpg").map { "${'A' + it.column}${it.row + 1}" }.toSet()
+        val addresses = recommendations("sample0103_origin1.jpg").map { "${'A' + it.column}${it.row + 1}" }.toSet()
         assertTrue("expected B1 from vertical fragment, actual=$addresses", "B1" in addresses)
         assertTrue("expected B3 from vertical fragment, actual=$addresses", "B3" in addresses)
 
         val horizontal = checkNotNull(
             GameVisionDetector().analyze(
-                loadFrame("Screenshot_2026-08-29-21-07-58-619_com.YostarJP..jpg"),
+                loadFrame("sample0105_origin1.jpg"),
             ),
         )
-        val horizontalAddresses = recommendations("Screenshot_2026-08-29-21-07-58-619_com.YostarJP..jpg")
+        val horizontalAddresses = recommendations("sample0105_origin1.jpg")
             .map { "${'A' + it.column}${it.row + 1}" }
             .toSet()
         assertTrue(
@@ -309,19 +313,19 @@ class GameVisionDetectorDatasetTest {
         )
 
         val cases = listOf(
-            "Screenshot_2026-08-29-21-08-44-066_com.YostarJP..jpg" to setOf("B5", "D5"),
-            "Screenshot_2026-08-29-21-09-05-966_com.YostarJP..jpg" to setOf("F5"),
-            "Screenshot_2026-08-29-21-09-43-626_com.YostarJP..jpg" to setOf("D1", "D3", "E2"),
-            "Screenshot_2026-08-29-21-10-18-410_com.YostarJP..jpg" to setOf("G3"),
-            "Screenshot_2026-08-29-21-10-58-958_com.YostarJP..jpg" to setOf("F2"),
-            "Screenshot_2026-08-29-21-11-11-314_com.YostarJP..jpg" to setOf("I2"),
+            "sample0108_origin1.jpg" to setOf("B5", "D5"),
+            "sample0110_origin1.jpg" to setOf("F5"),
+            "sample0113_origin1.jpg" to setOf("D1", "D3", "E2"),
+            "sample0116_origin1.jpg" to setOf("G3"),
+            "sample0118_origin1.jpg" to setOf("F2"),
+            "sample0119_origin1.jpg" to setOf("I2"),
         )
         for ((sample, expected) in cases) {
             val actual = recommendations(sample).map { "${'A' + it.column}${it.row + 1}" }.toSet()
             assertTrue("$sample expected one of $expected, actual=$actual", actual.any { it in expected })
         }
 
-        val multiDirection = recommendations("Screenshot_2026-08-29-21-09-43-626_com.YostarJP..jpg").map { "${'A' + it.column}${it.row + 1}" }.toSet()
+        val multiDirection = recommendations("sample0113_origin1.jpg").map { "${'A' + it.column}${it.row + 1}" }.toSet()
         assertTrue("up+right must include upper-right diagonal, actual=$multiDirection", "E1" in multiDirection)
         assertTrue("down+right must include lower-right diagonal, actual=$multiDirection", "E3" in multiDirection)
     }
@@ -329,8 +333,8 @@ class GameVisionDetectorDatasetTest {
     @Test
     fun selectedCellsAreNotObjectFragmentsOrRecommendationSources() {
         val samples = listOf(
-            "Screenshot_2026-08-29-21-06-13-120_com.YostarJP..jpg" to "A3",
-            "Screenshot_2026-08-29-21-06-30-995_com.YostarJP..jpg" to "B2",
+            "sample0101_origin2.jpg" to "A3",
+            "sample0102_origin2.jpg" to "B2",
         )
         for ((sample, selectedAddress) in samples) {
             val result = checkNotNull(GameVisionDetector().analyze(loadFrame(sample)))
@@ -350,7 +354,7 @@ class GameVisionDetectorDatasetTest {
     fun firstEmptyScreenshotCanTriggerSecondOpeningPreset() {
         val detection = checkNotNull(
             GameVisionDetector().analyze(
-                loadFrame("Screenshot_2026-08-29-21-06-20-607_com.YostarJP..jpg"),
+                loadFrame("sample0102_origin1.jpg"),
             ),
         )
         val emptyCells = detection.boardCells.filter { it.state == BoardCellState.OPEN_EMPTY }
@@ -370,15 +374,15 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun selectedNeighboursStillReceiveFragmentRecommendations() {
-        val result = checkNotNull(GameVisionDetector().analyze(loadFrame("Screenshot_2026-08-29-21-06-44-467_com.YostarJP..jpg")))
-        val suggested = recommendations("Screenshot_2026-08-29-21-06-44-467_com.YostarJP..jpg").map { "${'A' + it.column}${it.row + 1}" }
+        val result = checkNotNull(GameVisionDetector().analyze(loadFrame("sample0103_origin2.jpg")))
+        val suggested = recommendations("sample0103_origin2.jpg").map { "${'A' + it.column}${it.row + 1}" }
         assertTrue("selected B1/B3 must still be recommended: $suggested", suggested.containsAll(listOf("B1", "B3")))
         assertTrue(result.boardCells.any { it.state == BoardCellState.SELECTED })
     }
 
     @Test
     fun reportsCompletedAndLitObjectsWithoutInventingHiddenCells() {
-        val frame = loadFrame("Screenshot_2026-08-29-21-07-58-619_com.YostarJP..jpg")
+        val frame = loadFrame("sample0105_origin1.jpg")
         val result = checkNotNull(GameVisionDetector().analyze(frame))
         val objects = BoardObjectRecognizer().recognize(frame, result.geometry.board, result.boardCells, result.itemCards)
         println("object diagnostics=$objects")
@@ -395,7 +399,7 @@ class GameVisionDetectorDatasetTest {
 
     @Test
     fun separatesCompletedSpritesEvenWhenTheirFootprintsTouch() {
-        val frame = loadFrame("Screenshot_2026-08-29-21-09-53-968_com.YostarJP..jpg")
+        val frame = loadFrame("sample0114_origin1.jpg")
         val detection = checkNotNull(GameVisionDetector().analyze(frame))
         val objects = BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, detection.itemCards)
             .filter { it.phase == com.bagridmaster.app.analysis.BoardObjectPhase.COMPLETED }

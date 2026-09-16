@@ -6,13 +6,13 @@ from pathlib import Path
 
 # Files kept under dataset/ as UI references but excluded from recognition runs.
 EXCLUDED_DATASET_SAMPLES = frozenset({
-    "selection_states/selection_only_3_cells.jpg",
-    "selection_states/selection_only_4_cells.jpg",
+    "202609140000_misc_samples/sample0416_origin1.jpg",
+    "202609140000_misc_samples/sample0417_origin1.jpg",
 })
 
 # Images retained for board/no-board regression but without a meaningful silhouette target.
 SILHOUETTE_EVALUATION_NOT_APPLICABLE = frozenset({
-    "202608292110_1st_round/Screenshot_2026-08-29-21-11-21-376_com.YostarJP..jpg",
+    "202608292110_1st_round/sample0120_origin1.jpg",
 })
 
 

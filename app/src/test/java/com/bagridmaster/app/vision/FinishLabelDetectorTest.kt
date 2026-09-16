@@ -6,7 +6,7 @@ import org.junit.Test
 
 class FinishLabelDetectorTest {
     @Test fun darkenedArtworkIsNotACompletedLabel() {
-        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202608292110_1st_round/Screenshot_2026-08-29-21-06-10-167_com.YostarJP..jpg")
+        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202608292110_1st_round/sample0101_origin1.jpg")
         for (card in detection.itemCards) {
             assertFalse(FinishLabelDetector.detect(card.spriteTemplate))
             val dimmed = card.spriteTemplate.rgba8888.copyOf()
@@ -33,7 +33,7 @@ class FinishLabelDetectorTest {
     }
 
     @Test fun finishedCardMayLackReadableShapeOrCount() {
-        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202608292110_1st_round/Screenshot_2026-08-29-21-10-18-410_com.YostarJP..jpg")
+        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202608292110_1st_round/sample0116_origin1.jpg")
         val card = detection.itemCards[2]
         assertTrue(card.isFinished)
         val resolved = resolveInventoryTexts(card.copy(shape = null), "", "")

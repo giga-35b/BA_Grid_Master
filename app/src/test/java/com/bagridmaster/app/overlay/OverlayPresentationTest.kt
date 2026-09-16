@@ -124,6 +124,7 @@ class OverlayPresentationTest {
         assertEquals(10.5f, normalizedEventTemplateOverlayTextSize(Float.NaN))
         assertEquals(2f, AppSettings().markerStrokeDp)
         assertEquals(5, AppSettings().temporaryHideSeconds)
+        assertEquals(0, AppSettings().extraLookaheadSteps)
         assertEquals(1, normalizedTemporaryHideSeconds(-1))
         assertEquals(10, normalizedTemporaryHideSeconds(99))
     }

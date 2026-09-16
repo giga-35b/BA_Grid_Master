@@ -596,6 +596,8 @@ class OverlayService : Service() {
                         galleryCaptureBoundary = galleryBoundary,
                         experienceCalibrationEnabled = currentSettings.experienceCalibrationEnabled,
                         blackBorderDetectionEnabled = currentSettings.blackBorderDetectionEnabled,
+                        presetItemTemplatesEnabled = currentSettings.presetItemTemplatesEnabled,
+                        extraLookaheadSteps = currentSettings.extraLookaheadSteps,
                     ),
                 )
                 if (generation != operationGeneration) return@launch

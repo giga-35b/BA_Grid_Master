@@ -158,6 +158,12 @@ internal class InventoryRecognitionRecovery {
         ))
     }
 
+    /** Geometry-only check; a dimmed/missing footprint is not a reason to move a sound tray. */
+    internal fun hasCompleteFrame(frame: RgbaFrame, tray: ScreenRegion): Boolean {
+        val evidence = trayStructureEvidence(frame, tray)
+        return evidence.credible && evidence.score >= .88
+    }
+
     private fun unchanged(detection: GameVisionDetection, reason: String) = Result(detection,
         Diagnostic(false, false, emptyList(), emptyList(), 0, 0.0, 0.0, reason))
 

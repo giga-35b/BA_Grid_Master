@@ -71,6 +71,41 @@ FrameSource
 
 ## 当前 CV 行为
 
+### 本地实验迁移至生产（2026-09-16）
+
+`CvAnalysisEngine` 在生产定位及 ML Kit 数量 OCR 后调用 `ProductionBoardPipeline`。
+共享管线依次运行 `CellStateRefiner`、`SilhouettePriorityRecovery`、剪影背景迭代、
+`TemplatePreviewNormalizer`、`EventTemplateMatcher` 与 `PresetBoardMatcher`。
+前五轮实验中的多假设格子分类、背景证据更新、内线跨越/实际网格线反证、外框真实连续性、
+固定160px画布切格、Alpha≥90%核心匹配、整框统一微移、外轮廓描边修正和未知活动现场回退均进入 main 源集。
+预置主路径不依赖独立前景掩膜；轮廓沿完整画布生成，不把切格边界当物品描边。
+
+`FragmentCompletionPlanner` 的现场匹配与几何延伸仍保留。最终汇总以新管线的格子状态和
+已采用剪影矩形为准，不让旧分类重新覆盖背景结论；预置身份与通用剪影合并成一个物品，
+避免同一剪影重复显示 P/S。补开计划在最终观测上重新校验，不将推定外框写为已见碎片。
+标注图和游戏覆盖可显示黄色“推定”外框及 A1:C2 范围；格子内的实际观测标签仍分开显示。
+
+活动贴图开关默认开启。关闭后不初始化素材库、不执行预置或现场切片匹配，但保留通用剪影、
+格子复核和几何补全；未知活动且开关开启时走 `LIVE_LEGACY_FALLBACK`。
+两张 Finish 时仅剩一张可见卡可确认活动，门槛80%，与第二活动至少相差18个百分点。
+素材读取自 APK assets；不存在 Python 子进程或定位失败后的桌面恢复。
+
+`ProductionBoardPipelineTest` 直接调用同一生产管线，使用 ImageIO 仅解码原始测试图。
+`BA_PRODUCTION_CV_FULL=true` 时覆盖102张原图，与保留的 Offline Kotlin 参考实现比较
+格子状态、剪影矩形和已采用模板候选；同时检查最终观测无重复占格、建议只落在未开格。
+桌面测试不执行 Android ML Kit，不代表真实手机端到端耗时或全数据集语义识别100%准确。
+多步搜索、预算内无限深度及开局表说明见 `STRATEGY.md`。
+
+### 物品栏首次定位（2026-09-15）
+
+`GameVisionDetector.inspectLocatedBoard` 保留原有等距投影快速路径：三张尺寸完整、置信度充分时不移动物品栏；仅缺少 Finish 点阵且共同边框可靠时也保留原矩形。其余情况在首次场景校验之前调用生产 `ThreeCardTrayLocator`，不依赖 Python 恢复。
+
+该定位器仅处理左下区域的降采样像素，缓存横纵边缘前缀和，联合检查等宽三卡、共同上下沿、边框在候选之外的延续，以及顶部内侧与卡片背景的一致性。最多保留16个横边峰和6个结构候选，再由尺寸点阵及标签对证据选择。未知主题不依赖固定颜色、标题语言或预置物品贴图。
+
+初始物品栏仍无法通过时，仅在棋盘内容和正方形锚点证据充分的条件下，允许 `InventoryRecognitionRecovery` 在最终拒绝之前尝试一次有界恢复。最终场景校验保持不变；`GameVisionDetection.initialInventoryRecoveryUsed` 明确记录该重试，不能把重试后的结果统计成无需恢复的首次成功。正常识别后的尺寸/贴图恢复仍保留。
+
+回归应分别记录：首次矩形及尺寸、校验前重试、后续整栏替换、仅尺寸/贴图修正。生产路径失败后由桌面 Python 恢复的结果不能计为生产通过。新增测试 `ThreeCardTrayLocatorTest` 覆盖16张窄屏原图首次识别、1920×1080重采样及可选耗时探针；`OfflineInitialTrayAuditTest` 可对全数据集输出生产各阶段证据。
+
 - 仅点击悬浮按钮后先隐藏本应用的悬浮层，再请求一张新 RGBA 帧；面板点击不触发识别。`OverlayTouchController` 将面板拖动与按钮点击分离，使用 `OverlayGestureTracker` 记录整段拖动；松手后的吸附/重排通过 `View.post` 延后执行，取消事件不修改视图树；
 - 使用 10 条竖线、6 条横线的等距约束定位 9×5 棋盘；
 - 识别左下三张重复物品卡，并采集每张卡的彩色物品贴图；

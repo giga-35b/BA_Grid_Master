@@ -1,0 +1,528 @@
+{
+  "schema": "ba-grid-ground-truth-v1",
+  "sample": "sample0422_origin1",
+  "source_image": "202609140000_misc_samples/sample0422_origin1.jpg",
+  "board_present": true,
+  "event": {
+    "event_id": 0,
+    "name": "SCHALE Settlement Task with General Student Council",
+    "name_zh": "总决算"
+  },
+  "sequence_id": "misc-video-0418-0423",
+  "resolution": {
+    "width": 1280,
+    "height": 580
+  },
+  "board_region": {
+    "left": 610,
+    "top": 135,
+    "right": 1178,
+    "bottom": 451
+  },
+  "inventory": [
+    {
+      "slot": "a",
+      "item_name": "Shopping Bag",
+      "preset_item_index": 5,
+      "size": {
+        "columns": 3,
+        "rows": 2
+      },
+      "native_png_grid": {
+        "columns": 3,
+        "rows": 2
+      },
+      "remaining_count": 2,
+      "finished": false,
+      "source": "原图物品栏+连号继承"
+    },
+    {
+      "slot": "b",
+      "item_name": "Toy Box",
+      "preset_item_index": 6,
+      "size": {
+        "columns": 4,
+        "rows": 2
+      },
+      "native_png_grid": {
+        "columns": 4,
+        "rows": 2
+      },
+      "remaining_count": 0,
+      "finished": true,
+      "source": "原图物品栏+连号继承"
+    },
+    {
+      "slot": "c",
+      "item_name": "Gaming Magazine",
+      "preset_item_index": 7,
+      "size": {
+        "columns": 3,
+        "rows": 3
+      },
+      "native_png_grid": {
+        "columns": 3,
+        "rows": 3
+      },
+      "remaining_count": 1,
+      "finished": false,
+      "source": "原图物品栏+连号继承"
+    }
+  ],
+  "cells": [
+    {
+      "address": "A1",
+      "row": 0,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B1",
+      "row": 0,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C1",
+      "row": 0,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D1",
+      "row": 0,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E1",
+      "row": 0,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F1",
+      "row": 0,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G1",
+      "row": 0,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H1",
+      "row": 0,
+      "column": 7,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 1,
+      "template_column": 4,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "I1",
+      "row": 0,
+      "column": 8,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 2,
+      "template_column": 4,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "A2",
+      "row": 1,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B2",
+      "row": 1,
+      "column": 1,
+      "state": "FRAGMENT",
+      "state_zh": "物品碎片",
+      "object_id": "a1",
+      "item_slot": "a",
+      "item_name": "Shopping Bag",
+      "template_row": 1,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "address": "C2",
+      "row": 1,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D2",
+      "row": 1,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E2",
+      "row": 1,
+      "column": 4,
+      "state": "OPEN_EMPTY",
+      "state_zh": "空"
+    },
+    {
+      "address": "F2",
+      "row": 1,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G2",
+      "row": 1,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H2",
+      "row": 1,
+      "column": 7,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 1,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "I2",
+      "row": 1,
+      "column": 8,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 2,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "A3",
+      "row": 2,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B3",
+      "row": 2,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C3",
+      "row": 2,
+      "column": 2,
+      "state": "SELECTED",
+      "state_zh": "勾选"
+    },
+    {
+      "address": "D3",
+      "row": 2,
+      "column": 3,
+      "state": "SELECTED",
+      "state_zh": "勾选"
+    },
+    {
+      "address": "E3",
+      "row": 2,
+      "column": 4,
+      "state": "SELECTED",
+      "state_zh": "勾选"
+    },
+    {
+      "address": "F3",
+      "row": 2,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G3",
+      "row": 2,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H3",
+      "row": 2,
+      "column": 7,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 1,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "I3",
+      "row": 2,
+      "column": 8,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 2,
+      "template_column": 2,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "A4",
+      "row": 3,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B4",
+      "row": 3,
+      "column": 1,
+      "state": "OPEN_EMPTY",
+      "state_zh": "空"
+    },
+    {
+      "address": "C4",
+      "row": 3,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D4",
+      "row": 3,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E4",
+      "row": 3,
+      "column": 4,
+      "state": "FRAGMENT",
+      "state_zh": "物品碎片",
+      "object_id": "c1",
+      "item_slot": "c",
+      "item_name": "Gaming Magazine",
+      "template_row": 2,
+      "template_column": 3,
+      "rotation_degrees_ccw_from_preset_png": 0
+    },
+    {
+      "address": "F4",
+      "row": 3,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G4",
+      "row": 3,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H4",
+      "row": 3,
+      "column": 7,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 1,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "I4",
+      "row": 3,
+      "column": 8,
+      "state": "SILHOUETTE",
+      "state_zh": "剪影",
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "template_row": 2,
+      "template_column": 1,
+      "rotation_degrees_ccw_from_preset_png": 90
+    },
+    {
+      "address": "A5",
+      "row": 4,
+      "column": 0,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "B5",
+      "row": 4,
+      "column": 1,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "C5",
+      "row": 4,
+      "column": 2,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "D5",
+      "row": 4,
+      "column": 3,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "E5",
+      "row": 4,
+      "column": 4,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "F5",
+      "row": 4,
+      "column": 5,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "G5",
+      "row": 4,
+      "column": 6,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "H5",
+      "row": 4,
+      "column": 7,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    },
+    {
+      "address": "I5",
+      "row": 4,
+      "column": 8,
+      "state": "CLOSED",
+      "state_zh": "未打开"
+    }
+  ],
+  "lit_objects": [
+    {
+      "object_id": "a1",
+      "item_slot": "a",
+      "item_name": "Shopping Bag",
+      "footprint": [
+        "A1",
+        "B1",
+        "A2",
+        "B2",
+        "A3",
+        "B3"
+      ],
+      "visible_cells": [
+        "B2"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 270
+    },
+    {
+      "object_id": "c1",
+      "item_slot": "c",
+      "item_name": "Gaming Magazine",
+      "footprint": [
+        "C3",
+        "D3",
+        "E3",
+        "C4",
+        "D4",
+        "E4",
+        "C5",
+        "D5",
+        "E5"
+      ],
+      "visible_cells": [
+        "E4"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 0
+    }
+  ],
+  "silhouettes": [
+    {
+      "object_id": "b1",
+      "item_slot": "b",
+      "item_name": "Toy Box",
+      "footprint": [
+        "H1",
+        "I1",
+        "H2",
+        "I2",
+        "H3",
+        "I3",
+        "H4",
+        "I4"
+      ],
+      "visible_cells": [
+        "H1",
+        "I1",
+        "H2",
+        "I2",
+        "H3",
+        "I3",
+        "H4",
+        "I4"
+      ],
+      "rotation_degrees_ccw_from_preset_png": 90
+    }
+  ],
+  "rotation_convention": "counter-clockwise degrees from the native preset PNG canvas",
+  "template_coordinate_convention": "one-based row/column in the unrotated native preset PNG grid",
+  "evaluation": {
+    "include_in_default_cv_metrics": true,
+    "exclusion_reason": null
+  },
+  "review": {
+    "status": "verified",
+    "verified_on": "2026-09-16",
+    "source": "录像连号帧+原图复核",
+    "issues": []
+  }
+}

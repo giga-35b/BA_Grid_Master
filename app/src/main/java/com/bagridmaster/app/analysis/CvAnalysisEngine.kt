@@ -8,8 +8,7 @@ import com.bagridmaster.app.vision.GameVisionDetector
 import com.bagridmaster.app.vision.BoardCellState
 import com.bagridmaster.app.vision.ItemTemplateStore
 import com.bagridmaster.app.vision.MlKitInventoryCountRecognizer
-import com.bagridmaster.app.vision.FragmentCompletionPlanner
-import com.bagridmaster.app.vision.TemplatePreviewNormalizer
+import com.bagridmaster.app.vision.ProductionBoardPipeline
 import com.bagridmaster.app.vision.EventTemplateMatcher
 import com.bagridmaster.app.vision.RgbaFrame
 import com.bagridmaster.app.vision.recoverSingleMissingCountFromThirtyCells
@@ -31,12 +30,14 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
     private val detector = GameVisionDetector()
     private val countRecognizer = MlKitInventoryCountRecognizer()
     private val strategySolver = BoardStrategySolver()
-    private val completionPlanner = FragmentCompletionPlanner()
     private val explorationGate = LitObjectExplorationGate()
     private val galleryFrameSource = LatestGalleryFrameSource(context)
     private val selectedFrameSource = SelectedGalleryFrameSource(context)
     private val calibration = BoardCalibrationRepository(context)
-    private val eventTemplateMatcher = EventTemplateMatcher(context.applicationContext)
+    private val boardPipeline = ProductionBoardPipeline(
+        { EventTemplateMatcher.readAssetText(context.applicationContext, "event_templates/library.json") },
+        { path -> EventTemplateMatcher.readAssetPatch(context.applicationContext, "event_templates/$path") },
+    )
 
     override suspend fun analyze(request: AnalysisRequest): AnalysisResult {
         val startedAt = System.nanoTime()
@@ -108,13 +109,12 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
             notes += "顶部剩余格数 OCR 失败：${error.message ?: error.javaClass.simpleName}"
             null
         }
-        val detection = detector.applyRemainingCountPrior(digitValidated, remainingEvidence)
+        val detection = digitValidated
         if (remainingEvidence != null) {
             val before = digitValidated.boardCells.count { it.state.isUnopened }
-            val after = detection.boardCells.count { it.state.isUnopened }
             notes += "顶部剩余格数 ${remainingEvidence.remaining}/${remainingEvidence.total}，" +
                 "置信度${(remainingEvidence.confidence * 100).roundToInt()}%；视觉未翻开 $before" +
-                if (after == before) "，无需修正" else "，软约束调整为 $after"
+                "，数量约束延后至剪影/背景复核完成"
         }
         val ocrInventory = try {
             countRecognizer.recognize(frame, detection.itemCards)
@@ -126,16 +126,12 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
         }
         val ocrMs = elapsedMillis(ocrStarted)
         val stableInventory = ItemTemplateStore.recoverFinishedArtwork(ocrInventory)
-        val previewStarted = System.nanoTime()
-        val provisionalInventory = withContext(Dispatchers.Default) {
-            val previews = TemplatePreviewNormalizer().preparePreviews(stableInventory)
-            stableInventory.zip(previews) { card, preview -> card.copy(templatePreview = preview) }
+        val processed = withContext(Dispatchers.Default) {
+            boardPipeline.analyze(frame, detection, stableInventory, request.presetItemTemplatesEnabled, remainingEvidence)
         }
-        var timings = AnalysisTimings(inputMs = inputMs, boardMs = boardMs, inventoryOcrMs = ocrMs,
-            templatePreparationMs = elapsedMillis(previewStarted))
-        val completion = withContext(Dispatchers.Default) {
-            completionPlanner.analyze(frame, detection, provisionalInventory)
-        }
+        val provisionalInventory = processed.inventory
+        val completion = processed.completion
+        var timings = processed.timings.copy(inputMs = inputMs, boardMs = boardMs, inventoryOcrMs = ocrMs)
         notes += completion.diagnosticNotes
         timings = timings.copy(objectRecognitionMs = completion.timings.objectRecognitionMs,
             placementMatchingMs = completion.timings.placementMatchingMs,
@@ -147,11 +143,10 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
         )
         recovered.note?.let { notes += it }
         val inventory = recovered.inventory
-        val eventTemplateStarted = System.nanoTime()
-        val eventTemplateRecognition = withContext(Dispatchers.Default) {
-            eventTemplateMatcher.match(inventory)
+        val eventTemplateRecognition = processed.event
+        if (!request.presetItemTemplatesEnabled) {
+            notes += "活动预置贴图已关闭：不识别活动模板，不执行贴图碎片比对（含现场切块）；保留通用剪影及形状/边缘补全"
         }
-        timings = timings.copy(eventTemplateMs = elapsedMillis(eventTemplateStarted))
         if (inventory.any { !it.isFinished && (it.shape == null || it.remainingCount == null) }) {
             notes += "形状或数量不完整，暂缓额外探索，仅保留碎片补全建议"
         }
@@ -169,13 +164,15 @@ class CvAnalysisEngine(context: Context) : AnalysisEngine, AutoCloseable {
                 algorithm = request.strategyAlgorithm,
                 excluded = fragments.mapTo(mutableSetOf()) { GridCell(it.row, it.column) },
                 knownLitFootprints = prepared.knownLitFootprints,
+                extraLookaheadSteps = request.extraLookaheadSteps,
+                onSearchDiagnostics = { notes += it.summary() },
             ) else null
             timings = timings.copy(explorationMs = elapsedMillis(explorationStarted))
             if (prepared.allowed && exploration == null) notes += "当前约束下没有足够的有效布局样本或可探索格，暂不强行探索"
             val displayObjects = completion.objects.map { item ->
                 val footprint = completion.fullCompletions.firstOrNull { it.objectId == item.id }
                     ?.footprints?.distinct()?.singleOrNull().orEmpty()
-                item.copy(estimatedFootprint = footprint)
+                item.copy(estimatedFootprint = footprint.ifEmpty { item.estimatedFootprint })
             }
             Triple(fragments + listOfNotNull(exploration), displayObjects, exploration != null)
         }

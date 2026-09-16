@@ -7,7 +7,7 @@ import org.junit.Test
 class OfflineInventoryRecognitionRecoveryTest {
     @Test fun newThemeArtworkMayGrowToCardTopWithoutBreakingPreparedPreviews() {
         val frame = LocalTemplateMatcherTest.readFrame(
-            "dataset/regressions/new-theme-color-blocks-20260910.jpg",
+            "dataset/202609140000_misc_samples/sample0405_origin1.jpg",
         )
         val detected = checkNotNull(GameVisionDetector().analyze(frame))
         val recovered = OfflineInventoryRecognitionRecovery().recover(frame, detected)
@@ -32,7 +32,7 @@ class OfflineInventoryRecognitionRecoveryTest {
 
     @Test fun establishedThemeDoesNotExpandWithoutOutsideConnectedEvidence() {
         val frame = LocalTemplateMatcherTest.readFrame(
-            "dataset/regressions/gallery-20260830-104931.jpg",
+            "dataset/202609140000_misc_samples/sample0403_origin1.jpg",
         )
         val detected = checkNotNull(GameVisionDetector().analyze(frame))
         val recovered = OfflineInventoryRecognitionRecovery().recover(frame, detected)
@@ -50,12 +50,12 @@ class OfflineInventoryRecognitionRecoveryTest {
         )
         val cases = listOf(
             Case(
-                "dataset/video/202609021145_cn1_frames/202609021145_cn1_05_late.jpg",
+                "dataset/202609140000_misc_samples/sample0422_origin1.jpg",
                 mapOf(1 to (2 to 4)),
             ),
             Case(
                 "dataset/202608292110_1st_round/" +
-                    "Screenshot_2026-08-29-21-11-11-314_com.YostarJP..jpg",
+                    "sample0119_origin1.jpg",
                 mapOf(1 to (1 to 4), 2 to (2 to 3)),
             ),
         )
@@ -74,7 +74,7 @@ class OfflineInventoryRecognitionRecoveryTest {
     }
     @Test fun shiftedInternalLatticeIsRejectedByProductionThreeCardFrameEvidence() {
         val frame = LocalTemplateMatcherTest.readFrame(
-            "dataset/regressions/new-theme-tray-shift-20260912.png",
+            "dataset/202609140000_misc_samples/sample0406_origin1.png",
         )
         val detected = checkNotNull(GameVisionDetector().analyze(frame))
         val tray = checkNotNull(detected.geometry.itemTray)
@@ -98,7 +98,7 @@ class OfflineInventoryRecognitionRecoveryTest {
 
     @Test fun boundedTrayRecoveryStaysSubsecondOnDesktopReference() {
         val frame = LocalTemplateMatcherTest.readFrame(
-            "dataset/regressions/new-theme-tray-shift-20260912.png",
+            "dataset/202609140000_misc_samples/sample0406_origin1.png",
         )
         val elapsed = (0 until 5).map {
             val started = System.nanoTime()

@@ -1,0 +1,19 @@
+{
+  "schema": "ba-grid-ground-truth-v1",
+  "cell_states": [
+    "CLOSED",
+    "SELECTED",
+    "OPEN_EMPTY",
+    "FRAGMENT",
+    "SILHOUETTE"
+  ],
+  "rotation": "CCW from native preset PNG",
+  "template_coordinates": "one-based in unrotated native preset PNG",
+  "required_positive_fields": [
+    "event",
+    "inventory",
+    "cells",
+    "lit_objects",
+    "silhouettes"
+  ]
+}

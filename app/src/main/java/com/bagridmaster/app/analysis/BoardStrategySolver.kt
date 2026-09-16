@@ -61,21 +61,26 @@ enum class InventoryConfiguration(
 
 data class GridCell(val row: Int, val column: Int)
 
-/** Opening results are generated offline and kept here so the two cold-start states do no search. */
+/** Revalidated 2026-09-16 with the production unlimited-depth first-hit Bellman solver,
+ * 25,000 base samples/state, 5s search budget. All ten choices obtained root action bounds
+ * certificates on that sampled posterior. Coordinates happen to equal the old two-step book;
+ * this is NOT a certificate for the game's unknown true layout distribution. */
 object PresetOpeningBook {
     data class Entry(
         val first: GridCell,
         val secondAfterEmpty: GridCell,
         val firstMissProbability: Double,
         val secondMissProbability: Double,
+        val firstCertificationDepth: Int = 0,
+        val secondCertificationDepth: Int = 0,
     )
 
     private val entries = mapOf(
-        InventoryConfiguration.ROUND_1 to Entry(GridCell(2, 0), GridCell(2, 8), 0.2602089002, 0.2061590570),
-        InventoryConfiguration.ROUND_2 to Entry(GridCell(1, 1), GridCell(1, 7), 0.1505828060, 0.0810819699),
-        InventoryConfiguration.ROUND_3 to Entry(GridCell(2, 2), GridCell(2, 6), 0.2056961757, 0.1050826004),
-        InventoryConfiguration.ROUND_4 to Entry(GridCell(1, 1), GridCell(3, 1), 0.1958154713, 0.1159509455),
-        InventoryConfiguration.ROUND_13_PLUS to Entry(GridCell(1, 1), GridCell(3, 3), 0.2479511655, 0.1206209193),
+        InventoryConfiguration.ROUND_1 to Entry(GridCell(2, 0), GridCell(2, 8), 0.26020890017265874, 0.20615905698331294, 5, 4),
+        InventoryConfiguration.ROUND_2 to Entry(GridCell(1, 1), GridCell(1, 7), 0.15058280599863316, 0.08108196992415095, 3, 2),
+        InventoryConfiguration.ROUND_3 to Entry(GridCell(2, 2), GridCell(2, 6), 0.205696175652063, 0.10508260036616635, 3, 2),
+        InventoryConfiguration.ROUND_4 to Entry(GridCell(1, 1), GridCell(3, 1), 0.1958154712779101, 0.11595094550139351, 4, 3),
+        InventoryConfiguration.ROUND_13_PLUS to Entry(GridCell(1, 1), GridCell(3, 3), 0.24795116546549012, 0.12062091929699625, 3, 2),
     )
 
     operator fun get(configuration: InventoryConfiguration): Entry = checkNotNull(entries[configuration])
@@ -95,6 +100,9 @@ class BoardStrategySolver {
         algorithm: StrategyAlgorithm,
         excluded: Set<GridCell> = emptySet(),
         knownLitFootprints: List<List<Set<GridCell>>> = emptyList(),
+        extraLookaheadSteps: Int = 0,
+        searchBudget: ExplorationSearchBudget = ExplorationSearchBudget(),
+        onSearchDiagnostics: (ExplorationSearchDiagnostics) -> Unit = {},
     ): CellRecommendation? {
         if (cells.size != BOARD_ROWS * BOARD_COLUMNS) {
             return null
@@ -135,6 +143,10 @@ class BoardStrategySolver {
             else -> null
         }
         if (preset != null && opening != null && preset !in excluded && stateAt(cells, preset)?.isUnopened == true) {
+            onSearchDiagnostics(ExplorationSearchDiagnostics(extraLookaheadSteps, 0,
+                openingBook = true, stopReason = if (algorithm == StrategyAlgorithm.GREEDY)
+                    "贪婪开局表查询，不执行现场搜索" else
+                    "离线高预算开局表查询（25000基础样本；首选已在采样模型内证明），不执行现场搜索"))
             return CellRecommendation(
                 row = preset.row,
                 column = preset.column,
@@ -144,7 +156,8 @@ class BoardStrategySolver {
             )
         }
 
-        val ranked = rankComputed(cells, items, algorithm, excluded, knownLitFootprints = knownLitFootprints)
+        val ranked = rankComputed(cells, items, algorithm, excluded, knownLitFootprints = knownLitFootprints,
+            extraLookaheadSteps = extraLookaheadSteps, searchBudget = searchBudget, onSearchDiagnostics = onSearchDiagnostics)
         return ranked.firstOrNull()
     }
 
@@ -155,6 +168,9 @@ class BoardStrategySolver {
         excluded: Set<GridCell> = emptySet(),
         sampleBudget: Int = 2_400,
         knownLitFootprints: List<List<Set<GridCell>>> = emptyList(),
+        extraLookaheadSteps: Int = 0,
+        searchBudget: ExplorationSearchBudget = ExplorationSearchBudget(),
+        onSearchDiagnostics: (ExplorationSearchDiagnostics) -> Unit = {},
     ): List<CellRecommendation> {
         if (cells.any { it.state == BoardCellState.UNCERTAIN }) return emptyList()
         val empty = cells.filter { it.state == BoardCellState.OPEN_EMPTY }.mapTo(mutableSetOf()) { GridCell(it.row, it.column) }
@@ -165,33 +181,23 @@ class BoardStrategySolver {
         val candidates = cells.filter { it.state.isUnopened }
             .map { GridCell(it.row, it.column) }
             .filterNot { it in excluded }
+        val samplingStarted = System.nanoTime()
         val posterior = legalLayoutSamples(items, empty, blocked, required, sampleBudget, knownLitFootprints)
-        if (posterior.size < 64) return emptyList()
-        val totalWeight = posterior.sumOf { it.weight }
-        val current = DoubleArray(BOARD_ROWS * BOARD_COLUMNS)
-        for (sample in posterior) for (cellIndex in current.indices) {
-            if (sample.undiscovered and (1L shl cellIndex) != 0L) current[cellIndex] += sample.weight
+        val samplingMs = (System.nanoTime() - samplingStarted) / 1e6
+        if (posterior.size < 64) {
+            onSearchDiagnostics(ExplorationSearchDiagnostics(extraLookaheadSteps, 0, samplingMs = samplingMs,
+                stopReason = "合法布局样本不足，未推荐"))
+            return emptyList()
         }
-        for (cellIndex in current.indices) current[cellIndex] /= totalWeight
+        val search = ExplorationLookahead(posterior.map { it.undiscovered to it.weight },
+            candidates.map(::index).toIntArray(), searchBudget).solve(
+                extraLookaheadSteps.coerceIn(0, 4), algorithm == StrategyAlgorithm.GREEDY)
+        onSearchDiagnostics(search.diagnostics.copy(samplingMs = samplingMs))
+        val current = search.hitProbabilities
         if (candidates.none { current[index(it)] > 0.000001 }) return emptyList()
         return candidates.map { candidate ->
             val hit = current[index(candidate)]
-            val score = if (algorithm == StrategyAlgorithm.GREEDY) {
-                hit
-            } else {
-                val nextHitWeight = DoubleArray(current.size)
-                val candidateBit = 1L shl index(candidate)
-                for (sample in posterior) {
-                    if (sample.undiscovered and candidateBit != 0L) continue
-                    for (next in candidates) {
-                        val nextIndex = index(next)
-                        if (sample.undiscovered and (1L shl nextIndex) != 0L) nextHitWeight[nextIndex] += sample.weight
-                    }
-                }
-                val bestMissThenHit = candidates.asSequence().filter { it != candidate }
-                    .maxOfOrNull { nextHitWeight[index(it)] / totalWeight } ?: 0.0
-                hit + LOOKAHEAD_DISCOUNT * bestMissThenHit
-            }
+            val score = search.scores[index(candidate)]
             ScoredCell(candidate, hit, score)
         }.sortedWith(
             compareByDescending<ScoredCell> { kotlin.math.round(it.score * 1_000_000_000.0) }
@@ -326,6 +332,5 @@ class BoardStrategySolver {
     companion object {
         private const val BOARD_ROWS = 5
         private const val BOARD_COLUMNS = 9
-        private const val LOOKAHEAD_DISCOUNT = 0.78
     }
 }

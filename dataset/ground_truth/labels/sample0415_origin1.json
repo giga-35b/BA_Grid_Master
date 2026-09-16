@@ -1,0 +1,17 @@
+{
+  "schema": "ba-grid-ground-truth-v1",
+  "sample": "sample0415_origin1",
+  "source_image": "202609140000_misc_samples/sample0415_origin1.png",
+  "board_present": false,
+  "exclusion_reason": "结算/确认弹窗遮挡，不能作为完整棋盘真值",
+  "evaluation": {
+    "include_in_default_cv_metrics": false,
+    "exclusion_reason": "无完整棋盘真值"
+  },
+  "review": {
+    "status": "verified",
+    "verified_on": "2026-09-16",
+    "source": "原图复核",
+    "issues": []
+  }
+}

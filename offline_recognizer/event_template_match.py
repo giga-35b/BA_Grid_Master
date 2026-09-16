@@ -90,12 +90,34 @@ def _screenshot_template_mask(array: np.ndarray) -> np.ndarray:
         return np.zeros((height, width), dtype=bool)
     centre = np.median(perimeter, axis=0)
     inliers = perimeter[np.max(np.abs(perimeter - centre), axis=1) <= 64]
-    if len(inliers) < len(perimeter) * 0.60:
-        return np.zeros((height, width), dtype=bool)
-    low = inliers.min(axis=0) - 8
-    high = inliers.max(axis=0) + 8
     rgb = array[:, :, :3].astype(np.int16)
-    mask = (array[:, :, 3] >= 128) & np.any((rgb < low) | (rgb > high), axis=2)
+    if len(inliers) >= len(perimeter) * 0.60:
+        low = inliers.min(axis=0) - 8
+        high = inliers.max(axis=0) + 8
+        mask = (array[:, :, 3] >= 128) & np.any((rgb < low) | (rgb > high), axis=2)
+    else:
+        # Some themes surround the sprite panel with several strong frame colours,
+        # so no single perimeter colour owns 60%.  Fall back to a small set of
+        # dominant full-panel colour modes and keep pixels outside that background
+        # family.  This is used only after the original perimeter model rejects.
+        quantized = (rgb // 24).reshape(-1, 3)
+        keys = quantized[:, 0] * 121 + quantized[:, 1] * 11 + quantized[:, 2]
+        unique, counts = np.unique(keys, return_counts=True)
+        centres = []
+        covered = 0
+        target = rgb.shape[0] * rgb.shape[1] * 0.55
+        flat_rgb = rgb.reshape(-1, 3)
+        for position in np.argsort(counts)[::-1][:16]:
+            members = flat_rgb[keys == unique[position]]
+            centres.append(np.median(members, axis=0))
+            covered += len(members)
+            if covered >= target:
+                break
+        distances = np.min(
+            np.max(np.abs(rgb[:, :, None, :] - np.asarray(centres)[None, None, :, :]), axis=3),
+            axis=2,
+        )
+        mask = (array[:, :, 3] >= 128) & (distances > 32)
     components = _components(mask)
     if not components:
         return mask
@@ -457,16 +479,29 @@ class EventTemplateMatcher:
         independently_unknown = sum(
             scored["best_score"] < CARD_NEW_EVENT_MAX_SCORE for scored in scored_by_index.values()
         )
-        if (
-            best_event
-            and len(scored_by_index) >= MIN_EVENT_CARDS
+        finished_count = sum(bool(card.get("is_finished")) for card in record.get("cards", []))
+        normal_confirmation = (
+            len(scored_by_index) >= MIN_EVENT_CARDS
+            and bool(best_event)
             and best_event["supporting_cards"] >= MIN_EVENT_CARDS
             and best_event["score"] >= EVENT_ACCEPT_SCORE
             and event_margin >= EVENT_ACCEPT_MARGIN
-        ):
+        )
+        two_finish_confirmation = (
+            finished_count == 2
+            and len(scored_by_index) == 1
+            and bool(best_event)
+            and best_event["supporting_cards"] == 1
+            and best_event["score"] >= TWO_FINISH_EVENT_ACCEPT_SCORE
+            and event_margin >= TWO_FINISH_EVENT_ACCEPT_MARGIN
+        )
+        if normal_confirmation or two_finish_confirmation:
             result["status"] = "KNOWN_EVENT"
             result["event"] = best_event
             result["supporting_cards"] = best_event["supporting_cards"]
+            result["confirmation_mode"] = (
+                "TWO_FINISH_ONE_VISIBLE" if two_finish_confirmation else "MULTI_VISIBLE"
+            )
         elif len(scored_by_index) >= MIN_EVENT_CARDS and independently_unknown >= MIN_EVENT_CARDS:
             result["status"] = "NEW_EVENT"
         elif len(scored_by_index) < MIN_EVENT_CARDS:
@@ -531,6 +566,8 @@ def match_results(results_path: str | Path, library_path: str | Path = DEFAULT_L
             "minimum_event_cards": MIN_EVENT_CARDS,
             "event_accept_score": EVENT_ACCEPT_SCORE,
             "event_accept_margin": EVENT_ACCEPT_MARGIN,
+            "two_finish_event_accept_score": TWO_FINISH_EVENT_ACCEPT_SCORE,
+            "two_finish_event_accept_margin": TWO_FINISH_EVENT_ACCEPT_MARGIN,
         },
         "summary": {"sample_count": len(samples), "statuses": statuses, "events": events},
         "samples": samples,
@@ -628,6 +665,8 @@ CARD_NEW_EVENT_MAX_SCORE = 0.52
 MIN_EVENT_CARDS = 2
 EVENT_ACCEPT_SCORE = 0.64
 EVENT_ACCEPT_MARGIN = 0.055
+TWO_FINISH_EVENT_ACCEPT_SCORE = 0.80
+TWO_FINISH_EVENT_ACCEPT_MARGIN = 0.18
 
 
 def main(argv: list[str] | None = None) -> int:

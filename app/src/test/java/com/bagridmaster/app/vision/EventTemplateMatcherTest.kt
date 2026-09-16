@@ -20,9 +20,9 @@ class EventTemplateMatcherTest {
 
     @Test fun namedActivitiesMatchWithProductionPreviews() {
         val cases = listOf(
-            "dataset/regressions/multicolor-rectangular-items-20260902.jpg" to 0,
-            "dataset/regressions/new-theme-color-blocks-20260910.jpg" to 3,
-            "dataset/202608292110_1st_round/Screenshot_2026-08-29-21-06-10-167_com.YostarJP..jpg" to 4,
+            "dataset/202609140000_misc_samples/sample0404_origin1.jpg" to 0,
+            "dataset/202609140000_misc_samples/sample0405_origin1.jpg" to 3,
+            "dataset/202608292110_1st_round/sample0101_origin1.jpg" to 4,
         )
         for ((path, expectedEvent) in cases) {
             val result = match(File(projectRoot, path))
@@ -32,7 +32,7 @@ class EventTemplateMatcherTest {
     }
 
     @Test fun finishNeverVotesButReceivesEventInference() {
-        val result = match(File(projectRoot, "dataset/202608292110_1st_round/Screenshot_2026-08-29-21-09-53-968_com.YostarJP..jpg",
+        val result = match(File(projectRoot, "dataset/202608292110_1st_round/sample0114_origin1.jpg",
         ))
         assertEquals(EventTemplateStatus.KNOWN_EVENT, result.status)
         val inferred = result.cards.filter { it.inferredFromEvent }

@@ -98,10 +98,11 @@ def annotation_font(image_width: int) -> ImageFont.FreeTypeFont | ImageFont.Imag
     return ImageFont.load_default()
 
 
-def flat_overlay_name(relative: str) -> str:
+def flat_overlay_name(relative: str, suffix: str = "marked") -> str:
+    """Name an annotation from the original sample only; dataset groups never leak into it."""
     path = Path(relative)
-    digest = __import__("hashlib").sha1(relative.encode("utf-8")).hexdigest()[:8]
-    return "__".join(path.with_suffix("").parts) + f"__{digest}.jpg"
+    extension = path.suffix.lower() if path.suffix.lower() in {".jpg", ".jpeg", ".png"} else ".jpg"
+    return f"{path.stem}-{suffix}{extension}"
 
 
 def cell_bounds(board: Region, row: int, col: int) -> Region:
@@ -208,6 +209,7 @@ class OfflineRecognizer:
     def __init__(self) -> None:
         self.inventory_count_ocr = InventoryCountOcr()
         self.last_board_debug: dict = {}
+        self.last_tray_debug: dict = {}
 
     def analyze(self, source: str|Path, output_dir: str|Path|None=None) -> RecognitionResult:
         started=time.perf_counter(); path=Path(source); image=Image.open(path).convert("RGB"); rgb=np.asarray(image,dtype=np.float32)
@@ -276,19 +278,168 @@ class OfflineRecognizer:
         return float(np.clip(np.mean(colours)-np.mean(whites)*.45-max(0,whites[0]-np.mean(whites[1:]))*1.8,0,1))
 
     def locate_inventory(self,rgb:np.ndarray,board:Region)->tuple[Region|None,list[CardResult]]:
-        height,width=rgb.shape[:2]; scale=max(1,math.ceil(width/600)); small=np.asarray(Image.fromarray(rgb.astype(np.uint8)).resize((width//scale,height//scale),Image.Resampling.BOX),dtype=np.float32)
-        gray=luma(small);sh,sw=gray.shape;vx=projection_x(gray,int(sh*.68),int(sh*.99));hy=projection_y(gray,int(sw*.03),int(sw*.52));cell=min(board.width/COLS,board.height/ROWS)/scale
-        top=int(np.argmax(hy[int(sh*.68):int(sh*.91)])+int(sh*.68));bottom=int(np.argmax(hy[int(sh*.84):sh-2])+int(sh*.84));candidates=[]
+        """Locate three equal cards from a bounded set of real horizontal/vertical lines.
+
+        Area-averaged proposal projections deliberately differ from the production point sample:
+        this desktop-only path is a high-confidence recovery for raster phases where one internal
+        card line becomes stronger than the true tray edge. Multiple top/bottom peaks survive;
+        the winner must also expose three legal footprints and credible shared rectangle edges.
+        """
+        self.last_tray_debug = {"reason": "no candidate"}
+        height,width=rgb.shape[:2]
+        scale=max(1,math.ceil(width/600))
+        small=np.asarray(Image.fromarray(rgb.astype(np.uint8)).resize(
+            (width//scale,height//scale),Image.Resampling.BOX),dtype=np.float32)
+        gray=luma(small);sh,sw=gray.shape
+        vx=projection_x(gray,int(sh*.68),int(sh*.99))
+        hy=projection_y(gray,int(sw*.03),int(sw*.52))
+        cell=min(board.width/COLS,board.height/ROWS)/scale
+
+        def separated_peaks(start:int,end:int,limit:int=8)->list[tuple[float,int]]:
+            start=max(1,start);end=min(len(hy)-2,end)
+            ordered=sorted(((float(hy[pos]),pos) for pos in range(start,end+1)),reverse=True)
+            kept=[]
+            for support,pos in ordered:
+                if all(abs(pos-existing)>=3 for _,existing in kept):kept.append((support,pos))
+                if len(kept)>=limit:break
+            return kept
+
+        tops=separated_peaks(int(sh*.68),int(sh*.91))
+        bottoms=separated_peaks(int(sh*.84),sh-2)
+        vertical=[]
         for step in range(max(12,int(cell*1.65)),max(13,int(cell*2.30))+1):
             left0,left1=int(sw*.01),min(int(sw*.40),board.left//scale-3*step-2,sw-3*step-2)
             if left0>left1:continue
             for score,left in sorted(((lattice_score(vx,x,step,4),x) for x in range(left0,left1+1)),reverse=True)[:3]:
-                if bottom<=top:continue
+                vertical.append((float(score),left,step))
+        vertical.sort(reverse=True)
+        distinct_vertical=[]
+        for candidate in vertical:
+            _,left,step=candidate
+            if any(abs(left-old_left)<3 and abs(step-old_step)<2 for _,old_left,old_step in distinct_vertical):continue
+            distinct_vertical.append(candidate)
+            if len(distinct_vertical)>=12:break
+
+        cheap=[]
+        for line_score,left,step in distinct_vertical:
+            pairs=[]
+            for top_score,top in tops:
+                for bottom_score,bottom in bottoms:
+                    span=bottom+1-top
+                    if span<step*.72 or span>step*1.38:continue
+                    pairs.append((top_score+bottom_score,top,bottom))
+            for pair_score,top,bottom in sorted(pairs,reverse=True)[:8]:
                 tray=Region(left*scale,top*scale,(left+3*step)*scale,min(height,(bottom+1)*scale))
-                if tray.width<board.width/COLS*4 or tray.height<board.height/ROWS:continue
-                cards=self.recognize_cards(rgb,tray);valid=sum(c.shape is not None or c.finished for c in cards);candidates.append((valid*100+sum(c.shape_confidence+c.finish_confidence for c in cards)*10+score,tray,cards))
+                if tray.width<board.width/COLS*4 or tray.height<board.height/ROWS*1.05:continue
+                cheap.append((line_score+pair_score*.20,tray))
+
+        # Keep a few different rectangles; one strong internal line cannot monopolise the list.
+        shortlisted=[]
+        for score,tray in sorted(cheap,key=lambda value:value[0],reverse=True):
+            if any(abs(tray.left-old.left)<5 and abs(tray.top-old.top)<5 and
+                   abs(tray.right-old.right)<5 and abs(tray.bottom-old.bottom)<5
+                   for _,old in shortlisted):continue
+            shortlisted.append((score,tray))
+            if len(shortlisted)>=8:break
+
+        candidates=[]
+        for proposal_score,tray in shortlisted:
+            cards=self.recognize_cards(rgb,tray)
+            valid=sum(c.shape is not None or c.finished for c in cards)
+            distinct=len({tuple(sorted(c.shape,reverse=True)) for c in cards if c.shape is not None})
+            counts=sum(c.remaining_count is not None for c in cards)
+            structure=self.tray_structure_evidence(rgb,tray)
+            confidence_sum=sum(c.shape_confidence+c.finish_confidence for c in cards)
+            # Deliberately rank evidence in stages instead of mixing unlike scores.
+            # Once two rectangles expose the same three-card contents, the stronger
+            # original outer-edge proposal wins; an unusually clean internal line
+            # must not crop the sprite panel and masquerade as the tray boundary.
+            rank=(int(structure["credible"]),valid,distinct,counts,structure["score"],
+                  proposal_score,confidence_sum,-abs(tray.height/(tray.width/3.0)-1.0))
+            candidates.append((rank,tray,cards,structure,proposal_score))
         if not candidates:return None,[]
-        _,tray,cards=max(candidates,key=lambda x:x[0]);return tray,cards
+        rank,tray,cards,structure,proposal_score=max(candidates,key=lambda value:value[0])
+        self.last_tray_debug={
+            "reason":"three-card staged rectangle selection",
+            "candidate_count":len(shortlisted),
+            "rank":list(rank),
+            "proposal_score":proposal_score,
+            "candidates":[{
+                "tray":{"left":candidate_tray.left,"top":candidate_tray.top,
+                        "right":candidate_tray.right,"bottom":candidate_tray.bottom},
+                "rank":list(candidate_rank),"proposal_score":candidate_proposal,
+                "shapes":[card.shape for card in candidate_cards],
+                "counts":[card.remaining_count for card in candidate_cards],
+                "structure_score":candidate_structure["score"],
+            } for candidate_rank,candidate_tray,candidate_cards,candidate_structure,candidate_proposal in candidates],
+            **structure,
+        }
+        return tray,cards
+
+    @staticmethod
+    def tray_structure_evidence(rgb:np.ndarray,tray:Region)->dict:
+        height,width=rgb.shape[:2]
+        if tray.width<60 or tray.height<40:return {"credible":False,"score":0.0}
+
+        def pixel_distance(first:np.ndarray,second:np.ndarray)->int:
+            return int(np.max(np.abs(first.astype(np.int16)-second.astype(np.int16))))
+
+        def line_contrast(x:int,y:int,bx:int,by:int,ax:int,ay:int)->int:
+            if min(x,bx,ax)<0 or max(x,bx,ax)>=width or min(y,by,ay)<0 or max(y,by,ay)>=height:return 0
+            return max(pixel_distance(rgb[by,bx],rgb[ay,ax]),
+                       pixel_distance(rgb[y,x],rgb[by,bx]),pixel_distance(rgb[y,x],rgb[ay,ax]))
+
+        def vertical_support(x:int)->float:
+            inset=max(3,round(tray.height*.06));samples=[]
+            for y in range(max(0,tray.top+inset),min(height,tray.bottom-inset),2):
+                samples.append(max(line_contrast(x+s,y,x+s-3,y,x+s+3,y) for s in (-1,0,1))>=30)
+            return float(np.mean(samples)) if samples else 0.0
+
+        def horizontal_support(y:int,left:int,right:int)->float:
+            inset=max(3,round((right-left)*.06));samples=[]
+            for x in range(max(0,left+inset),min(width,right-inset),2):
+                samples.append(max(line_contrast(x,y+s,x,y+s-3,x,y+s+3) for s in (-1,0,1))>=30)
+            return float(np.mean(samples)) if samples else 0.0
+
+        card_width=tray.width/3.0
+        vertical_radius=max(3,round(card_width*.045));horizontal_radius=max(3,round(tray.height*.045))
+        vertical=[]
+        for boundary in range(4):
+            anchor=round(tray.left+boundary*card_width)
+            vertical.append(max(vertical_support(anchor+shift) for shift in range(-vertical_radius,vertical_radius+1)))
+        horizontal=[]
+        for index in range(3):
+            left=round(tray.left+index*card_width);right=round(tray.left+(index+1)*card_width)
+            horizontal.append(max(horizontal_support(tray.top+shift,left,right) for shift in range(-horizontal_radius,horizontal_radius+1)))
+            horizontal.append(max(horizontal_support(tray.bottom+shift,left,right) for shift in range(-horizontal_radius,horizontal_radius+1)))
+
+        histograms=[]
+        for index in range(3):
+            left=round(tray.left+index*card_width);right=round(tray.left+(index+1)*card_width)
+            samples=[]
+            for start,end in ((.04,.18),(.82,.96)):
+                x0=round(left+(right-left)*start);x1=round(left+(right-left)*end)
+                y0=round(tray.top+tray.height*.14);y1=round(tray.top+tray.height*.64)
+                stride=max(1,min(right-left,tray.height)//48)
+                samples.extend(rgb[y0:y1:stride,x0:x1:stride].reshape(-1,3))
+            histogram={}
+            for red,green,blue in samples:
+                total=max(1,int(red)+int(green)+int(blue));key=(int(red)*12//total)*13+int(green)*12//total
+                histogram[key]=histogram.get(key,0)+1
+            histograms.append(histogram)
+
+        def intersection(first:dict,second:dict)->float:
+            a=max(1,sum(first.values()));b=max(1,sum(second.values()))
+            return sum(min(first.get(key,0)/a,second.get(key,0)/b) for key in first.keys()|second.keys())
+
+        background=float(np.mean((intersection(histograms[0],histograms[1]),
+                                  intersection(histograms[0],histograms[2]),
+                                  intersection(histograms[1],histograms[2]))))
+        vavg=float(np.mean(vertical));vmin=float(min(vertical));havg=float(np.mean(horizontal));hmin=float(min(horizontal))
+        score=vavg*.38+vmin*.25+havg*.14+hmin*.08+background*.15
+        credible=vavg>=.70 and vmin>=.45 and havg>=.50 and hmin>=.25
+        return {"credible":credible,"score":score,"vertical_average":vavg,"vertical_minimum":vmin,
+                "horizontal_average":havg,"horizontal_minimum":hmin,"background_consistency":background}
 
     def recognize_cards(self,rgb:np.ndarray,tray:Region)->list[CardResult]:
         result=[]

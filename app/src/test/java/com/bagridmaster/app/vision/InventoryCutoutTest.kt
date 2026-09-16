@@ -95,8 +95,8 @@ class InventoryCutoutTest {
     }
 
     @Test fun exportResizedCutoutsAndOtherEventForVisualReview() {
-        val cases = listOf("dataset/regressions/gallery-20260830-104931.jpg" to 1280,
-            "dataset/202608292110_1st_round/Screenshot_2026-08-29-21-10-18-410_com.YostarJP..jpg" to 1920)
+        val cases = listOf("dataset/202609140000_misc_samples/sample0403_origin1.jpg" to 1280,
+            "dataset/202608292110_1st_round/sample0116_origin1.jpg" to 1920)
         val cards = cases.map { (path, width) ->
             val original = LocalTemplateMatcherTest.readFrame(path)
             val frame = if (width == 1920) LocalTemplateMatcherTest.resizedJpeg(original, width) else {

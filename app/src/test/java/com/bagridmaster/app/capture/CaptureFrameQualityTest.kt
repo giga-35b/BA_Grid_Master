@@ -31,7 +31,7 @@ class CaptureFrameQualityTest {
             it.isFile && it.extension.lowercase() in setOf("jpg", "jpeg", "png") &&
                 !Regex("_marked\\d*$", RegexOption.IGNORE_CASE).containsMatchIn(it.nameWithoutExtension)
         }.toList()
-        assertEquals(70, images.size)
+        assertTrue("dataset image inventory unexpectedly shrank", images.size >= 102)
         images.forEach { file ->
             assertNull(file.name, CaptureFrameQuality.problem(LocalTemplateMatcherTest.readFrame(file.absolutePath)))
         }

@@ -8,7 +8,7 @@ import org.junit.Test
 
 class PaleFragmentRegressionTest {
     @Test fun shellCornerRemainsAnObjectThroughAllThreeStages() {
-        val (frame, detection) = LocalTemplateMatcherTest.load("dataset/regressions/shell-corner-20260831-112136.jpg")
+        val (frame, detection) = LocalTemplateMatcherTest.load("dataset/202609140000_misc_samples/sample0407_origin1.jpg")
         val h2 = detection.boardCells.single { it.row == 1 && it.column == 7 }
         assertEquals("H2 ${h2.presence}", BoardCellState.OPEN_FRAGMENT, h2.state)
         assertEquals(BoardCellState.OPEN_EMPTY, detection.boardCells.single { it.row == 1 && it.column == 1 }.state)
@@ -29,7 +29,7 @@ class PaleFragmentRegressionTest {
     }
 
     @Test fun paleShellSurvivesResizingAndJpeg() {
-        val original = LocalTemplateMatcherTest.readFrame("dataset/regressions/shell-corner-20260831-112136.jpg")
+        val original = LocalTemplateMatcherTest.readFrame("dataset/202609140000_misc_samples/sample0407_origin1.jpg")
         for (width in listOf(1280, 1800, 2400)) {
             val frame = LocalTemplateMatcherTest.resizedJpeg(original, width)
             val detection = checkNotNull(GameVisionDetector().analyze(frame))
@@ -42,7 +42,7 @@ class PaleFragmentRegressionTest {
     }
 
     @Test fun noAppearanceMatchDoesNotErasePresence() {
-        val (frame, detection) = LocalTemplateMatcherTest.load("dataset/regressions/shell-corner-20260831-112136.jpg")
+        val (frame, detection) = LocalTemplateMatcherTest.load("dataset/202609140000_misc_samples/sample0407_origin1.jpg")
         val cards = detection.itemCards.map { it.copy(spriteTemplate = RgbaPatch(2, 2, ByteArray(16))) }
         val objects = BoardObjectRecognizer().recognize(frame, detection.geometry.board, detection.boardCells, cards)
         val lit = objects.single { it.phase == BoardObjectPhase.LIT }
@@ -69,7 +69,7 @@ class PaleFragmentRegressionTest {
         val observation = inspect(cellFrame { _, _ -> intArrayOf(170, 170, 170) })
         assertEquals(BoardCellState.UNCERTAIN, observation.state)
         assertFalse(observation.state.isUnopened)
-        val (_, detection) = LocalTemplateMatcherTest.load("dataset/regressions/shell-corner-20260831-112136.jpg")
+        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202609140000_misc_samples/sample0407_origin1.jpg")
         val cells = detection.boardCells.map { if (it.row == 1 && it.column == 7) it.copy(state = BoardCellState.UNCERTAIN) else it }
         val cards = detection.itemCards.mapIndexed { i, c -> c.copy(remainingCount = listOf(3, 4, 1)[i]) }
         val prepared = LitObjectExplorationGate().prepare(detection.geometry.board, cells, cards, FragmentCompletion(emptyList(), emptyList()))
@@ -80,7 +80,7 @@ class PaleFragmentRegressionTest {
     }
 
     @Test fun preprocessingExistsWithoutAnyLitCellsAndTilesReconstructReference() {
-        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202608292110_1st_round/Screenshot_2026-08-29-21-11-32-464_com.YostarJP..jpg")
+        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202608292110_1st_round/sample0121_origin1.jpg")
         assertTrue(detection.boardCells.all { it.state == BoardCellState.CLOSED })
         for (card in detection.itemCards) {
             val preview = LocalTemplateMatcher().preparePreview(card)
@@ -100,7 +100,7 @@ class PaleFragmentRegressionTest {
     }
 
     @Test fun exportRealPreprocessingReferencesForVisualReview() {
-        val (_, detection) = LocalTemplateMatcherTest.load("dataset/regressions/shell-corner-20260831-112136.jpg")
+        val (_, detection) = LocalTemplateMatcherTest.load("dataset/202609140000_misc_samples/sample0407_origin1.jpg")
         val image = java.awt.image.BufferedImage(800, 640, java.awt.image.BufferedImage.TYPE_INT_RGB)
         val graphics = image.createGraphics()
         fun draw(patch: RgbaPatch, x: Int, y: Int, width: Int, height: Int) {

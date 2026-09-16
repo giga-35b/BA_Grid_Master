@@ -8,6 +8,7 @@ local.properties
 *.iml
 captures/
 backups/
+/build-snapshots/
 .kotlin/
 /tools/vendor/
 /dataset/generated_file_tree.txt

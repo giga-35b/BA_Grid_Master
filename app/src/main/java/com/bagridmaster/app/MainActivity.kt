@@ -132,6 +132,8 @@ class MainActivity : ComponentActivity() {
                     onEventTemplateOverlayTextSize = { scope.launch { repository.setEventTemplateOverlayTextSize(it) } },
                     onExperienceCalibration = { scope.launch { repository.setExperienceCalibrationEnabled(it) } },
                     onBlackBorderDetection = { scope.launch { repository.setBlackBorderDetectionEnabled(it) } },
+                    onPresetItemTemplates = { scope.launch { repository.setPresetItemTemplatesEnabled(it) } },
+                    onExtraLookaheadSteps = { scope.launch { repository.setExtraLookaheadSteps(it) } },
                     onImageInputMode = { mode ->
                         AssistantController.stop(this)
                         changingInput = true
@@ -173,6 +175,8 @@ internal fun AppRoot(
     onEventTemplateOverlayTextSize: (Float) -> Unit = {},
     onExperienceCalibration: (Boolean) -> Unit = {},
     onBlackBorderDetection: (Boolean) -> Unit = {},
+    onPresetItemTemplates: (Boolean) -> Unit = {},
+    onExtraLookaheadSteps: (Int) -> Unit = {},
 ) {
     val context = LocalContext.current
     val assistantStatus by AssistantController.status.collectAsStateWithLifecycle()
@@ -236,6 +240,8 @@ internal fun AppRoot(
                             selectedImageUri = uri.toString(),
                             experienceCalibrationEnabled = settings.experienceCalibrationEnabled,
                             blackBorderDetectionEnabled = settings.blackBorderDetectionEnabled,
+                            presetItemTemplatesEnabled = settings.presetItemTemplatesEnabled,
+                            extraLookaheadSteps = settings.extraLookaheadSteps,
                         ),
                     )
                 } catch (error: Exception) {
@@ -516,6 +522,14 @@ internal fun AppRoot(
                 }
                 BoardCalibrationCard()
                 SettingsCard {
+                    SettingSwitch(
+                        title = "启用活动预置物品贴图",
+                        subtitle = "默认开启。关闭时停用活动模板识别及贴图碎片比对，也不使用左下现场贴图切块匹配；保留形状与边缘补全。修改后下次识别生效。",
+                        checked = settings.presetItemTemplatesEnabled,
+                        onCheckedChange = onPresetItemTemplates,
+                    )
+                }
+                SettingsCard {
                     Text(
                         "探索算法",
                         style = MaterialTheme.typography.titleSmall,
@@ -538,6 +552,18 @@ internal fun AppRoot(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    SettingSlider(
+                        title = "额外前瞻步数",
+                        valueLabel = if (settings.extraLookaheadSteps == 0) "无限（预算内）" else
+                            "${settings.extraLookaheadSteps}步（含当前共${settings.extraLookaheadSteps + 1}步）",
+                        value = settings.extraLookaheadSteps.toFloat(),
+                        range = 0f..4f,
+                        steps = 3,
+                        enabled = settings.strategyAlgorithm == StrategyAlgorithm.LIMITED_LOOKAHEAD,
+                        onValueChange = { onExtraLookaheadSteps(it.roundToInt()) },
+                    )
+                    Text("默认无限（预算内）。搜索预算150ms（不含布局采样）；超限使用上一完整深度。开局优先查询离线表。",
+                        style = MaterialTheme.typography.bodySmall)
                     HorizontalDivider()
                     SettingSlider(
                         title = "截图等待时间",
@@ -702,6 +728,7 @@ private fun SettingSlider(
     value: Float,
     range: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
+    enabled: Boolean = true,
     onValueChange: (Float) -> Unit,
 ) {
     Column {
@@ -709,7 +736,7 @@ private fun SettingSlider(
             Text(title, fontWeight = FontWeight.Medium)
             Text(valueLabel, color = MaterialTheme.colorScheme.primary)
         }
-        Slider(value = value, onValueChange = onValueChange, valueRange = range, steps = steps)
+        Slider(value = value, onValueChange = onValueChange, valueRange = range, steps = steps, enabled = enabled)
     }
 }
 

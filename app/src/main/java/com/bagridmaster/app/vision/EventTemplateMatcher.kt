@@ -122,6 +122,9 @@ internal class EventTemplateMatcher internal constructor(
             (card.matches.firstOrNull()?.score ?: 0.0) < CARD_NEW_EVENT_MAX_SCORE
         }
         val status = when {
+            best != null && cards.count { it.isFinished } == 2 && scored.size == 1 &&
+                best.score >= ONE_VISIBLE_ACCEPT_SCORE && margin >= ONE_VISIBLE_ACCEPT_MARGIN ->
+                EventTemplateStatus.KNOWN_EVENT
             best != null && scored.size >= MIN_EVENT_CARDS &&
                 best.supportingCards >= MIN_EVENT_CARDS && best.score >= EVENT_ACCEPT_SCORE &&
                 margin >= EVENT_ACCEPT_MARGIN -> EventTemplateStatus.KNOWN_EVENT
@@ -439,6 +442,8 @@ internal class EventTemplateMatcher internal constructor(
         const val MIN_EVENT_CARDS = 2
         const val EVENT_ACCEPT_SCORE = 0.64
         const val EVENT_ACCEPT_MARGIN = 0.055
+        const val ONE_VISIBLE_ACCEPT_SCORE = 0.80
+        const val ONE_VISIBLE_ACCEPT_MARGIN = 0.18
         private const val MASK_THRESHOLD = 64
         private const val MIN_FOREGROUND_PIXELS = 24
         private val SHIFTS = listOf(0 to 0, -1 to 0, 1 to 0, 0 to -1, 0 to 1)
@@ -446,10 +451,10 @@ internal class EventTemplateMatcher internal constructor(
         private fun channel(patch: RgbaPatch, pixel: Int, channel: Int): Int =
             patch.rgba8888[pixel * 4 + channel].toInt() and 255
 
-        private fun readAssetText(context: Context, path: String): String =
+        internal fun readAssetText(context: Context, path: String): String =
             context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
 
-        private fun readAssetPatch(context: Context, path: String): RgbaPatch? = runCatching {
+        internal fun readAssetPatch(context: Context, path: String): RgbaPatch? = runCatching {
             val bitmap = context.assets.open(path).use { BitmapFactory.decodeStream(it) } ?: return null
             try {
                 val pixels = IntArray(bitmap.width * bitmap.height)

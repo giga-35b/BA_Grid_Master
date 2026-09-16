@@ -18,6 +18,9 @@ data class AppSettings(
     val eventTemplateOverlayTextSp: Float = 10.5f,
     val experienceCalibrationEnabled: Boolean = true,
     val blackBorderDetectionEnabled: Boolean = true,
+    val presetItemTemplatesEnabled: Boolean = true,
+    /** Extra future steps: 1 = current + next; 0 = unlimited depth within search budget. */
+    val extraLookaheadSteps: Int = 0,
     val imageInputMode: ImageInputMode = ImageInputMode.SCREEN_CAPTURE,
     val hasSelectedImageSource: Boolean = false,
     val showTopCandidates: Boolean = false,
@@ -26,6 +29,7 @@ data class AppSettings(
 )
 
 fun normalizedTemporaryHideSeconds(value: Int): Int = value.coerceIn(1, 10)
+fun normalizedExtraLookaheadSteps(value: Int): Int = value.coerceIn(0, 4)
 
 enum class ImageInputMode(val label: String) {
     SCREEN_CAPTURE("屏幕捕获"),
@@ -37,7 +41,7 @@ enum class StrategyAlgorithm(
     val label: String,
     val description: String,
 ) {
-    LIMITED_LOOKAHEAD("有限前瞻", "默认；比较当前命中率与一次落空后的下一步收益"),
+    LIMITED_LOOKAHEAD("有限前瞻", "比较连续落空后的折扣首次命中收益；支持多步和预算内无限深度"),
     GREEDY("贪婪", "始终选择当前后验命中率最高的探索格，计算更快"),
 }
 

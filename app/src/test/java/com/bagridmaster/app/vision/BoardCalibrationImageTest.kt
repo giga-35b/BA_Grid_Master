@@ -26,7 +26,7 @@ class BoardCalibrationImageTest {
     @Test fun lateBoardAttachmentsUseOpeningCoordinatesForPixelRecognition() {
         val tracker = BoardCalibrationTracker()
         val detector = GameVisionDetector()
-        val opening = LocalTemplateMatcherTest.readFrame("dataset/202608292110_1st_round/Screenshot_2026-08-29-21-06-10-167_com.YostarJP..jpg")
+        val opening = LocalTemplateMatcherTest.readFrame("dataset/202608292110_1st_round/sample0101_origin1.jpg")
         val seed = LocalTemplateMatcherTest.resizedJpeg(opening, 1280)
         repeat(3) {
             val learned = calibratedDetection(seed, ImageInputMode.LATEST_PHOTO, tracker, detector)
@@ -50,10 +50,16 @@ class BoardCalibrationImageTest {
     @Test fun savedCoordinatesNeverTurnNegativeFramesIntoBoards() {
         val tracker = BoardCalibrationTracker()
         val detector = GameVisionDetector()
-        val opening = LocalTemplateMatcherTest.readFrame("dataset/202608292110_1st_round/Screenshot_2026-08-29-21-06-10-167_com.YostarJP..jpg")
+        val opening = LocalTemplateMatcherTest.readFrame("dataset/202608292110_1st_round/sample0101_origin1.jpg")
         repeat(3) { calibratedDetection(opening, ImageInputMode.LATEST_PHOTO, tracker, detector) }
-        val root = sequenceOf(java.io.File("dataset/others"), java.io.File("../dataset/others")).first { it.isDirectory }
-        for (file in root.listFiles()!!.filter { it.extension in setOf("jpg", "png", "jpeg") }) {
+        val root = sequenceOf(
+            java.io.File("dataset/202609140000_misc_samples"),
+            java.io.File("../dataset/202609140000_misc_samples"),
+        ).first { it.isDirectory }
+        val negativeNames = (412..415).map { "sample%04d_origin1.png".format(it) }.toSet()
+        val files = root.listFiles()!!.filter { it.name in negativeNames }
+        assertEquals("all consolidated negative samples must be exercised", negativeNames.size, files.size)
+        for (file in files) {
             val result = calibratedDetection(LocalTemplateMatcherTest.readFrame(file.absolutePath), ImageInputMode.LATEST_PHOTO, tracker, detector)
             assertNull(file.name, result.detection)
         }

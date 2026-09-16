@@ -38,9 +38,9 @@ def run(images: Sequence[Path], output: Path, dataset_root: Path | None = None) 
         python = recognizer.analyze(image_path)
         relative = image_path.relative_to(dataset_root).as_posix() if dataset_root else image_path.name
         with Image.open(image_path) as source:
-            render_overlay(source.convert("RGB"), app, annotated / ("app__" + flat_overlay_name(relative)))
+            render_overlay(source.convert("RGB"), app, annotated / (flat_overlay_name(relative, "app-marked")))
             recognizer.write_outputs(source.convert("RGB"), python, annotated,
-                                     "python__" + flat_overlay_name(relative), False)
+                                     flat_overlay_name(relative, "python-marked"), False)
         app_detected = bool(app.get("detected"))
         python_detected = python.board is not None
         app_cells = {(cell["row"], cell["column"]): cell["state"] for cell in app.get("cells", [])}

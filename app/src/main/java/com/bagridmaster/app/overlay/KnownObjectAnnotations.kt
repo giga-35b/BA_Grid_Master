@@ -33,6 +33,19 @@ fun knownObjectAnnotations(
         val completed = item.phase == BoardObjectPhase.COMPLETED
         val label = "$type ${if (completed) "全开" else "点亮"}"
         val color = if (completed) 0xFF50DDFF.toInt() else 0xFFFFBB50.toInt()
+        val predicted = item.estimatedFootprint
+        if (!completed && predicted.isNotEmpty() && predicted.containsAll(observed) &&
+            predicted.all { it.row in 0 until board.rows && it.column in 0 until board.columns }) {
+            val pr = predicted.minOf { it.row }; val pc = predicted.minOf { it.column }
+            val er = predicted.maxOf { it.row }; val ec = predicted.maxOf { it.column }
+            if (predicted.size == (er - pr + 1) * (ec - pc + 1)) {
+                val start = checkNotNull(board.cellRegion(pr, pc))
+                val end = checkNotNull(board.cellRegion(er, ec))
+                add(KnownObjectAnnotation(ScreenRegion(start.left, start.top, end.right, end.bottom),
+                    "$type 推定 ${com.bagridmaster.app.analysis.cellAddress(pr, pc)}:${com.bagridmaster.app.analysis.cellAddress(er, ec)}",
+                    0xFFFFFF40.toInt()))
+            }
+        }
         val top = observed.minOf { it.row }
         val bottom = observed.maxOf { it.row }
         val left = observed.minOf { it.column }

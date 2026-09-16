@@ -56,6 +56,20 @@ fun AnalysisResult.debugAnnotations(): List<DebugAnnotation> = buildList {
         add(DebugAnnotation(item.countRegion, "数${itemCode(item.index)}", 0xFF88FF88.toInt(), aboveLabel = true))
     }
     boardObjects.forEach { item ->
+        val footprint = if (item.phase == BoardObjectPhase.COMPLETED) item.observedCells else item.estimatedFootprint
+        if (footprint.isNotEmpty()) {
+            val top = footprint.minOf { it.row }; val left = footprint.minOf { it.column }
+            val bottom = footprint.maxOf { it.row }; val right = footprint.maxOf { it.column }
+            if (footprint.size == (bottom - top + 1) * (right - left + 1)) {
+                val start = board.cellRegion(top, left)
+                val end = board.cellRegion(bottom, right)
+                if (start != null && end != null) add(DebugAnnotation(
+                    ScreenRegion(start.left, start.top, end.right, end.bottom),
+                    "${item.id} ${cellAddress(top, left)}:${cellAddress(bottom, right)}",
+                    if (item.phase == BoardObjectPhase.COMPLETED) 0xFF44EE66.toInt() else 0xFFFFFF40.toInt(),
+                    aboveLabel = true, emphasis = true))
+            }
+        }
         item.observedCells.forEach cells@{ cell ->
             val region = board.cellRegion(cell.row, cell.column) ?: return@cells
             val matched = item.localMatch?.takeIf { it.accepted }?.candidates?.firstOrNull()
